@@ -91,7 +91,7 @@ Every question in a CAT package has a **Tingkat Kesulitan** (difficulty level), 
 1. **The first question** comes from the difficulty level closest to the average level of all questions in the package. For a package spread evenly from Sangat Mudah to Sangat Sulit, the first question is **Sedang**.
 2. **After a correct answer**, the system looks for an unseen question starting one level harder, then harder still. If there is none, it looks at easier levels, and finally at the same level.
 3. **After a wrong answer**, the order is reversed: one level easier first, then easier still, then harder levels, and finally the same level.
-4. If **Acak Soal** is turned on in the package, the question is picked at random among the questions of the target level. Otherwise it follows the order in the package.
+4. If **Acak Soal** is turned on in the package, the question is picked at random among the questions of the target level. Otherwise the system takes the earliest-created question of that level. The order set with **Ubah Urutan Soal** (Reorder Questions) is not used in CAT tests.
 
 An example of one participant's path through a 10-question package (two questions per level):
 

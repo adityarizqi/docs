@@ -91,7 +91,7 @@ Setiap soal pada paket soal CAT memiliki **Tingkat Kesulitan**, dari yang paling
 1. **Soal pertama** diambil dari tingkat kesulitan yang paling dekat dengan rata-rata tingkat kesulitan seluruh soal di paket. Untuk paket yang soalnya tersebar merata dari Sangat Mudah sampai Sangat Sulit, soal pertama bertingkat **Sedang**.
 2. **Jika jawaban benar**, sistem mencari soal yang belum ditampilkan mulai dari satu tingkat lebih sulit, lalu tingkat yang lebih sulit lagi. Jika tidak ada, sistem mencari ke tingkat yang lebih mudah, dan terakhir ke tingkat yang sama.
 3. **Jika jawaban salah**, urutannya dibalik: mulai dari satu tingkat lebih mudah, lalu lebih mudah lagi, kemudian tingkat yang lebih sulit, dan terakhir tingkat yang sama.
-4. Jika **Acak Soal** pada paket soal aktif, soal dipilih secara acak di antara soal-soal pada tingkat yang dituju. Jika tidak aktif, soal diambil sesuai urutan di paket.
+4. Jika **Acak Soal** pada paket soal aktif, soal dipilih secara acak di antara soal-soal pada tingkat yang dituju. Jika tidak aktif, sistem mengambil soal yang paling dulu dibuat di antara soal-soal pada tingkat itu. Urutan yang diatur dengan **Ubah Urutan Soal** tidak dipakai pada tes CAT.
 
 Contoh perjalanan seorang peserta pada paket berisi 10 soal (dua soal untuk setiap tingkat):
 
