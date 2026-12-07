@@ -1,0 +1,184 @@
+---
+title: "Asisten AI (MCP)"
+description: "Cara mengizinkan asisten AI seperti Claude dan ChatGPT mengakses projek, menghubungkannya, mengatur tingkat akses dan privasi data peserta, serta memutus koneksinya."
+---
+
+Fitur **Asisten AI (MCP)** menghubungkan asisten AI seperti Claude dan ChatGPT ke projek CBT Indolat melalui *Model Context Protocol* (MCP). Setelah terhubung, admin dapat mengelola projek lewat chat: menanyakan paket dan sisa kredit, meminta rekomendasi pengaturan ujian, membuat ujian, mengimpor soal, membaca hasil, dan memantau ujian yang sedang berjalan. Halaman ini menjelaskan cara mengaktifkan akses, menghubungkan asisten AI, dan menjaga data peserta.
+
+<Info>
+  **Lokasi pengaturan:** **Portal** → **Administrasi Aplikasi** → **Pengaturan Projek** → **Integrasi & API**, bagian **Asisten AI (MCP)** dan **Koneksi Asisten AI**.
+
+  **Peran yang dibutuhkan:** pemilik projek untuk mengaktifkan akses. Anggota tim yang role-nya mencakup modul **Integrasi & API** dapat melihat status, URL konektor, dan daftar koneksi.
+</Info>
+
+Fitur ini tidak memerlukan add-on **Integrasi API**. Asisten AI bekerja dengan akun admin yang menghubungkannya, jadi tidak memakai API Key projek.
+
+## Siapa yang dapat memakai
+
+- **Pemilik projek** memutuskan apakah asisten AI boleh mengakses projek. Selama akses belum diaktifkan, asisten AI tidak dapat membaca maupun mengubah data projek.
+- **Setiap admin** menghubungkan asisten AI dengan akunnya sendiri. Asisten AI hanya dapat membuka data yang boleh dibuka role admin tersebut, sesuai [Manajemen Akses Admin](/lainnya/manajemen-akses-admin).
+- **Satu koneksi untuk satu projek.** Projek dipilih saat menghubungkan. Untuk bekerja di projek lain, hubungkan ulang dan pilih projek tersebut.
+- **Akun staf Indolat** tidak dapat menghubungkan asisten AI ke projek klien.
+
+Saat menghubungkan, admin memilih salah satu tingkat akses:
+
+| Tingkat akses | Yang dapat dilakukan asisten AI |
+| --- | --- |
+| **Hanya baca** | Melihat ujian, peserta, hasil, kredit, dan paket, tetapi tidak dapat mengubah apa pun. |
+| **Baca dan ubah** | Juga membuat dan mengubah ujian, menambahkan peserta, mengimpor soal, dan mengambil tindakan pada ujian yang berjalan. Setiap perubahan tetap meminta konfirmasi Anda di chat. |
+
+<Note>
+  Akses **Baca dan ubah** hanya berfungsi pada projek dengan paket berlangganan (**Esensial**, **Rutin**, atau **Intensif**). Pada paket **Standard** (gratis), asisten AI tetap dapat membaca data. Perbandingan paket ada di [Langganan & Tagihan](/administrasi/langganan-dan-tagihan).
+</Note>
+
+## 1. Mengaktifkan akses asisten AI
+
+Langkah ini hanya dapat dilakukan pemilik projek. Bagi admin lain, kedua sakelar tampil terkunci dengan keterangan **Hanya pemilik projek yang dapat mengubah pengaturan ini.**
+
+<Steps>
+  <Step title="Buka Integrasi & API">
+    Buka **Portal** → **Administrasi Aplikasi** → **Pengaturan Projek** → **Integrasi & API**, lalu gulir ke bagian **Asisten AI (MCP)**.
+  </Step>
+  <Step title="Baca penjelasan privasi">
+    Bagian ini menjelaskan bahwa data yang diminta di chat (ujian, peserta, nilai, jawaban) dikirim ke penyedia AI yang dipilih admin. Sebagai pengendali data peserta menurut UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP), pastikan penggunaan ini sesuai dengan kebijakan privasi lembaga Anda.
+  </Step>
+  <Step title="Aktifkan sakelar akses">
+    Aktifkan **Izinkan asisten AI mengakses data projek**. Pengaturan langsung tersimpan tanpa tombol **Simpan**, dan sistem menampilkan notifikasi **Akses Asisten AI Diaktifkan**. Keterangan di bawah sakelar berubah menjadi **Aktif sejak** beserta tanggal dan jamnya.
+  </Step>
+  <Step title="Atur kontak peserta (opsional)">
+    Setelah akses aktif, muncul sakelar **Tampilkan email dan nomor HP peserta ke asisten AI**. Biarkan mati agar email dan nomor HP peserta disamarkan. Aktifkan hanya jika admin perlu menghubungi peserta lewat asisten AI. Lihat [Privasi data peserta](#privasi-data-peserta).
+  </Step>
+</Steps>
+
+<Tip>
+  Pemilik projek juga dapat mengaktifkan akses saat pertama kali menghubungkan asisten AI, dengan mencentang persetujuan di halaman persetujuan (langkah [4. Menyetujui akses](#4-menyetujui-akses)).
+</Tip>
+
+Untuk menghentikan seluruh asisten AI sekaligus, matikan **Izinkan asisten AI mengakses data projek**. Sistem menampilkan notifikasi **Akses Asisten AI Dimatikan**, dan setiap permintaan asisten AI berikutnya ditolak. Koneksi yang ada tetap tercantum dan berfungsi lagi bila akses diaktifkan kembali. Putuskan koneksi yang tidak dipakai lagi di bagian **Koneksi Asisten AI**.
+
+## 2. Menghubungkan Claude
+
+Bagian **Asisten AI (MCP)** menampilkan **URL Konektor**, yaitu `https://mcp.indolat.com/mcp`. Klik ikon salin di ujung kolom untuk menyalinnya.
+
+<Steps>
+  <Step title="Tambahkan konektor kustom">
+    Di Claude, buka **Settings** → **Connectors**, lalu pilih **Add custom connector**.
+  </Step>
+  <Step title="Isi nama dan URL">
+    Isi nama, misalnya `CBT Indolat`, lalu tempel URL konektor `https://mcp.indolat.com/mcp`. Klik **Add**.
+  </Step>
+  <Step title="Klik Connect">
+    Klik **Connect** pada konektor tersebut. Claude membuka halaman login CBT Indolat. Masuk dengan akun admin Anda, lalu lanjutkan ke [4. Menyetujui akses](#4-menyetujui-akses).
+  </Step>
+</Steps>
+
+<Note>
+  Nama menu di Claude dan ChatGPT diatur oleh penyedianya dan dapat berubah. Pada paket Claude untuk organisasi, konektor kustom mungkin perlu ditambahkan lebih dulu oleh pemilik organisasi Claude.
+</Note>
+
+## 3. Menghubungkan ChatGPT
+
+<Steps>
+  <Step title="Aktifkan Developer mode">
+    Di ChatGPT, buka **Settings** → **Apps & Connectors** → **Advanced settings**, lalu aktifkan **Developer mode**. Mode ini tersedia pada paket ChatGPT tertentu.
+  </Step>
+  <Step title="Buat konektor">
+    Kembali ke **Apps & Connectors**, pilih **Create**. Isi nama, misalnya `CBT Indolat`, tempel URL konektor `https://mcp.indolat.com/mcp`, lalu pilih autentikasi **OAuth**.
+  </Step>
+  <Step title="Masuk dan setujui">
+    ChatGPT membuka halaman login CBT Indolat. Masuk dengan akun admin Anda, lalu lanjutkan ke [4. Menyetujui akses](#4-menyetujui-akses). Di chat, aktifkan konektor **CBT Indolat** sebelum memberi perintah.
+  </Step>
+</Steps>
+
+Asisten AI lain yang mendukung konektor MCP jarak jauh dengan OAuth dapat dihubungkan dengan URL yang sama.
+
+## 4. Menyetujui akses
+
+Setelah login, CBT Indolat menampilkan halaman **Hubungkan Claude ke CBT Indolat** (nama aplikasinya mengikuti asisten AI yang dipakai).
+
+<Steps>
+  <Step title="Pilih projek">
+    Pada **Projek yang boleh diakses**, pilih satu projek. Projek yang akses asisten AI-nya belum diaktifkan pemilik tidak dapat dipilih. Jika Anda pemilik projek tersebut, centang persetujuan di bawah daftar untuk sekaligus mengaktifkan aksesnya.
+  </Step>
+  <Step title="Pilih tingkat akses">
+    Pada **Tingkat akses**, pilih **Hanya baca** atau **Baca dan ubah**. Pilih **Hanya baca** bila asisten AI cukup membaca data.
+  </Step>
+  <Step title="Klik Izinkan">
+    Klik **Izinkan**. Anda kembali ke aplikasi AI, dan koneksi tampil di bagian **Koneksi Asisten AI** pada halaman **Integrasi & API**. Klik **Tolak** untuk membatalkan.
+  </Step>
+</Steps>
+
+<Check>
+  Untuk memastikan koneksi berjalan, tanyakan di chat: "Saya terhubung ke projek apa, dan apa saja yang boleh saya lakukan?" Asisten AI menjawab nama projek, role Anda, tingkat akses, dan paket projek.
+</Check>
+
+## Contoh permintaan
+
+Tulis permintaan dengan bahasa sehari-hari. Asisten AI memilih sendiri data yang perlu dibaca dan memberi tautan ke halaman panel bila pekerjaan perlu dilanjutkan di sana.
+
+| Kebutuhan | Contoh permintaan |
+| --- | --- |
+| Paket dan kredit | "Projek ini memakai paket apa, dan berapa sisa kredit bulan ini?" |
+| Saran isi ulang kredit | "Bulan depan saya mau tryout 300 siswa dua kali. Apakah kreditnya cukup, dan paket apa yang paling hemat?" |
+| Rekomendasi pengaturan ujian | "Rekomendasikan pengaturan ujian untuk tryout UTBK 300 siswa." Contoh lain: simulasi CPNS, olimpiade matematika, atau tes TOEFL. |
+| Membuat ujian | "Buatkan ujian **Tryout Mingguan Penalaran – Pekan 4** dengan tes **Penalaran Umum** 30 soal 45 menit dan **Sesi Pagi** 08.00–10.00 WIB tanggal 14 Desember 2026. Jangan buka pendaftaran dulu." |
+| Mengimpor soal buatan AI | "Buat 20 soal pilihan ganda Penalaran Matematika tingkat SMA dari materi ini, lalu impor ke paket soal baru." |
+| Mengunggah audio | "Saya punya file audio listening untuk soal nomor 1–10. Bagaimana mengunggahnya?" |
+| Ringkasan hasil | "Ringkas hasil **Tryout Akbar SNBT 2027 – Gelombang 1**: rata-rata, nilai tertinggi, dan tes dengan nilai terendah." |
+| Monitoring | "Berapa peserta yang sedang mengerjakan **Sesi Pagi** sekarang, dan siapa yang belum mulai?" |
+| Leaderboard | "Tampilkan 10 besar **Peringkat Tryout Mingguan Penalaran – Pekan 3**." |
+
+<Note>
+  - Perubahan yang memakai kredit atau tidak dapat dibatalkan selalu ditampilkan sebagai pratinjau lebih dulu. Asisten AI baru menjalankannya setelah Anda menyetujuinya di chat.
+  - Asisten AI tidak dapat menerima file dari chat. Untuk audio, asisten AI memberikan tautan unggah; buka tautan itu di browser, lalu unggah filenya.
+  - Hasil yang dibuat asisten AI tetap dapat diperiksa dan diubah di panel, misalnya di [Membuat Ujian](/data-ujian/membuat-ujian) dan [Monitoring Ujian](/cbt/monitoring-ujian).
+</Note>
+
+## Yang tidak dapat dilakukan asisten AI
+
+- Membeli paket, kredit, atau add-on, dan mengubah pembayaran. Asisten AI memberikan tautan ke halaman pembelian di panel.
+- Mengubah tim, role, API Key, domain, atau menghapus projek.
+- Mengatur *proctoring* kamera atau layar. Asisten AI dapat merekomendasikannya dan memberi tautan ke pengaturannya di panel; lihat [Pengawasan Ujian dan Deteksi Kecurangan](/konsep/pengawasan-dan-kecurangan).
+- Membuat atau mengubah ujian berjenjang (multi-level), ujian berbayar, dan tes esai/upload file. Buat di panel, misalnya melalui [Membuat Ujian Berjenjang](/data-ujian/membuat-ujian-berjenjang).
+- Mengakses projek lain selain yang dipilih saat menghubungkan.
+
+Untuk hal-hal di atas, serta fitur yang lebih nyaman dikerjakan di panel seperti branding, domain, dan desain sertifikat, asisten AI memberikan tautan ke halaman panel yang sesuai.
+
+## Privasi data peserta
+
+- **Data dikirim ke penyedia AI.** Data yang dibaca asisten AI untuk menjawab permintaan dikirim ke penyedia AI yang dipilih admin (misalnya Anthropic untuk Claude atau OpenAI untuk ChatGPT) dan diproses menurut kebijakan privasi penyedia tersebut. Pakai akun asisten AI milik lembaga dan periksa pengaturan privasinya, misalnya apakah percakapan dipakai untuk melatih model.
+- **Email dan nomor HP disamarkan.** Selama **Tampilkan email dan nomor HP peserta ke asisten AI** mati, email dan nomor HP peserta disamarkan sebelum dikirim, misalnya `an***@contoh.id` dan `********1234`. Nama, nilai, dan jawaban peserta tetap terlihat.
+- **Riwayat perubahan.** Bagian **Koneksi Asisten AI** menampilkan **Perubahan Terakhir oleh Asisten AI**: 20 perubahan terakhir yang dibuat asisten AI, berisi nama tool, aplikasi AI, admin, dan waktunya. Permintaan yang hanya membaca data tidak tercantum di sini, tetapi ikut terhitung di kolom **Panggilan Tool**.
+- **Akses dapat dicabut kapan saja**, dengan mematikan akses untuk seluruh projek atau memutus satu koneksi.
+
+## Memutus koneksi
+
+Tabel di bagian **Koneksi Asisten AI** menampilkan setiap asisten AI yang terhubung: **Admin**, **Aplikasi**, **Tingkat Akses**, **Terhubung**, **Terakhir Dipakai**, dan **Panggilan Tool**.
+
+<Steps>
+  <Step title="Klik Putuskan">
+    Pada baris koneksi, klik **Putuskan**. Admin hanya dapat memutus koneksinya sendiri; pemilik projek dapat memutus semua koneksi.
+  </Step>
+  <Step title="Konfirmasi">
+    Pada jendela **Putuskan Asisten AI**, klik **Putuskan**. Sistem menampilkan notifikasi **Asisten AI Diputus**. Koneksi dan seluruh token aksesnya langsung tidak berlaku.
+  </Step>
+</Steps>
+
+Koneksi juga berakhir otomatis bila admin dikeluarkan dari tim, akunnya dinonaktifkan, atau projek dinonaktifkan. Koneksi yang tidak dipakai selama 30 hari perlu dihubungkan ulang dari aplikasi AI.
+
+## Jika asisten AI menolak permintaan
+
+Asisten AI menyampaikan pesan dari CBT Indolat apa adanya. Penyebab yang paling sering:
+
+| Pesan | Penyebab | Yang perlu dilakukan |
+| --- | --- | --- |
+| Akses asisten AI untuk projek ini belum diaktifkan. | Pemilik projek belum mengaktifkan atau sudah mematikan akses. | Pemilik projek mengaktifkan **Izinkan asisten AI mengakses data projek** (langkah [1](#1-mengaktifkan-akses-asisten-ai)). |
+| Koneksi ini hanya diizinkan membaca data. | Koneksi dibuat dengan akses **Hanya baca**. | Putuskan konektor di aplikasi AI, hubungkan lagi, lalu pilih **Baca dan ubah**. |
+| Membuat dan mengubah data lewat asisten AI tersedia untuk projek dengan paket berlangganan. | Projek masih memakai paket **Standard** (gratis). | Berlangganan paket **Esensial**, **Rutin**, atau **Intensif** di [Langganan & Tagihan](/administrasi/langganan-dan-tagihan). |
+| Peran Anda di projek ini tidak memiliki akses ke fitur tersebut. | Role Anda tidak mencakup menu yang dibutuhkan. | Minta pemilik projek menambah hak akses role Anda di [Manajemen Akses Admin](/lainnya/manajemen-akses-admin). |
+
+Kasus lain:
+
+- **Asisten AI bekerja di projek yang salah, atau Anda ingin pindah projek.** Hubungkan ulang konektor dari aplikasi AI, lalu pilih projek lain di halaman persetujuan.
+- **Projek tidak dapat dipilih di halaman persetujuan.** Keterangan **Pemilik projek belum mengaktifkan akses asisten AI.** berarti pemilik perlu mengaktifkannya lebih dulu. Jika tampil **Akun ini belum menjadi anggota projek mana pun.**, masuk dengan akun admin yang sudah tergabung di projek.
+- **Asisten AI meminta login lagi.** Koneksi sudah diputus, berakhir otomatis, atau tidak dipakai selama 30 hari. Hubungkan ulang dari aplikasi AI.

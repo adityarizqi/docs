@@ -1,0 +1,184 @@
+---
+title: "AI Assistant (MCP)"
+description: "How to allow AI assistants such as Claude and ChatGPT to access a project, connect them, set the access level and participant data privacy, and disconnect them."
+---
+
+The **Asisten AI (MCP)** (AI assistant) feature connects AI assistants such as Claude and ChatGPT to a CBT Indolat project through the *Model Context Protocol* (MCP). Once connected, admins can run the project from a chat: ask about the plan and remaining credits, get recommended exam settings, create exams, import questions, read results and monitor running exams. This page explains how to turn access on, connect an AI assistant and protect participant data.
+
+<Info>
+  **Settings location:** **Portal** → **Administrasi Aplikasi** → **Pengaturan Projek** → **Integrasi & API**, sections **Asisten AI (MCP)** and **Koneksi Asisten AI** (AI assistant connections).
+
+  **Required role:** the project owner to turn access on. Team members whose role includes the **Integrasi & API** module can see the status, the connector URL and the list of connections.
+</Info>
+
+This feature doesn't need the **Integrasi API** add-on. The AI assistant works with the account of the admin who connected it, so it doesn't use the project's API Key.
+
+## Who can use it
+
+- **The project owner** decides whether AI assistants may access the project. Until access is turned on, an AI assistant can neither read nor change the project's data.
+- **Each admin** connects an AI assistant with their own account. The AI assistant can only open the data that admin's role may open, as set in [Admin Access Management](/en/lainnya/manajemen-akses-admin).
+- **One connection, one project.** The project is chosen when connecting. To work on another project, connect again and pick that project.
+- **Indolat staff accounts** can't connect an AI assistant to a client project.
+
+When connecting, the admin picks one access level:
+
+| Access level | What the AI assistant can do |
+| --- | --- |
+| **Hanya baca** (read only) | See exams, participants, results, credits and plans, but change nothing. |
+| **Baca dan ubah** (read and change) | Also create and change exams, add participants, import questions and act on running exams. Every change still asks for your confirmation in the chat. |
+
+<Note>
+  **Baca dan ubah** access only works on projects with a subscription plan (**Esensial**, **Rutin** or **Intensif**). On the **Standard** (free) plan, the AI assistant can still read data. Plans are compared in [Subscription & Billing](/en/administrasi/langganan-dan-tagihan).
+</Note>
+
+## 1. Turn on AI assistant access
+
+Only the project owner can do this. Other admins see both switches locked with the note **Hanya pemilik projek yang dapat mengubah pengaturan ini.** (only the project owner can change these settings).
+
+<Steps>
+  <Step title="Open Integrasi & API">
+    Open **Portal** → **Administrasi Aplikasi** → **Pengaturan Projek** → **Integrasi & API** and scroll to the **Asisten AI (MCP)** section.
+  </Step>
+  <Step title="Read the privacy explanation">
+    The section explains that data requested in the chat (exams, participants, scores, answers) is sent to the AI provider the admin chose. As the controller of your participants' data under Indonesia's Personal Data Protection Law (UU No. 27 of 2022, UU PDP), make sure this use fits your organisation's privacy policy.
+  </Step>
+  <Step title="Turn on the access switch">
+    Turn on **Izinkan asisten AI mengakses data projek** (allow AI assistants to access project data). The setting is saved at once, without a **Simpan** (Save) button, and the system shows the notification **Akses Asisten AI Diaktifkan** (AI assistant access turned on). The note under the switch changes to **Aktif sejak** (on since) with the date and time.
+  </Step>
+  <Step title="Set participant contacts (optional)">
+    Once access is on, the switch **Tampilkan email dan nomor HP peserta ke asisten AI** (show participants' e-mail addresses and phone numbers to AI assistants) appears. Leave it off to keep participants' e-mail addresses and phone numbers masked. Turn it on only if admins need to contact participants through the AI assistant. See [Participant data privacy](#participant-data-privacy).
+  </Step>
+</Steps>
+
+<Tip>
+  The project owner can also turn access on when connecting an AI assistant for the first time, by ticking the consent box on the consent page (step [4. Approve access](#4-approve-access)).
+</Tip>
+
+To stop every AI assistant at once, turn off **Izinkan asisten AI mengakses data projek**. The system shows the notification **Akses Asisten AI Dimatikan** (AI assistant access turned off), and every further request from an AI assistant is refused. Existing connections stay listed and work again when access is turned back on. Disconnect the ones no longer in use in the **Koneksi Asisten AI** section.
+
+## 2. Connect Claude
+
+The **Asisten AI (MCP)** section shows the **URL Konektor** (connector URL), `https://mcp.indolat.com/mcp`. Click the copy icon at the end of the field to copy it.
+
+<Steps>
+  <Step title="Add a custom connector">
+    In Claude, open **Settings** → **Connectors** and choose **Add custom connector**.
+  </Step>
+  <Step title="Enter the name and URL">
+    Enter a name, for example `CBT Indolat`, and paste the connector URL `https://mcp.indolat.com/mcp`. Click **Add**.
+  </Step>
+  <Step title="Click Connect">
+    Click **Connect** on the connector. Claude opens the CBT Indolat login page. Sign in with your admin account, then continue with [4. Approve access](#4-approve-access).
+  </Step>
+</Steps>
+
+<Note>
+  Menu names in Claude and ChatGPT are set by their providers and can change. On Claude plans for organisations, an owner of the Claude organisation may need to add the custom connector first.
+</Note>
+
+## 3. Connect ChatGPT
+
+<Steps>
+  <Step title="Turn on Developer mode">
+    In ChatGPT, open **Settings** → **Apps & Connectors** → **Advanced settings** and turn on **Developer mode**. This mode is available on certain ChatGPT plans.
+  </Step>
+  <Step title="Create the connector">
+    Go back to **Apps & Connectors** and choose **Create**. Enter a name, for example `CBT Indolat`, paste the connector URL `https://mcp.indolat.com/mcp` and pick **OAuth** authentication.
+  </Step>
+  <Step title="Sign in and approve">
+    ChatGPT opens the CBT Indolat login page. Sign in with your admin account, then continue with [4. Approve access](#4-approve-access). In the chat, turn on the **CBT Indolat** connector before giving instructions.
+  </Step>
+</Steps>
+
+Other AI assistants that support remote MCP connectors with OAuth can be connected with the same URL.
+
+## 4. Approve access
+
+After you sign in, CBT Indolat shows the page **Hubungkan Claude ke CBT Indolat** (connect Claude to CBT Indolat; the app name follows the AI assistant you use).
+
+<Steps>
+  <Step title="Pick the project">
+    Under **Projek yang boleh diakses** (projects the assistant may access), pick one project. Projects whose owner hasn't turned on AI assistant access can't be picked. If you own that project, tick the consent box under the list to turn access on at the same time.
+  </Step>
+  <Step title="Pick the access level">
+    Under **Tingkat akses** (access level), pick **Hanya baca** or **Baca dan ubah**. Pick **Hanya baca** when the AI assistant only needs to read data.
+  </Step>
+  <Step title="Click Izinkan">
+    Click **Izinkan** (Allow). You return to the AI app, and the connection appears in the **Koneksi Asisten AI** section of the **Integrasi & API** page. Click **Tolak** (Deny) to cancel.
+  </Step>
+</Steps>
+
+<Check>
+  To make sure the connection works, ask in the chat: "Which project am I connected to, and what am I allowed to do?" The AI assistant answers with the project name, your role, the access level and the project's plan.
+</Check>
+
+## Example requests
+
+Write requests in everyday language. The AI assistant works out which data to read and links to the right panel page when the work needs to continue there.
+
+| Need | Example request |
+| --- | --- |
+| Plan and credits | "Which plan is this project on, and how many credits are left this month?" |
+| Credit top-up advice | "Next month I want to run a tryout for 300 students twice. Are the credits enough, and which plan is the cheapest?" |
+| Recommended exam settings | "Recommend exam settings for a UTBK tryout with 300 students." Other examples: a CPNS simulation, a maths olympiad or a TOEFL test. |
+| Create an exam | "Create the exam **Tryout Mingguan Penalaran – Pekan 4** with the test **Penalaran Umum**, 30 questions in 45 minutes, and **Sesi Pagi** 08:00–10:00 WIB on 14 December 2026. Don't open registration yet." |
+| Import AI-written questions | "Write 20 multiple-choice Penalaran Matematika questions for senior high school from this material, then import them into a new question package." |
+| Upload audio | "I have listening audio files for questions 1–10. How do I upload them?" |
+| Results summary | "Summarise the results of **Tryout Akbar SNBT 2027 – Gelombang 1**: the average, the highest score and the test with the lowest scores." |
+| Monitoring | "How many participants are taking **Sesi Pagi** right now, and who hasn't started?" |
+| Leaderboard | "Show the top 10 of **Peringkat Tryout Mingguan Penalaran – Pekan 3**." |
+
+<Note>
+  - Changes that use credits or can't be undone are always shown as a preview first. The AI assistant only carries them out after you agree in the chat.
+  - The AI assistant can't receive files from the chat. For audio, it gives you an upload link; open the link in a browser and upload the file there.
+  - Whatever the AI assistant creates can still be checked and changed in the panel, for example in [Create an Exam](/en/data-ujian/membuat-ujian) and [Exam Monitoring](/en/cbt/monitoring-ujian).
+</Note>
+
+## What the AI assistant can't do
+
+- Buy plans, credits or add-ons, or change payments. The AI assistant gives you a link to the purchase page in the panel.
+- Change the team, roles, API Key or domains, or delete the project.
+- Set up camera or screen proctoring. The AI assistant can recommend it and link to its settings in the panel; see [Exam Proctoring and Cheating Detection](/en/konsep/pengawasan-dan-kecurangan).
+- Create or change multi-level exams, paid exams, and essay/file upload tests. Create them in the panel, for example through [Create a Multi-Level Exam](/en/data-ujian/membuat-ujian-berjenjang).
+- Access any project other than the one picked when connecting.
+
+For the items above, and for features that are easier in the panel such as branding, domains and certificate design, the AI assistant links to the right panel page.
+
+## Participant data privacy
+
+- **Data is sent to the AI provider.** Data the AI assistant reads to answer a request is sent to the AI provider the admin chose (for example Anthropic for Claude or OpenAI for ChatGPT) and processed under that provider's privacy policy. Use AI assistant accounts that belong to your organisation and check their privacy settings, for example whether conversations are used to train models.
+- **E-mail addresses and phone numbers are masked.** While **Tampilkan email dan nomor HP peserta ke asisten AI** is off, participants' e-mail addresses and phone numbers are masked before they are sent, for example `an***@contoh.id` and `********1234`. Participants' names, scores and answers stay visible.
+- **Change history.** The **Koneksi Asisten AI** section shows **Perubahan Terakhir oleh Asisten AI** (latest changes by AI assistants): the last 20 changes AI assistants made, with the tool name, AI app, admin and time. Requests that only read data aren't listed there, but they do count towards the **Panggilan Tool** (tool calls) column.
+- **Access can be withdrawn at any time**, by turning access off for the whole project or by disconnecting one connection.
+
+## Disconnect an AI assistant
+
+The table in the **Koneksi Asisten AI** section shows every connected AI assistant: **Admin**, **Aplikasi** (app), **Tingkat Akses** (access level), **Terhubung** (connected), **Terakhir Dipakai** (last used) and **Panggilan Tool** (tool calls).
+
+<Steps>
+  <Step title="Click Putuskan">
+    On the connection's row, click **Putuskan** (Disconnect). Admins can only disconnect their own connection; the project owner can disconnect any connection.
+  </Step>
+  <Step title="Confirm">
+    In the **Putuskan Asisten AI** window, click **Putuskan**. The system shows the notification **Asisten AI Diputus** (AI assistant disconnected). The connection and all of its access tokens stop working at once.
+  </Step>
+</Steps>
+
+A connection also ends automatically when the admin is removed from the team, their account is deactivated or the project is deactivated. A connection that hasn't been used for 30 days has to be connected again from the AI app.
+
+## If the AI assistant refuses a request
+
+The AI assistant relays CBT Indolat's message as it is. The most common causes:
+
+| Message | Cause | What to do |
+| --- | --- | --- |
+| Akses asisten AI untuk projek ini belum diaktifkan. (AI assistant access is not turned on for this project.) | The project owner hasn't turned access on, or has turned it off. | The project owner turns on **Izinkan asisten AI mengakses data projek** (step [1](#1-turn-on-ai-assistant-access)). |
+| Koneksi ini hanya diizinkan membaca data. (This connection may only read data.) | The connection was made with **Hanya baca** access. | Disconnect the connector in the AI app, connect again and pick **Baca dan ubah**. |
+| Membuat dan mengubah data lewat asisten AI tersedia untuk projek dengan paket berlangganan. (Creating and changing data through an AI assistant is available to projects with a subscription plan.) | The project is still on the **Standard** (free) plan. | Subscribe to **Esensial**, **Rutin** or **Intensif** in [Subscription & Billing](/en/administrasi/langganan-dan-tagihan). |
+| Peran Anda di projek ini tidak memiliki akses ke fitur tersebut. (Your role in this project has no access to that feature.) | Your role doesn't include the menu needed. | Ask the project owner to extend your role's permissions in [Admin Access Management](/en/lainnya/manajemen-akses-admin). |
+
+Other cases:
+
+- **The AI assistant works on the wrong project, or you want to switch projects.** Reconnect the connector from the AI app and pick another project on the consent page.
+- **A project can't be picked on the consent page.** The note **Pemilik projek belum mengaktifkan akses asisten AI.** (the project owner has not turned on AI assistant access) means the owner has to turn it on first. If **Akun ini belum menjadi anggota projek mana pun.** (this account isn't a member of any project yet) appears, sign in with an admin account that belongs to the project.
+- **The AI assistant asks you to sign in again.** The connection was disconnected, ended automatically, or wasn't used for 30 days. Connect again from the AI app.

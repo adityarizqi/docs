@@ -1,6 +1,6 @@
 ---
 title: "Integrasi & API"
-description: "Cara mengaktifkan Integrasi API, mengelola API Key, Whitelist IP, dan domain redirect, serta menambahkan endpoint webhook."
+description: "Cara mengaktifkan Integrasi API, mengelola API Key, Whitelist IP, dan domain redirect, menambahkan endpoint webhook, serta menghubungkan asisten AI."
 ---
 
 Menu **Integrasi & API** menghubungkan projek dengan sistem lain milik lembaga, misalnya SIAKAD atau LMS sekolah. Melalui REST API, sistem Anda dapat mengelola peserta, mendaftarkannya ke ujian, membuat link ujian, dan menarik hasil ujian. Webhook mengirim notifikasi otomatis ke sistem Anda saat terjadi peristiwa tertentu, misalnya peserta selesai mengerjakan tes.
@@ -12,6 +12,8 @@ Menu **Integrasi & API** menghubungkan projek dengan sistem lain milik lembaga, 
 </Info>
 
 Panduan teknis setiap endpoint tersedia di tab **Dokumentasi API**, dimulai dari [Autentikasi API](/api/autentikasi) dan [API Webhook](/api/webhook).
+
+Halaman yang sama juga berisi bagian **Asisten AI (MCP)** untuk menghubungkan asisten AI seperti Claude dan ChatGPT ke projek, tanpa add-on **Integrasi API**. Lihat [4. Menghubungkan asisten AI](#4-menghubungkan-asisten-ai).
 
 ## Add-on Integrasi API
 
@@ -97,3 +99,9 @@ Setiap baris endpoint memiliki aksi berikut (geser tabel ke kanan bila tidak ter
 - **Hapus**: menghapus endpoint.
 
 Kolom **Status** menampilkan **Aktif**, **Nonaktif**, atau **Dinonaktifkan Sistem**. Endpoint dinonaktifkan sistem setelah 10 kali gagal berturut-turut; perbaiki server penerima, lalu aktifkan kembali melalui **Ubah**.
+
+## 4. Menghubungkan asisten AI
+
+Bagian **Asisten AI (MCP)** dan **Koneksi Asisten AI** mengatur akses asisten AI seperti Claude dan ChatGPT ke projek: sakelar izin yang hanya dapat diubah pemilik projek, **URL Konektor** (`https://mcp.indolat.com/mcp`), serta daftar koneksi beserta tombol **Putuskan** dan riwayat perubahan yang dibuat asisten AI. Kedua bagian ini tampil walaupun add-on **Integrasi API** belum aktif.
+
+Langkah lengkap, tingkat akses, dan pengaturan privasi data peserta dijelaskan di [Asisten AI (MCP)](/administrasi/asisten-ai-mcp).

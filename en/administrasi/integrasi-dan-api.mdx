@@ -1,6 +1,6 @@
 ---
 title: "Integrations & API"
-description: "How to activate API integration, manage the API Key, IP whitelist and redirect domains, and add webhook endpoints."
+description: "How to activate API integration, manage the API Key, IP whitelist and redirect domains, add webhook endpoints and connect AI assistants."
 ---
 
 The **Integrasi & API** (Integrations & API) menu connects the project to your institution's other systems, such as an academic information system or a school LMS. Through the REST API, your system can manage participants, register them for exams, create exam links and pull exam results. Webhooks send automatic notifications to your system when something happens, for example when a participant finishes a test.
@@ -12,6 +12,8 @@ The **Integrasi & API** (Integrations & API) menu connects the project to your i
 </Info>
 
 Technical guides for every endpoint are in the **API Documentation** tab, starting with [API Authentication](/en/api/autentikasi) and [Webhook API](/en/api/webhook).
+
+The same page also holds the **Asisten AI (MCP)** (AI assistant) section for connecting AI assistants such as Claude and ChatGPT to the project, without the **Integrasi API** add-on. See [4. Connect AI assistants](#4-connect-ai-assistants).
 
 ## The Integrasi API add-on
 
@@ -97,3 +99,9 @@ Each endpoint row has these actions (scroll the table right if you can't see the
 - **Hapus** (Delete): deletes the endpoint.
 
 The **Status** column shows **Aktif**, **Nonaktif** (inactive) or **Dinonaktifkan Sistem** (disabled by the system). An endpoint is disabled by the system after 10 consecutive failures; fix the receiving server, then switch it back on through **Ubah**.
+
+## 4. Connect AI assistants
+
+The **Asisten AI (MCP)** and **Koneksi Asisten AI** (AI assistant connections) sections control AI assistant access to the project, such as Claude and ChatGPT: the permission switches only the project owner can change, the **URL Konektor** (connector URL, `https://mcp.indolat.com/mcp`), and the list of connections with the **Putuskan** (Disconnect) button and the history of changes AI assistants made. Both sections appear even while the **Integrasi API** add-on is inactive.
+
+Full steps, access levels and participant data privacy settings are in [AI Assistant (MCP)](/en/administrasi/asisten-ai-mcp).

@@ -106,7 +106,8 @@
                   "administrasi/langganan-dan-tagihan",
                   "lainnya/kustomisasi-tampilan-website",
                   "administrasi/domain",
-                  "administrasi/integrasi-dan-api"
+                  "administrasi/integrasi-dan-api",
+                  "administrasi/asisten-ai-mcp"
                 ]
               },
               {
@@ -266,7 +267,8 @@
                   "en/administrasi/langganan-dan-tagihan",
                   "en/lainnya/kustomisasi-tampilan-website",
                   "en/administrasi/domain",
-                  "en/administrasi/integrasi-dan-api"
+                  "en/administrasi/integrasi-dan-api",
+                  "en/administrasi/asisten-ai-mcp"
                 ]
               },
               {
