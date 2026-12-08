@@ -16,7 +16,7 @@ Pembayaran ujian berbayar dari peserta tercatat di **Riwayat Transaksi** dan men
 
 Alurnya sebagai berikut:
 
-**Peserta membayar ujian → transaksi tercatat di Riwayat Transaksi → saldo masuk sebagai Saldo Tertunda → setelah 2 hari kerja menjadi Saldo Dapat Ditarik → admin mengajukan penarikan ke rekening pemilik projek.**
+**Peserta membayar ujian → transaksi tercatat di Riwayat Transaksi → saldo masuk sebagai Saldo Tertunda → setelah masa tunggu (bawaan 2 hari kerja) menjadi Saldo Dapat Ditarik → admin mengajukan penarikan ke rekening pemilik projek.**
 
 Sebagai contoh, **Bimbel Prestasi Nusantara** menjual **Try Out Intensif SNBT 2027** seharga **Rp150.000**. Pembayaran peserta seperti **Rosa Adinda** dan **Bagas Pratama** tercatat di **Riwayat Transaksi**, lalu Rina Wulandari, pemilik projek, mencairkan **Rp500.000** ke rekening BCA miliknya.
 
@@ -100,10 +100,14 @@ Buka **Administrasi Aplikasi** → **Keuangan** → **Penarikan Saldo**. Saldo p
 </Frame>
 
 1. **Saldo Dapat Ditarik**: saldo yang sudah dapat dicairkan. Saldo ini berasal dari pembayaran peserta ujian dan dari pengembalian dana pembelian yang gagal, misalnya pembelian domain yang ditolak registrar.
-2. **Saldo Tertunda**: pembayaran baru yang belum dapat ditarik. Pembayaran dapat ditarik setelah 2 hari kerja sejak diterima.
+2. **Saldo Tertunda**: pembayaran baru yang belum dapat ditarik. Keterangan di bawah angkanya menunjukkan masa tunggu yang berlaku untuk projek Anda, misalnya **Pembayaran peserta dapat ditarik setelah 2 hari kerja.**
 3. **Penarikan Saldo**: tombol untuk mengajukan penarikan.
 
 > **Contoh:** Saldo Dapat Ditarik **Rp750.000** dan Saldo Tertunda **Rp300.000**. Saat ini Rina hanya dapat menarik paling banyak **Rp750.000**. Saldo Rp300.000 berasal dari dua pembayaran yang masuk kemarin dan hari ini.
+
+<Note>
+  Masa tunggu ditetapkan oleh Indolat untuk setiap projek dan tidak dapat diubah dari panel admin. Masa tunggu bawaan adalah 2 hari kerja (Senin sampai Jumat) sejak pembayaran diterima. Lihat [Saldo Tertunda dan Saldo Dapat Ditarik](/konsep/ujian-berbayar-dan-saldo#saldo-tertunda-dan-saldo-dapat-ditarik).
+</Note>
 
 ## 3. Mengisi informasi rekening
 
@@ -159,7 +163,7 @@ Saldo selalu ditarik ke rekening **pemilik projek**. Sebelum penarikan pertama, 
     </Frame>
 
     1. **Saldo Dapat Ditarik**: saldo yang dapat dicairkan (hanya baca).
-    2. **Saldo Tertunda**: saldo yang masih tertahan (hanya baca).
+    2. **Saldo Tertunda**: saldo yang masih tertahan (hanya baca). Teks di bawahnya menunjukkan masa tunggu projek Anda.
     3. **Jumlah Penarikan**: nominal yang ingin dicairkan, tanpa titik, misalnya `500000`. Minimal **Rp10.000** dan tidak boleh melebihi **Saldo Dapat Ditarik**.
     4. Klik **Selanjutnya**.
 

@@ -118,7 +118,7 @@ flowchart TD
     B -->|Tidak dibayar sampai batas waktu| X[Status Kedaluwarsa]
     B -->|Admin klik Tandai Lunas| M[Sukses - Verifikasi Manual<br/>akses peserta dibuka, saldo tidak bertambah]
     C --> D[Saldo Tertunda]
-    D -->|Setelah 2 hari kerja| E[Saldo Dapat Ditarik]
+    D -->|Setelah masa tunggu, bawaan 2 hari kerja| E[Saldo Dapat Ditarik]
     E -->|Admin mengajukan Penarikan Saldo| F[Penarikan Pending<br/>jumlah langsung dikurangkan dari saldo]
     F -->|Disetujui| G[Dana ditransfer ke rekening pemilik projek]
     F -->|Ditolak| E
@@ -126,7 +126,11 @@ flowchart TD
 
 ### Saldo Tertunda dan Saldo Dapat Ditarik
 
-Setiap pembayaran yang berhasil masuk lebih dulu sebagai **Saldo Tertunda**. Setelah **2 hari kerja** (Senin sampai Jumat) sejak pembayaran diterima, sistem memindahkannya otomatis menjadi **Saldo Dapat Ditarik**. Sistem memeriksanya setiap beberapa menit, jadi Anda tidak perlu melakukan apa pun.
+Setiap pembayaran yang berhasil masuk lebih dulu sebagai **Saldo Tertunda**. Setelah masa tunggu lewat, sistem memindahkannya otomatis menjadi **Saldo Dapat Ditarik**. Sistem memeriksanya setiap 5 menit, jadi Anda tidak perlu melakukan apa pun.
+
+Masa tunggu ditetapkan oleh Indolat untuk setiap projek dan tidak dapat diubah dari panel admin. Masa tunggu bawaan adalah **2 hari kerja** (Senin sampai Jumat) sejak pembayaran diterima.
+
+Contoh dengan masa tunggu bawaan 2 hari kerja:
 
 | Pembayaran diterima | Dapat ditarik mulai |
 | --- | --- |
@@ -141,7 +145,7 @@ Kedua angka tampil di atas tabel **Penarikan Saldo**:
 </Frame>
 
 1. **Saldo Dapat Ditarik**: jumlah yang boleh Anda cairkan sekarang.
-2. **Saldo Tertunda**: pembayaran baru yang masih menunggu 2 hari kerja.
+2. **Saldo Tertunda**: pembayaran baru yang masa tunggunya belum lewat. Keterangan di bawah angkanya menunjukkan masa tunggu yang berlaku untuk projek Anda.
 
 ### Aturan penarikan saldo
 

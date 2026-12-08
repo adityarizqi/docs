@@ -118,7 +118,7 @@ flowchart TD
     B -->|Not paid before the deadline| X[Status Kedaluwarsa]
     B -->|Admin clicks Tandai Lunas| M[Sukses - Verifikasi Manual<br/>participant gets access, balance unchanged]
     C --> D[Saldo Tertunda - pending balance]
-    D -->|After 2 working days| E[Saldo Dapat Ditarik - withdrawable balance]
+    D -->|After the holding period, 2 working days by default| E[Saldo Dapat Ditarik - withdrawable balance]
     E -->|Admin requests Penarikan Saldo| F[Withdrawal Pending<br/>amount deducted from the balance at once]
     F -->|Approved| G[Funds transferred to the project owner's account]
     F -->|Rejected| E
@@ -126,7 +126,11 @@ flowchart TD
 
 ### Saldo Tertunda and Saldo Dapat Ditarik
 
-Every successful payment first enters the **Saldo Tertunda** (pending balance). After **2 working days** (Monday to Friday) from the time the payment was received, the system moves it automatically to the **Saldo Dapat Ditarik** (withdrawable balance). The system checks every few minutes, so you do not need to do anything.
+Every successful payment first enters the **Saldo Tertunda** (pending balance). Once the holding period has passed, the system moves it automatically to the **Saldo Dapat Ditarik** (withdrawable balance). The system checks every 5 minutes, so you do not need to do anything.
+
+Indolat sets the holding period for each project; it can't be changed from the admin panel. The default is **2 working days** (Monday to Friday) from when the payment is received.
+
+Example with the default of 2 working days:
 
 | Payment received | Withdrawable from |
 | --- | --- |
@@ -141,7 +145,7 @@ Both figures are shown above the **Penarikan Saldo** table:
 </Frame>
 
 1. **Saldo Dapat Ditarik**: the amount you can withdraw now.
-2. **Saldo Tertunda**: new payments still waiting out the 2 working days.
+2. **Saldo Tertunda**: new payments whose holding period has not passed yet. The text below the figure shows the holding period that applies to your project.
 
 ### Withdrawal rules
 

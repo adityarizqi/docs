@@ -16,7 +16,7 @@ Payments for paid exams are recorded in **Riwayat Transaksi** (Transaction Histo
 
 The flow is:
 
-**A participant pays for an exam → the transaction appears in Riwayat Transaksi → the money enters the Saldo Tertunda (pending balance) → after 2 working days it becomes Saldo Dapat Ditarik (withdrawable balance) → the admin requests a withdrawal to the project owner's account.**
+**A participant pays for an exam → the transaction appears in Riwayat Transaksi → the money enters the Saldo Tertunda (pending balance) → after the holding period (2 working days by default) it becomes Saldo Dapat Ditarik (withdrawable balance) → the admin requests a withdrawal to the project owner's account.**
 
 For example, **Bimbel Prestasi Nusantara** sells **Try Out Intensif SNBT 2027** for **Rp150.000**. Payments from participants such as **Rosa Adinda** and **Bagas Pratama** appear in **Riwayat Transaksi**, and Rina Wulandari, the project owner, withdraws **Rp500.000** to her BCA account.
 
@@ -100,10 +100,14 @@ Open **Administrasi Aplikasi** → **Keuangan** → **Penarikan Saldo**. The pro
 </Frame>
 
 1. **Saldo Dapat Ditarik** (withdrawable balance): the amount you can pay out now. It comes from participant exam payments and from refunds of failed purchases, for example a domain purchase the registrar rejected.
-2. **Saldo Tertunda** (pending balance): new payments that can't be withdrawn yet. Payments become withdrawable 2 working days after they're received.
+2. **Saldo Tertunda** (pending balance): new payments that can't be withdrawn yet. The text below the figure shows the holding period that applies to your project, for example **Pembayaran peserta dapat ditarik setelah 2 hari kerja.** (participant payments can be withdrawn after 2 working days).
 3. **Penarikan Saldo**: the button to request a withdrawal.
 
 > **Example:** Saldo Dapat Ditarik is **Rp750.000** and Saldo Tertunda is **Rp300.000**. Rina can withdraw at most **Rp750.000** right now. The Rp300.000 comes from two payments received yesterday and today.
+
+<Note>
+  Indolat sets the holding period for each project; it can't be changed from the admin panel. The default is 2 working days (Monday to Friday) from when the payment is received. See [Saldo Tertunda and Saldo Dapat Ditarik](/en/konsep/ujian-berbayar-dan-saldo#saldo-tertunda-and-saldo-dapat-ditarik).
+</Note>
 
 ## 3. Set the bank account
 
@@ -159,7 +163,7 @@ The balance is always paid out to the **project owner's** bank account. Before t
     </Frame>
 
     1. **Saldo Dapat Ditarik**: the withdrawable balance (read only).
-    2. **Saldo Tertunda**: the balance still on hold (read only).
+    2. **Saldo Tertunda**: the balance still on hold (read only). The text below it shows your project's holding period.
     3. **Jumlah Penarikan** (withdrawal amount): the amount to pay out, without dots, for example `500000`. The minimum is **Rp10.000** and it can't exceed **Saldo Dapat Ditarik**.
     4. Click **Selanjutnya** (Next).
 
