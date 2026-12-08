@@ -79,6 +79,7 @@ Keadaan tombol pada kartu:
 | **Terkunci** | Tes sebelumnya harus diselesaikan dahulu, jadwal sesi Anda belum diatur, atau tes masih menunggu pembayaran. |
 | **Proses Verifikasi** | Pendaftaran Anda sedang diperiksa penyelenggara. Tes terbuka setelah pendaftaran disetujui. |
 | **Bayar Sekarang** | Pendaftaran menunggu pembayaran. Lihat [Membayar ujian berbayar](#membayar-ujian-berbayar). |
+| **Buat Pembayaran Baru** | Batas bayar sudah lewat. Lihat [Jika batas bayar lewat](#jika-batas-bayar-lewat). |
 
 <Tip>
   Jika tombol tetap **Terkunci** padahal tes sebelumnya sudah selesai dan jadwal sesi sudah tiba, hubungi penyelenggara untuk memastikan Anda sudah dimasukkan ke sesi ujian.
@@ -132,8 +133,55 @@ Ujian berbayar memakai pertanyaan **Metode Pembayaran** pada formulir pendaftara
 </Steps>
 
 <Warning>
-  Bayar sebelum **Batas Bayar**. Jika batas waktu lewat, halaman pembayaran menampilkan **Waktu pembayaran telah habis.** Kode QR tersebut tidak dapat dipakai lagi. Pada ujian yang dibayar sekali di awal, pendaftaran Anda dibatalkan otomatis sehingga Anda perlu mendaftar ulang untuk mendapat kode QR baru. Hubungi penyelenggara jika Anda sudah membayar tetapi statusnya belum berubah.
+  Bayar sebelum **Batas Bayar**. Hubungi penyelenggara jika Anda sudah membayar tetapi statusnya belum berubah.
 </Warning>
+
+### Jika batas bayar lewat
+
+Jika Anda belum membayar sampai **Batas Bayar**, kode QR tidak dapat dipakai lagi dan tes berstatus **Pembayaran Kedaluwarsa**. Pendaftaran Anda tetap tersimpan, sehingga Anda cukup membuat pembayaran baru tanpa mendaftar ulang.
+
+<Steps>
+  <Step title="Klik Buat Pembayaran Baru">
+    Pada **Daftar Tes**, kartu ujian menampilkan status **Pembayaran Kedaluwarsa**.
+
+    <Frame>
+      ![Kartu Tryout Persiapan SNBT 2027 Batch Desember berstatus Pembayaran Kedaluwarsa dengan tombol Buat Pembayaran Baru](/images/peserta/mendaftar-tes/09-kartu-pembayaran-kedaluwarsa.png)
+    </Frame>
+
+    1. **Pembayaran Kedaluwarsa**: batas bayar sudah lewat.
+    2. Klik **Buat Pembayaran Baru**.
+
+    Tombol yang sama tampil di halaman **Detail Pembayaran** yang sudah kedaluwarsa.
+
+    <Frame>
+      ![Halaman Detail Pembayaran dengan pesan Waktu pembayaran telah habis. dan tombol Buat Pembayaran Baru](/images/peserta/mendaftar-tes/10-buat-pembayaran-baru.png)
+    </Frame>
+
+    1. Pesan **Waktu pembayaran telah habis.**
+    2. **Buat Pembayaran Baru**.
+    3. **Status Pembayaran**: **Kedaluwarsa**.
+
+    Jika Anda memilih ujian ini lagi di halaman **Pilih Tes**, ujian berlabel **Pembayaran Kedaluwarsa** dan aplikasi membuka halaman **Detail Pembayaran**-nya, bukan formulir pendaftaran.
+  </Step>
+  <Step title="Bayar dengan kode QR baru">
+    Halaman **Detail Pembayaran** menampilkan kode QR baru.
+
+    <Frame>
+      ![Halaman Detail Pembayaran dengan pemberitahuan Pembayaran baru berhasil dibuat dan batas waktu yang baru](/images/peserta/mendaftar-tes/11-pembayaran-baru-dibuat.png)
+    </Frame>
+
+    1. Pemberitahuan **Pembayaran baru berhasil dibuat. Selesaikan pembayaran sebelum batas waktunya.**
+    2. Batas waktu pembayaran yang baru, 2 jam sejak pembayaran baru dibuat.
+
+    Pindai kode QR, lalu bayar seperti pada langkah **Bayar dengan QRIS** di atas.
+  </Step>
+</Steps>
+
+<Note>
+  - Jika kuota voucher yang Anda pakai sudah habis, pembayaran baru dibuat dengan harga normal, dan muncul pesan bahwa kuota voucher sudah habis.
+  - Pembayaran baru tidak dapat dibuat jika kuota pendaftaran sudah penuh atau tes sudah ditutup. Hubungi penyelenggara.
+  - Jika penyelenggara menolak pendaftaran Anda, ujian hilang dari **Daftar Tes** dan Anda perlu mendaftar ulang.
+</Note>
 
 ## Memperbaiki data pendaftaran
 
@@ -146,20 +194,20 @@ Sebagai contoh, penyelenggara meminta Sinta memperbaiki **Asal Sekolah** pada pe
     Anda menerima email berjudul **Perbaiki Data Pendaftaran** diikuti nama ujian. Email ini berisi isian yang perlu diperbaiki beserta catatan dari penyelenggara. Klik **Perbaiki Data Pendaftaran** pada email.
 
     <Frame>
-      ![Email Perbaikan Data Pendaftaran berisi isian Asal Sekolah dan tombol Perbaiki Data Pendaftaran](/images/peserta/mendaftar-tes/09-email-perbaikan-data.png)
+      ![Email Perbaikan Data Pendaftaran berisi isian Asal Sekolah dan tombol Perbaiki Data Pendaftaran](/images/peserta/mendaftar-tes/12-email-perbaikan-data.png)
     </Frame>
 
     Permintaan yang sama juga tampil di halaman **Daftar Tes** sebagai pemberitahuan **Data pendaftaran perlu diperbaiki**. Anda dapat mengklik **Perbaiki Data Pendaftaran** pada pemberitahuan itu.
 
     <Frame>
-      ![Pemberitahuan Data pendaftaran perlu diperbaiki di halaman Daftar Tes](/images/peserta/mendaftar-tes/10-banner-perbaikan-data.png)
+      ![Pemberitahuan Data pendaftaran perlu diperbaiki di halaman Daftar Tes](/images/peserta/mendaftar-tes/13-banner-perbaikan-data.png)
     </Frame>
 
     Jika diminta masuk, masuk dengan akun yang Anda pakai saat mendaftar. Halaman perbaikan data terbuka setelah Anda masuk.
   </Step>
   <Step title="Perbaiki isian yang ditandai">
     <Frame>
-      ![Halaman Perbaiki Data Pendaftaran dengan isian Asal Sekolah yang perlu diperbaiki](/images/peserta/mendaftar-tes/11-halaman-perbaikan-data.png)
+      ![Halaman Perbaiki Data Pendaftaran dengan isian Asal Sekolah yang perlu diperbaiki](/images/peserta/mendaftar-tes/14-halaman-perbaikan-data.png)
     </Frame>
 
     1. **Perlu diperbaiki**: tanda pada isian yang diminta penyelenggara. **Catatan** di bawah nama isian menjelaskan yang perlu diperbaiki.
@@ -173,7 +221,7 @@ Sebagai contoh, penyelenggara meminta Sinta memperbaiki **Asal Sekolah** pada pe
     Pada jendela **Kirim perbaikan data?**, klik **Ya, kirim**. Setelah dikirim, data tidak dapat diubah lagi dari halaman ini.
 
     <Frame>
-      ![Jendela Kirim perbaikan data? dengan tombol Ya, kirim](/images/peserta/mendaftar-tes/12-konfirmasi-kirim-perbaikan.png)
+      ![Jendela Kirim perbaikan data? dengan tombol Ya, kirim](/images/peserta/mendaftar-tes/15-konfirmasi-kirim-perbaikan.png)
     </Frame>
 
     Muncul pemberitahuan **Perbaikan data pendaftaran berhasil dikirim.**, lalu Anda kembali ke halaman **Daftar Tes**.

@@ -69,7 +69,7 @@ Arti status transaksi:
 
 Jika tagihan kedaluwarsa:
 
-- Pada **Sekali Bayar**, pendaftaran peserta dibatalkan otomatis, sehingga peserta dapat mendaftar ulang dan mendapat tagihan baru.
+- Pada **Sekali Bayar**, pendaftaran peserta tetap tersimpan dengan status **Pembayaran Kedaluwarsa**. Peserta mengklik **Buat Pembayaran Baru** untuk mendapat tagihan baru tanpa mendaftar ulang. Tagihan lama tetap **Kedaluwarsa**, dan tagihan baru tampil sebagai transaksi baru di **Riwayat Transaksi**.
 - Pada **Berbayar per Tes Ujian**, tes kembali ke keadaan belum dibayar dan peserta dapat membuat tagihan baru dari halaman **Daftar Tes**.
 
 ## Siapa yang menanggung biaya transaksi
@@ -116,6 +116,7 @@ flowchart TD
     A[Peserta mendaftar atau memilih tes berbayar] --> B[Tagihan QRIS dibuat<br/>status Pending, batas 2 jam]
     B -->|Peserta membayar| C[Status Sukses]
     B -->|Tidak dibayar sampai batas waktu| X[Status Kedaluwarsa]
+    X -->|Peserta membuat tagihan baru| B
     B -->|Admin klik Tandai Lunas| M[Sukses - Verifikasi Manual<br/>akses peserta dibuka, saldo tidak bertambah]
     C --> D[Saldo Tertunda]
     D -->|Setelah masa tunggu, bawaan 2 hari kerja| E[Saldo Dapat Ditarik]

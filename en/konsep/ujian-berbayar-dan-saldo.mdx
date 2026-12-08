@@ -69,7 +69,7 @@ What the transaction statuses mean:
 
 When a bill expires:
 
-- With **Sekali Bayar**, the participant's registration is cancelled automatically, so the participant can register again and get a new bill.
+- With **Sekali Bayar**, the participant's registration is kept with the status **Pembayaran Kedaluwarsa** (payment expired). The participant clicks **Buat Pembayaran Baru** (create a new payment) to get a new bill without registering again. The old bill stays **Kedaluwarsa**, and the new bill appears as a new transaction in **Riwayat Transaksi**.
 - With **Berbayar per Tes Ujian**, the test goes back to unpaid and the participant can create a new bill from the **Daftar Tes** page.
 
 ## Who bears the transaction fee
@@ -116,6 +116,7 @@ flowchart TD
     A[Participant registers or picks a paid test] --> B[QRIS bill created<br/>status Pending, 2-hour deadline]
     B -->|Participant pays| C[Status Sukses]
     B -->|Not paid before the deadline| X[Status Kedaluwarsa]
+    X -->|Participant creates a new bill| B
     B -->|Admin clicks Tandai Lunas| M[Sukses - Verifikasi Manual<br/>participant gets access, balance unchanged]
     C --> D[Saldo Tertunda - pending balance]
     D -->|After the holding period, 2 working days by default| E[Saldo Dapat Ditarik - withdrawable balance]

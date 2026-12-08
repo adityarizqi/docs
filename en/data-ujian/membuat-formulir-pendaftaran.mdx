@@ -171,7 +171,7 @@ This is the flow participants follow in the participant app, for example `https:
       ![Pilih Tes page with the Tryout Persiapan SNBT 2027 Batch Desember exam selected](/images/data-ujian/membuat-formulir-pendaftaran/13-pilih-ujian.png)
     </Frame>
 
-    1. The participant chooses the exam. Each exam is labelled **Gratis**, its fee (for example **Rp50.000**), or **Kuota Penuh** (Quota Full). Exams already registered for are labelled **Terdaftar** (Registered), **Menunggu Pembayaran** (Awaiting Payment), or **Sedang Verifikasi** (Under Verification).
+    1. The participant chooses the exam. Each exam is labelled **Gratis**, its fee (for example **Rp50.000**), or **Kuota Penuh** (Quota Full). Exams already registered for are labelled **Terdaftar** (Registered), **Menunggu Pembayaran** (Awaiting Payment), **Pembayaran Kedaluwarsa** (Payment Expired), or **Sedang Verifikasi** (Under Verification).
     2. The participant clicks **Selanjutnya** (Next).
   </Step>
   <Step title="The participant fills in the form">
@@ -221,9 +221,17 @@ This is the flow participants follow in the participant app, for example `https:
       ![Detail Pembayaran page with the status Sudah Dibayar](/images/data-ujian/membuat-formulir-pendaftaran/18-pembayaran-berhasil.png)
     </Frame>
 
-    Participants who have not paid by the deadline cannot take the exam. Payment history can be monitored in **Riwayat Transaksi** (Transaction History; see [Transactions and Balance Withdrawals](/en/lainnya/transaksi-dan-penarikan-saldo)).
+    If the deadline passes before the participant pays, the registration is kept with the status **Pembayaran Kedaluwarsa** (Payment Expired), and the participant cannot take the exam yet. The participant can click **Buat Pembayaran Baru** (Create New Payment) in the participant app to get a new QR code without registering again (see [If the payment deadline passes](/en/peserta/mendaftar-tes#if-the-payment-deadline-passes)). Payment history can be monitored in **Riwayat Transaksi** (Transaction History; see [Transactions and Balance Withdrawals](/en/lainnya/transaksi-dan-penarikan-saldo)).
   </Step>
 </Steps>
+
+<Note>
+  A registration whose payment expired:
+
+  - Is not counted in **Kuota Maksimal Pendaftaran** or **Maksimal Penerima Voucher** until the participant creates a new payment. If the registration quota is full, no new payment can be created. If the voucher has run out of slots, the new payment is at the normal price.
+  - Cannot get a new payment once the exam is past its **Tanggal Selesai** (end date) or archived.
+  - Can still be rejected with **Tolak & Hapus**. Once rejected, the participant has to register again.
+</Note>
 
 ## 4. Create voucher codes
 
@@ -332,20 +340,24 @@ Until verified, the exam shows a **Proses Verifikasi** (Verification in Progress
       ![Participants with status Menunggu Verifikasi and the Verifikasi Peserta button](/images/data-ujian/membuat-formulir-pendaftaran/29-daftar-peserta-menunggu-verifikasi.png)
     </Frame>
 
-    Participants who have not paid have the status **Menunggu Pembayaran** (Awaiting Payment) and cannot be verified yet.
+    Participants who have not paid have the status **Menunggu Pembayaran** (Awaiting Payment) and cannot be verified yet. Once the payment deadline passes, the status becomes **Pembayaran Kedaluwarsa** (Payment Expired) until the participant creates a new payment.
+
+    <Frame>
+      ![Participant Sinta Maharani with status Pembayaran Kedaluwarsa](/images/data-ujian/membuat-formulir-pendaftaran/30-peserta-pembayaran-kedaluwarsa.png)
+    </Frame>
   </Step>
   <Step title="Review the form answers and click Verifikasi">
     The **Verifikasi Peserta** window shows the participant's form answers. Click **Verifikasi** (Verify) if the data is correct.
 
     <Frame>
-      ![Verifikasi Peserta window with Dimas Prasetyo's form answers](/images/data-ujian/membuat-formulir-pendaftaran/30-modal-verifikasi-peserta.png)
+      ![Verifikasi Peserta window with Dimas Prasetyo's form answers](/images/data-ujian/membuat-formulir-pendaftaran/31-modal-verifikasi-peserta.png)
     </Frame>
   </Step>
   <Step title="The participant becomes Aktif">
     The system shows the notification **Berhasil Verifikasi Peserta** (Participant verified) and the participant's status changes to **Aktif** (Active).
 
     <Frame>
-      ![Participant Dimas Prasetyo with status Aktif after verification](/images/data-ujian/membuat-formulir-pendaftaran/31-peserta-aktif-setelah-verifikasi.png)
+      ![Participant Dimas Prasetyo with status Aktif after verification](/images/data-ujian/membuat-formulir-pendaftaran/32-peserta-aktif-setelah-verifikasi.png)
     </Frame>
   </Step>
 </Steps>
@@ -367,14 +379,14 @@ If some form answers are wrong, for example a WhatsApp number with a missing dig
     Open the **Daftar Peserta Ujian** tab on the exam detail page, then click **Minta Revisi** on the participant's row.
 
     <Frame>
-      ![Minta Revisi button on participant Fitri Handayani, who is awaiting verification](/images/data-ujian/membuat-formulir-pendaftaran/32-tombol-minta-revisi.png)
+      ![Minta Revisi button on participant Fitri Handayani, who is awaiting verification](/images/data-ujian/membuat-formulir-pendaftaran/33-tombol-minta-revisi.png)
     </Frame>
   </Step>
   <Step title="Mark the answers to fix">
     The **Minta Revisi Data Pendaftaran** (Request Registration Data Revision) window lists every form answer with the participant's current answer.
 
     <Frame>
-      ![Minta Revisi Data Pendaftaran window with the Nomor WhatsApp and Asal Sekolah answers marked](/images/data-ujian/membuat-formulir-pendaftaran/33-jendela-minta-revisi.png)
+      ![Minta Revisi Data Pendaftaran window with the Nomor WhatsApp and Asal Sekolah answers marked](/images/data-ujian/membuat-formulir-pendaftaran/34-jendela-minta-revisi.png)
     </Frame>
 
     1. Tick **Perlu diperbaiki** (Needs fixing) on each wrong answer. Tick at least one answer.
@@ -386,7 +398,7 @@ If some form answers are wrong, for example a WhatsApp number with a missing dig
     The system shows the notification **Permintaan Revisi Terkirim** (Revision request sent). The participant receives an email listing the answers to fix, your notes, and a **Perbaiki Data Pendaftaran** (Fix Registration Data) button. The same notice appears on the participant's **Daftar Tes** page.
 
     <Frame>
-      ![Participant Fitri Handayani with status Menunggu Revisi Peserta and the Batalkan Revisi button](/images/data-ujian/membuat-formulir-pendaftaran/34-peserta-menunggu-revisi.png)
+      ![Participant Fitri Handayani with status Menunggu Revisi Peserta and the Batalkan Revisi button](/images/data-ujian/membuat-formulir-pendaftaran/35-peserta-menunggu-revisi.png)
     </Frame>
 
     1. The participant's status changes to **Menunggu Revisi Peserta** (Awaiting Participant Revision).
@@ -396,7 +408,7 @@ If some form answers are wrong, for example a WhatsApp number with a missing dig
     Once the participant sends the fixes, a participant who was not yet verified returns to **Menunggu Verifikasi**. Click **Verifikasi Peserta**. Fixed answers carry the **Direvisi** (Revised) badge, with the old answer below them after **Sebelumnya:** (Previously:).
 
     <Frame>
-      ![Verifikasi Peserta window with the Nomor WhatsApp and Asal Sekolah answers marked Direvisi](/images/data-ujian/membuat-formulir-pendaftaran/35-verifikasi-data-direvisi.png)
+      ![Verifikasi Peserta window with the Nomor WhatsApp and Asal Sekolah answers marked Direvisi](/images/data-ujian/membuat-formulir-pendaftaran/36-verifikasi-data-direvisi.png)
     </Frame>
 
     If the data is correct, click **Verifikasi**. A participant who was already **Aktif** stays **Aktif**, and their new answers appear on the **Detail Peserta** page (see [Viewing the form answers of verified participants](#viewing-the-form-answers-of-verified-participants)).
@@ -414,13 +426,13 @@ If some form answers are wrong, for example a WhatsApp number with a missing dig
 Click **Lihat** (View) on the participant in the **Daftar Peserta Ujian** tab.
 
 <Frame>
-  ![Lihat button on participant Salsabila Putri](/images/data-ujian/membuat-formulir-pendaftaran/36-tombol-lihat-peserta.png)
+  ![Lihat button on participant Salsabila Putri](/images/data-ujian/membuat-formulir-pendaftaran/37-tombol-lihat-peserta.png)
 </Frame>
 
 The form answers appear in the **Formulir Pendaftaran** section of the **Detail Peserta** (Participant Detail) page.
 
 <Frame>
-  ![Formulir Pendaftaran section on the Detail Peserta page](/images/data-ujian/membuat-formulir-pendaftaran/37-isian-formulir-detail-peserta.png)
+  ![Formulir Pendaftaran section on the Detail Peserta page](/images/data-ujian/membuat-formulir-pendaftaran/38-isian-formulir-detail-peserta.png)
 </Frame>
 
 ### Turning off verification
@@ -428,7 +440,7 @@ The form answers appear in the **Formulir Pendaftaran** section of the **Detail 
 If registrants do not need to be checked, open the registration form settings, then:
 
 <Frame>
-  ![Apakah Formulir Pendaftaran Perlu Diverifikasi turned off](/images/data-ujian/membuat-formulir-pendaftaran/38-nonaktifkan-verifikasi.png)
+  ![Apakah Formulir Pendaftaran Perlu Diverifikasi turned off](/images/data-ujian/membuat-formulir-pendaftaran/39-nonaktifkan-verifikasi.png)
 </Frame>
 
 1. Turn off **Apakah Formulir Pendaftaran Perlu Diverifikasi?**.
@@ -437,7 +449,7 @@ If registrants do not need to be checked, open the registration form settings, t
 New registrants become **Aktif** right after registering (and after paying, for paid exams). Registrants who already have the status **Menunggu Verifikasi** still need to be verified.
 
 <Frame>
-  ![Participant Wulan Anggraini active right away without verification](/images/data-ujian/membuat-formulir-pendaftaran/39-peserta-langsung-aktif.png)
+  ![Participant Wulan Anggraini active right away without verification](/images/data-ujian/membuat-formulir-pendaftaran/40-peserta-langsung-aktif.png)
 </Frame>
 
 ### Limiting the registration quota
@@ -445,10 +457,10 @@ New registrants become **Aktif** right after registering (and after paying, for 
 Example: you only have 200 places.
 
 <Frame>
-  ![Kuota Maksimal Pendaftaran set to 200](/images/data-ujian/membuat-formulir-pendaftaran/40-kuota-maksimal-pendaftaran.png)
+  ![Kuota Maksimal Pendaftaran set to 200](/images/data-ujian/membuat-formulir-pendaftaran/41-kuota-maksimal-pendaftaran.png)
 </Frame>
 
 1. Fill in **Kuota Maksimal Pendaftaran**, for example **200**.
 2. Click **Perbarui Pengaturan**.
 
-The quota counts all exam participants, including those added by admins. Once the quota is reached, the exam is labelled **Kuota Penuh** on the registration page and further participants cannot register.
+The quota counts all exam participants, including those added by admins. Registrants whose payment expired are not counted until they create a new payment. Once the quota is reached, the exam is labelled **Kuota Penuh** on the registration page and further participants cannot register.

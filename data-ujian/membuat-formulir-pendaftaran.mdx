@@ -171,7 +171,7 @@ Berikut alur yang dilalui peserta di aplikasi peserta, misalnya `https://prestas
       ![Halaman Pilih Tes dengan ujian Tryout Persiapan SNBT 2027 Batch Desember dipilih](/images/data-ujian/membuat-formulir-pendaftaran/13-pilih-ujian.png)
     </Frame>
 
-    1. Peserta memilih ujian. Setiap ujian diberi label **Gratis**, biaya (misalnya **Rp50.000**), atau **Kuota Penuh**. Ujian yang sudah didaftari diberi label **Terdaftar**, **Menunggu Pembayaran**, atau **Sedang Verifikasi**.
+    1. Peserta memilih ujian. Setiap ujian diberi label **Gratis**, biaya (misalnya **Rp50.000**), atau **Kuota Penuh**. Ujian yang sudah didaftari diberi label **Terdaftar**, **Menunggu Pembayaran**, **Pembayaran Kedaluwarsa**, atau **Sedang Verifikasi**.
     2. Peserta klik **Selanjutnya**.
   </Step>
   <Step title="Peserta mengisi formulir">
@@ -221,9 +221,17 @@ Berikut alur yang dilalui peserta di aplikasi peserta, misalnya `https://prestas
       ![Halaman Detail Pembayaran dengan status Sudah Dibayar](/images/data-ujian/membuat-formulir-pendaftaran/18-pembayaran-berhasil.png)
     </Frame>
 
-    Peserta yang belum membayar sampai batas waktu tidak dapat mengikuti ujian. Riwayat pembayaran dapat dipantau pada **Riwayat Transaksi** (lihat [Transaksi dan Penarikan Saldo](/lainnya/transaksi-dan-penarikan-saldo)).
+    Jika batas waktu lewat sebelum peserta membayar, pendaftarannya tetap tersimpan dengan status **Pembayaran Kedaluwarsa**, dan peserta belum dapat mengikuti ujian. Peserta dapat mengklik **Buat Pembayaran Baru** di aplikasi peserta untuk mendapat kode QR baru tanpa mendaftar ulang (lihat [Jika batas bayar lewat](/peserta/mendaftar-tes#jika-batas-bayar-lewat)). Riwayat pembayaran dapat dipantau pada **Riwayat Transaksi** (lihat [Transaksi dan Penarikan Saldo](/lainnya/transaksi-dan-penarikan-saldo)).
   </Step>
 </Steps>
+
+<Note>
+  Pendaftaran yang pembayarannya kedaluwarsa:
+
+  - Tidak dihitung dalam **Kuota Maksimal Pendaftaran** dan **Maksimal Penerima Voucher** sampai peserta membuat pembayaran baru. Jika kuota pendaftaran sudah penuh, pembayaran baru tidak dapat dibuat. Jika kuota voucher sudah habis, pembayaran baru dibuat dengan harga normal.
+  - Tidak dapat dibuatkan pembayaran baru jika ujian sudah melewati **Tanggal Selesai** atau diarsipkan.
+  - Tetap dapat ditolak dengan **Tolak & Hapus**. Setelah ditolak, peserta harus mendaftar ulang.
+</Note>
 
 ## 4. Membuat kode voucher
 
@@ -332,20 +340,24 @@ Selama belum diverifikasi, ujian tampil dengan tombol **Proses Verifikasi** di h
       ![Peserta berstatus Menunggu Verifikasi dan tombol Verifikasi Peserta](/images/data-ujian/membuat-formulir-pendaftaran/29-daftar-peserta-menunggu-verifikasi.png)
     </Frame>
 
-    Peserta yang belum membayar berstatus **Menunggu Pembayaran** dan belum dapat diverifikasi.
+    Peserta yang belum membayar berstatus **Menunggu Pembayaran** dan belum dapat diverifikasi. Jika batas bayar lewat, statusnya menjadi **Pembayaran Kedaluwarsa** sampai peserta membuat pembayaran baru.
+
+    <Frame>
+      ![Peserta Sinta Maharani berstatus Pembayaran Kedaluwarsa](/images/data-ujian/membuat-formulir-pendaftaran/30-peserta-pembayaran-kedaluwarsa.png)
+    </Frame>
   </Step>
   <Step title="Periksa isian formulir lalu klik Verifikasi">
     Jendela **Verifikasi Peserta** menampilkan jawaban formulir peserta. Klik **Verifikasi** jika data sudah sesuai.
 
     <Frame>
-      ![Jendela Verifikasi Peserta berisi jawaban formulir Dimas Prasetyo](/images/data-ujian/membuat-formulir-pendaftaran/30-modal-verifikasi-peserta.png)
+      ![Jendela Verifikasi Peserta berisi jawaban formulir Dimas Prasetyo](/images/data-ujian/membuat-formulir-pendaftaran/31-modal-verifikasi-peserta.png)
     </Frame>
   </Step>
   <Step title="Peserta menjadi Aktif">
     Sistem menampilkan notifikasi **Berhasil Verifikasi Peserta** dan status peserta berubah menjadi **Aktif**.
 
     <Frame>
-      ![Peserta Dimas Prasetyo berstatus Aktif setelah diverifikasi](/images/data-ujian/membuat-formulir-pendaftaran/31-peserta-aktif-setelah-verifikasi.png)
+      ![Peserta Dimas Prasetyo berstatus Aktif setelah diverifikasi](/images/data-ujian/membuat-formulir-pendaftaran/32-peserta-aktif-setelah-verifikasi.png)
     </Frame>
   </Step>
 </Steps>
@@ -367,14 +379,14 @@ Jika sebagian isian formulir keliru, misalnya nomor WhatsApp kurang digit atau n
     Buka tab **Daftar Peserta Ujian** pada halaman detail ujian, lalu klik **Minta Revisi** pada baris peserta.
 
     <Frame>
-      ![Tombol Minta Revisi pada peserta Fitri Handayani yang menunggu verifikasi](/images/data-ujian/membuat-formulir-pendaftaran/32-tombol-minta-revisi.png)
+      ![Tombol Minta Revisi pada peserta Fitri Handayani yang menunggu verifikasi](/images/data-ujian/membuat-formulir-pendaftaran/33-tombol-minta-revisi.png)
     </Frame>
   </Step>
   <Step title="Tandai isian yang perlu diperbaiki">
     Jendela **Minta Revisi Data Pendaftaran** menampilkan setiap isian formulir beserta jawaban peserta saat ini.
 
     <Frame>
-      ![Jendela Minta Revisi Data Pendaftaran dengan isian Nomor WhatsApp dan Asal Sekolah ditandai](/images/data-ujian/membuat-formulir-pendaftaran/33-jendela-minta-revisi.png)
+      ![Jendela Minta Revisi Data Pendaftaran dengan isian Nomor WhatsApp dan Asal Sekolah ditandai](/images/data-ujian/membuat-formulir-pendaftaran/34-jendela-minta-revisi.png)
     </Frame>
 
     1. Centang **Perlu diperbaiki** pada isian yang keliru. Centang minimal satu isian.
@@ -386,7 +398,7 @@ Jika sebagian isian formulir keliru, misalnya nomor WhatsApp kurang digit atau n
     Sistem menampilkan notifikasi **Permintaan Revisi Terkirim**. Peserta menerima email berisi daftar isian yang perlu diperbaiki, catatan Anda, dan tombol **Perbaiki Data Pendaftaran**. Pemberitahuan yang sama tampil di halaman **Daftar Tes** peserta.
 
     <Frame>
-      ![Peserta Fitri Handayani berstatus Menunggu Revisi Peserta dengan tombol Batalkan Revisi](/images/data-ujian/membuat-formulir-pendaftaran/34-peserta-menunggu-revisi.png)
+      ![Peserta Fitri Handayani berstatus Menunggu Revisi Peserta dengan tombol Batalkan Revisi](/images/data-ujian/membuat-formulir-pendaftaran/35-peserta-menunggu-revisi.png)
     </Frame>
 
     1. Status peserta berubah menjadi **Menunggu Revisi Peserta**.
@@ -396,7 +408,7 @@ Jika sebagian isian formulir keliru, misalnya nomor WhatsApp kurang digit atau n
     Setelah peserta mengirim perbaikan, peserta yang belum diverifikasi kembali berstatus **Menunggu Verifikasi**. Klik **Verifikasi Peserta**. Isian yang diperbaiki diberi tanda **Direvisi**, dan jawaban lamanya tampil di bawah dengan keterangan **Sebelumnya:**.
 
     <Frame>
-      ![Jendela Verifikasi Peserta dengan isian Nomor WhatsApp dan Asal Sekolah bertanda Direvisi](/images/data-ujian/membuat-formulir-pendaftaran/35-verifikasi-data-direvisi.png)
+      ![Jendela Verifikasi Peserta dengan isian Nomor WhatsApp dan Asal Sekolah bertanda Direvisi](/images/data-ujian/membuat-formulir-pendaftaran/36-verifikasi-data-direvisi.png)
     </Frame>
 
     Jika data sudah sesuai, klik **Verifikasi**. Peserta yang sudah **Aktif** tetap berstatus **Aktif**, dan jawaban barunya tampil di halaman **Detail Peserta** (lihat [Melihat isian formulir peserta yang sudah diverifikasi](#melihat-isian-formulir-peserta-yang-sudah-diverifikasi)).
@@ -414,13 +426,13 @@ Jika sebagian isian formulir keliru, misalnya nomor WhatsApp kurang digit atau n
 Klik **Lihat** pada peserta di tab **Daftar Peserta Ujian**.
 
 <Frame>
-  ![Tombol Lihat pada peserta Salsabila Putri](/images/data-ujian/membuat-formulir-pendaftaran/36-tombol-lihat-peserta.png)
+  ![Tombol Lihat pada peserta Salsabila Putri](/images/data-ujian/membuat-formulir-pendaftaran/37-tombol-lihat-peserta.png)
 </Frame>
 
 Jawaban formulir tampil pada bagian **Formulir Pendaftaran** di halaman **Detail Peserta**.
 
 <Frame>
-  ![Bagian Formulir Pendaftaran pada halaman Detail Peserta](/images/data-ujian/membuat-formulir-pendaftaran/37-isian-formulir-detail-peserta.png)
+  ![Bagian Formulir Pendaftaran pada halaman Detail Peserta](/images/data-ujian/membuat-formulir-pendaftaran/38-isian-formulir-detail-peserta.png)
 </Frame>
 
 ### Menonaktifkan verifikasi
@@ -428,7 +440,7 @@ Jawaban formulir tampil pada bagian **Formulir Pendaftaran** di halaman **Detail
 Jika pendaftar tidak perlu diperiksa, buka pengaturan formulir pendaftaran, lalu:
 
 <Frame>
-  ![Pengaturan Apakah Formulir Pendaftaran Perlu Diverifikasi dinonaktifkan](/images/data-ujian/membuat-formulir-pendaftaran/38-nonaktifkan-verifikasi.png)
+  ![Pengaturan Apakah Formulir Pendaftaran Perlu Diverifikasi dinonaktifkan](/images/data-ujian/membuat-formulir-pendaftaran/39-nonaktifkan-verifikasi.png)
 </Frame>
 
 1. Nonaktifkan **Apakah Formulir Pendaftaran Perlu Diverifikasi?**.
@@ -437,7 +449,7 @@ Jika pendaftar tidak perlu diperiksa, buka pengaturan formulir pendaftaran, lalu
 Pendaftar berikutnya langsung berstatus **Aktif** setelah mendaftar (dan setelah membayar, untuk ujian berbayar). Pendaftar yang sudah berstatus **Menunggu Verifikasi** tetap perlu diverifikasi.
 
 <Frame>
-  ![Peserta Wulan Anggraini langsung berstatus Aktif tanpa verifikasi](/images/data-ujian/membuat-formulir-pendaftaran/39-peserta-langsung-aktif.png)
+  ![Peserta Wulan Anggraini langsung berstatus Aktif tanpa verifikasi](/images/data-ujian/membuat-formulir-pendaftaran/40-peserta-langsung-aktif.png)
 </Frame>
 
 ### Membatasi kuota pendaftaran
@@ -445,10 +457,10 @@ Pendaftar berikutnya langsung berstatus **Aktif** setelah mendaftar (dan setelah
 Contoh: Anda hanya menyediakan 200 tempat.
 
 <Frame>
-  ![Kuota Maksimal Pendaftaran diisi 200](/images/data-ujian/membuat-formulir-pendaftaran/40-kuota-maksimal-pendaftaran.png)
+  ![Kuota Maksimal Pendaftaran diisi 200](/images/data-ujian/membuat-formulir-pendaftaran/41-kuota-maksimal-pendaftaran.png)
 </Frame>
 
 1. Isi **Kuota Maksimal Pendaftaran**, contoh **200**.
 2. Klik **Perbarui Pengaturan**.
 
-Kuota dihitung dari seluruh peserta ujian, termasuk peserta yang ditambahkan admin. Setelah kuota tercapai, ujian diberi label **Kuota Penuh** di halaman pendaftaran dan peserta berikutnya tidak dapat mendaftar.
+Kuota dihitung dari seluruh peserta ujian, termasuk peserta yang ditambahkan admin. Pendaftar yang pembayarannya kedaluwarsa tidak dihitung sampai membuat pembayaran baru. Setelah kuota tercapai, ujian diberi label **Kuota Penuh** di halaman pendaftaran dan peserta berikutnya tidak dapat mendaftar.
