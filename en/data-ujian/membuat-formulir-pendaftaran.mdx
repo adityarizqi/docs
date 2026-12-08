@@ -1,9 +1,9 @@
 ---
 title: "Participant Registration Form"
-description: "How to open self-registration, build the registration form, set up payment and voucher codes, and verify participants and limit the registration quota."
+description: "How to open self-registration, build the registration form, set up payment and voucher codes, verify participants, request fixes to registration data, and limit the registration quota."
 ---
 
-The registration form contains the questions participants answer when they register for an exam themselves in the participant app. This page explains how to open registration, build the form questions, charge a registration fee, offer voucher codes, verify registrants, and limit the quota.
+The registration form contains the questions participants answer when they register for an exam themselves in the participant app. This page explains how to open registration, build the form questions, charge a registration fee, offer voucher codes, verify registrants, ask registrants to fix their form answers, and limit the quota.
 
 <Info>
   Menu location: **Portal** → **Platform Ujian (CBT)** → **Manajemen Ujian** → **Data Ujian** (Exam Data) → **Detail** on the exam → **Formulir Pendaftaran** (Registration Form) tab.
@@ -351,21 +351,76 @@ Until verified, the exam shows a **Proses Verifikasi** (Verification in Progress
 </Steps>
 
 <Tip>
-  To verify many participants at once, tick them in the table, then choose **Tindakan** (Actions) → **Verifikasi Peserta**. To reject a registrant, click **Tolak & Hapus** (Reject & Delete) on their row.
+  To verify many participants at once, tick them in the table, then choose **Tindakan** (Actions) → **Verifikasi Peserta**.
 </Tip>
+
+To reject a registrant, click **Tolak & Hapus** (Reject & Delete) on their row. The registration is deleted, and the participant has to register again to take the exam. If only some answers are wrong, use **Minta Revisi** (Request Revision) instead (see [Asking participants to fix their form answers](#asking-participants-to-fix-their-form-answers)).
+
+### Asking participants to fix their form answers
+
+If some form answers are wrong, for example a WhatsApp number with a missing digit or an abbreviated school name, ask the participant to fix them. The participant only fixes the answers you mark, without registering or paying again.
+
+**Minta Revisi** is available for participants who filled in the registration form, whether their status is **Menunggu Verifikasi** or already **Aktif**.
+
+<Steps>
+  <Step title="Click Minta Revisi">
+    Open the **Daftar Peserta Ujian** tab on the exam detail page, then click **Minta Revisi** on the participant's row.
+
+    <Frame>
+      ![Minta Revisi button on participant Fitri Handayani, who is awaiting verification](/images/data-ujian/membuat-formulir-pendaftaran/32-tombol-minta-revisi.png)
+    </Frame>
+  </Step>
+  <Step title="Mark the answers to fix">
+    The **Minta Revisi Data Pendaftaran** (Request Registration Data Revision) window lists every form answer with the participant's current answer.
+
+    <Frame>
+      ![Minta Revisi Data Pendaftaran window with the Nomor WhatsApp and Asal Sekolah answers marked](/images/data-ujian/membuat-formulir-pendaftaran/33-jendela-minta-revisi.png)
+    </Frame>
+
+    1. Tick **Perlu diperbaiki** (Needs fixing) on each wrong answer. Tick at least one answer.
+    2. Fill in **Catatan untuk peserta** (Note for the participant) to explain what to fix, for example **Nomor WhatsApp kurang digit. Tulis nomor lengkap yang aktif.**
+    3. Fill in **Catatan umum (opsional)** (General note, optional) for a message that applies to all answers.
+    4. Click **Kirim Permintaan Revisi** (Send Revision Request).
+  </Step>
+  <Step title="Wait for the participant to send the fixes">
+    The system shows the notification **Permintaan Revisi Terkirim** (Revision request sent). The participant receives an email listing the answers to fix, your notes, and a **Perbaiki Data Pendaftaran** (Fix Registration Data) button. The same notice appears on the participant's **Daftar Tes** page.
+
+    <Frame>
+      ![Participant Fitri Handayani with status Menunggu Revisi Peserta and the Batalkan Revisi button](/images/data-ujian/membuat-formulir-pendaftaran/34-peserta-menunggu-revisi.png)
+    </Frame>
+
+    1. The participant's status changes to **Menunggu Revisi Peserta** (Awaiting Participant Revision).
+    2. Click **Batalkan Revisi** (Cancel Revision) to withdraw the request. The link in the participant's email stops working.
+  </Step>
+  <Step title="Check the fixed answers">
+    Once the participant sends the fixes, a participant who was not yet verified returns to **Menunggu Verifikasi**. Click **Verifikasi Peserta**. Fixed answers carry the **Direvisi** (Revised) badge, with the old answer below them after **Sebelumnya:** (Previously:).
+
+    <Frame>
+      ![Verifikasi Peserta window with the Nomor WhatsApp and Asal Sekolah answers marked Direvisi](/images/data-ujian/membuat-formulir-pendaftaran/35-verifikasi-data-direvisi.png)
+    </Frame>
+
+    If the data is correct, click **Verifikasi**. A participant who was already **Aktif** stays **Aktif**, and their new answers appear on the **Detail Peserta** page (see [Viewing the form answers of verified participants](#viewing-the-form-answers-of-verified-participants)).
+  </Step>
+</Steps>
+
+<Note>
+  - Each participant has at most one open revision request. To change the marked answers, click **Batalkan Revisi**, then click **Minta Revisi** again.
+  - If you verify the participant before they send the fixes, the revision request is cancelled and the participant is verified with the current data.
+  - A revision request does not change payments or exam results. A participant who is already **Aktif** can still take the exam while the request is open.
+</Note>
 
 ### Viewing the form answers of verified participants
 
 Click **Lihat** (View) on the participant in the **Daftar Peserta Ujian** tab.
 
 <Frame>
-  ![Lihat button on participant Salsabila Putri](/images/data-ujian/membuat-formulir-pendaftaran/32-tombol-lihat-peserta.png)
+  ![Lihat button on participant Salsabila Putri](/images/data-ujian/membuat-formulir-pendaftaran/36-tombol-lihat-peserta.png)
 </Frame>
 
 The form answers appear in the **Formulir Pendaftaran** section of the **Detail Peserta** (Participant Detail) page.
 
 <Frame>
-  ![Formulir Pendaftaran section on the Detail Peserta page](/images/data-ujian/membuat-formulir-pendaftaran/33-isian-formulir-detail-peserta.png)
+  ![Formulir Pendaftaran section on the Detail Peserta page](/images/data-ujian/membuat-formulir-pendaftaran/37-isian-formulir-detail-peserta.png)
 </Frame>
 
 ### Turning off verification
@@ -373,7 +428,7 @@ The form answers appear in the **Formulir Pendaftaran** section of the **Detail 
 If registrants do not need to be checked, open the registration form settings, then:
 
 <Frame>
-  ![Apakah Formulir Pendaftaran Perlu Diverifikasi turned off](/images/data-ujian/membuat-formulir-pendaftaran/34-nonaktifkan-verifikasi.png)
+  ![Apakah Formulir Pendaftaran Perlu Diverifikasi turned off](/images/data-ujian/membuat-formulir-pendaftaran/38-nonaktifkan-verifikasi.png)
 </Frame>
 
 1. Turn off **Apakah Formulir Pendaftaran Perlu Diverifikasi?**.
@@ -382,7 +437,7 @@ If registrants do not need to be checked, open the registration form settings, t
 New registrants become **Aktif** right after registering (and after paying, for paid exams). Registrants who already have the status **Menunggu Verifikasi** still need to be verified.
 
 <Frame>
-  ![Participant Wulan Anggraini active right away without verification](/images/data-ujian/membuat-formulir-pendaftaran/35-peserta-langsung-aktif.png)
+  ![Participant Wulan Anggraini active right away without verification](/images/data-ujian/membuat-formulir-pendaftaran/39-peserta-langsung-aktif.png)
 </Frame>
 
 ### Limiting the registration quota
@@ -390,7 +445,7 @@ New registrants become **Aktif** right after registering (and after paying, for 
 Example: you only have 200 places.
 
 <Frame>
-  ![Kuota Maksimal Pendaftaran set to 200](/images/data-ujian/membuat-formulir-pendaftaran/36-kuota-maksimal-pendaftaran.png)
+  ![Kuota Maksimal Pendaftaran set to 200](/images/data-ujian/membuat-formulir-pendaftaran/40-kuota-maksimal-pendaftaran.png)
 </Frame>
 
 1. Fill in **Kuota Maksimal Pendaftaran**, for example **200**.

@@ -1,9 +1,9 @@
 ---
 title: "Formulir Pendaftaran Peserta"
-description: "Cara membuka pendaftaran mandiri, menyusun formulir pendaftaran, mengatur pembayaran dan kode voucher, serta memverifikasi peserta dan membatasi kuota pendaftaran."
+description: "Cara membuka pendaftaran mandiri, menyusun formulir pendaftaran, mengatur pembayaran dan kode voucher, memverifikasi peserta, meminta perbaikan data pendaftaran, dan membatasi kuota pendaftaran."
 ---
 
-Formulir pendaftaran berisi pertanyaan yang diisi peserta ketika mendaftar ujian secara mandiri di aplikasi peserta. Halaman ini menjelaskan cara membuka pendaftaran, menyusun pertanyaan formulir, menagih biaya pendaftaran, memberikan kode voucher, memverifikasi pendaftar, dan membatasi kuota.
+Formulir pendaftaran berisi pertanyaan yang diisi peserta ketika mendaftar ujian secara mandiri di aplikasi peserta. Halaman ini menjelaskan cara membuka pendaftaran, menyusun pertanyaan formulir, menagih biaya pendaftaran, memberikan kode voucher, memverifikasi pendaftar, meminta pendaftar memperbaiki isian formulir, dan membatasi kuota.
 
 <Info>
   Lokasi menu: **Portal** → **Platform Ujian (CBT)** → **Manajemen Ujian** → **Data Ujian** → **Detail** pada ujian → tab **Formulir Pendaftaran**.
@@ -351,21 +351,76 @@ Selama belum diverifikasi, ujian tampil dengan tombol **Proses Verifikasi** di h
 </Steps>
 
 <Tip>
-  Untuk memverifikasi banyak peserta sekaligus, centang peserta pada tabel, lalu pilih **Tindakan** → **Verifikasi Peserta**. Untuk menolak pendaftar, klik **Tolak & Hapus** pada barisnya.
+  Untuk memverifikasi banyak peserta sekaligus, centang peserta pada tabel, lalu pilih **Tindakan** → **Verifikasi Peserta**.
 </Tip>
+
+Untuk menolak pendaftar, klik **Tolak & Hapus** pada barisnya. Pendaftaran dihapus, dan peserta harus mendaftar ulang jika ingin mengikuti ujian. Jika hanya sebagian isian yang keliru, gunakan **Minta Revisi** (lihat [Meminta peserta memperbaiki isian formulir](#meminta-peserta-memperbaiki-isian-formulir)).
+
+### Meminta peserta memperbaiki isian formulir
+
+Jika sebagian isian formulir keliru, misalnya nomor WhatsApp kurang digit atau nama sekolah disingkat, minta peserta memperbaikinya. Peserta hanya memperbaiki isian yang Anda tandai, tanpa mendaftar atau membayar lagi.
+
+**Minta Revisi** tersedia untuk peserta yang mengisi formulir pendaftaran, baik yang berstatus **Menunggu Verifikasi** maupun yang sudah **Aktif**.
+
+<Steps>
+  <Step title="Klik Minta Revisi">
+    Buka tab **Daftar Peserta Ujian** pada halaman detail ujian, lalu klik **Minta Revisi** pada baris peserta.
+
+    <Frame>
+      ![Tombol Minta Revisi pada peserta Fitri Handayani yang menunggu verifikasi](/images/data-ujian/membuat-formulir-pendaftaran/32-tombol-minta-revisi.png)
+    </Frame>
+  </Step>
+  <Step title="Tandai isian yang perlu diperbaiki">
+    Jendela **Minta Revisi Data Pendaftaran** menampilkan setiap isian formulir beserta jawaban peserta saat ini.
+
+    <Frame>
+      ![Jendela Minta Revisi Data Pendaftaran dengan isian Nomor WhatsApp dan Asal Sekolah ditandai](/images/data-ujian/membuat-formulir-pendaftaran/33-jendela-minta-revisi.png)
+    </Frame>
+
+    1. Centang **Perlu diperbaiki** pada isian yang keliru. Centang minimal satu isian.
+    2. Isi **Catatan untuk peserta** untuk menjelaskan yang perlu diperbaiki, contoh **Nomor WhatsApp kurang digit. Tulis nomor lengkap yang aktif.**
+    3. Isi **Catatan umum (opsional)** jika ada pesan yang berlaku untuk semua isian.
+    4. Klik **Kirim Permintaan Revisi**.
+  </Step>
+  <Step title="Tunggu peserta mengirim perbaikan">
+    Sistem menampilkan notifikasi **Permintaan Revisi Terkirim**. Peserta menerima email berisi daftar isian yang perlu diperbaiki, catatan Anda, dan tombol **Perbaiki Data Pendaftaran**. Pemberitahuan yang sama tampil di halaman **Daftar Tes** peserta.
+
+    <Frame>
+      ![Peserta Fitri Handayani berstatus Menunggu Revisi Peserta dengan tombol Batalkan Revisi](/images/data-ujian/membuat-formulir-pendaftaran/34-peserta-menunggu-revisi.png)
+    </Frame>
+
+    1. Status peserta berubah menjadi **Menunggu Revisi Peserta**.
+    2. Klik **Batalkan Revisi** untuk menarik permintaan. Tautan di email peserta tidak berlaku lagi.
+  </Step>
+  <Step title="Periksa isian yang sudah diperbaiki">
+    Setelah peserta mengirim perbaikan, peserta yang belum diverifikasi kembali berstatus **Menunggu Verifikasi**. Klik **Verifikasi Peserta**. Isian yang diperbaiki diberi tanda **Direvisi**, dan jawaban lamanya tampil di bawah dengan keterangan **Sebelumnya:**.
+
+    <Frame>
+      ![Jendela Verifikasi Peserta dengan isian Nomor WhatsApp dan Asal Sekolah bertanda Direvisi](/images/data-ujian/membuat-formulir-pendaftaran/35-verifikasi-data-direvisi.png)
+    </Frame>
+
+    Jika data sudah sesuai, klik **Verifikasi**. Peserta yang sudah **Aktif** tetap berstatus **Aktif**, dan jawaban barunya tampil di halaman **Detail Peserta** (lihat [Melihat isian formulir peserta yang sudah diverifikasi](#melihat-isian-formulir-peserta-yang-sudah-diverifikasi)).
+  </Step>
+</Steps>
+
+<Note>
+  - Setiap peserta hanya memiliki satu permintaan revisi yang aktif. Untuk mengubah isian yang ditandai, klik **Batalkan Revisi**, lalu klik **Minta Revisi** lagi.
+  - Jika Anda memverifikasi peserta sebelum peserta mengirim perbaikan, permintaan revisi dibatalkan dan peserta diverifikasi dengan data yang ada.
+  - Permintaan revisi tidak mengubah pembayaran dan hasil ujian. Peserta yang sudah **Aktif** tetap dapat mengerjakan ujian selama permintaan revisi belum dikirim.
+</Note>
 
 ### Melihat isian formulir peserta yang sudah diverifikasi
 
 Klik **Lihat** pada peserta di tab **Daftar Peserta Ujian**.
 
 <Frame>
-  ![Tombol Lihat pada peserta Salsabila Putri](/images/data-ujian/membuat-formulir-pendaftaran/32-tombol-lihat-peserta.png)
+  ![Tombol Lihat pada peserta Salsabila Putri](/images/data-ujian/membuat-formulir-pendaftaran/36-tombol-lihat-peserta.png)
 </Frame>
 
 Jawaban formulir tampil pada bagian **Formulir Pendaftaran** di halaman **Detail Peserta**.
 
 <Frame>
-  ![Bagian Formulir Pendaftaran pada halaman Detail Peserta](/images/data-ujian/membuat-formulir-pendaftaran/33-isian-formulir-detail-peserta.png)
+  ![Bagian Formulir Pendaftaran pada halaman Detail Peserta](/images/data-ujian/membuat-formulir-pendaftaran/37-isian-formulir-detail-peserta.png)
 </Frame>
 
 ### Menonaktifkan verifikasi
@@ -373,7 +428,7 @@ Jawaban formulir tampil pada bagian **Formulir Pendaftaran** di halaman **Detail
 Jika pendaftar tidak perlu diperiksa, buka pengaturan formulir pendaftaran, lalu:
 
 <Frame>
-  ![Pengaturan Apakah Formulir Pendaftaran Perlu Diverifikasi dinonaktifkan](/images/data-ujian/membuat-formulir-pendaftaran/34-nonaktifkan-verifikasi.png)
+  ![Pengaturan Apakah Formulir Pendaftaran Perlu Diverifikasi dinonaktifkan](/images/data-ujian/membuat-formulir-pendaftaran/38-nonaktifkan-verifikasi.png)
 </Frame>
 
 1. Nonaktifkan **Apakah Formulir Pendaftaran Perlu Diverifikasi?**.
@@ -382,7 +437,7 @@ Jika pendaftar tidak perlu diperiksa, buka pengaturan formulir pendaftaran, lalu
 Pendaftar berikutnya langsung berstatus **Aktif** setelah mendaftar (dan setelah membayar, untuk ujian berbayar). Pendaftar yang sudah berstatus **Menunggu Verifikasi** tetap perlu diverifikasi.
 
 <Frame>
-  ![Peserta Wulan Anggraini langsung berstatus Aktif tanpa verifikasi](/images/data-ujian/membuat-formulir-pendaftaran/35-peserta-langsung-aktif.png)
+  ![Peserta Wulan Anggraini langsung berstatus Aktif tanpa verifikasi](/images/data-ujian/membuat-formulir-pendaftaran/39-peserta-langsung-aktif.png)
 </Frame>
 
 ### Membatasi kuota pendaftaran
@@ -390,7 +445,7 @@ Pendaftar berikutnya langsung berstatus **Aktif** setelah mendaftar (dan setelah
 Contoh: Anda hanya menyediakan 200 tempat.
 
 <Frame>
-  ![Kuota Maksimal Pendaftaran diisi 200](/images/data-ujian/membuat-formulir-pendaftaran/36-kuota-maksimal-pendaftaran.png)
+  ![Kuota Maksimal Pendaftaran diisi 200](/images/data-ujian/membuat-formulir-pendaftaran/40-kuota-maksimal-pendaftaran.png)
 </Frame>
 
 1. Isi **Kuota Maksimal Pendaftaran**, contoh **200**.
