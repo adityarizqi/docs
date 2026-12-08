@@ -65,11 +65,12 @@ What the transaction statuses mean:
 | **Sukses** (success) | **Sudah Dibayar** | The QRIS payment was received. The project balance increases. |
 | **Sukses (Verifikasi Manual)** (success, manual verification) | **Sudah Dibayar** | The admin marked it paid with **Tandai Lunas**. The participant gets access; the balance does not increase. |
 | **Kedaluwarsa** (expired) | **Waktu pembayaran telah habis.** (payment time is over) | The 2-hour deadline passed without payment. |
+| **Kedaluwarsa (Dibayar Terlambat)** (expired, paid late) | The email **Pembayaran Diterima untuk Tagihan yang Sudah Kedaluwarsa** (payment received for an expired bill) | The participant paid after the bill expired. The payment is not counted for the registration and the balance does not increase. See [Transactions & Balance Withdrawal](/en/lainnya/transaksi-dan-penarikan-saldo#payments-after-the-bill-expired). |
 | **Gagal** (failed) | - | The payment was rejected. |
 
 When a bill expires:
 
-- With **Sekali Bayar**, the participant's registration is kept with the status **Pembayaran Kedaluwarsa** (payment expired). The participant clicks **Buat Pembayaran Baru** (create a new payment) to get a new bill without registering again. The old bill stays **Kedaluwarsa**, and the new bill appears as a new transaction in **Riwayat Transaksi**.
+- With **Sekali Bayar**, the participant's registration is kept with the status **Pembayaran Kedaluwarsa** (payment expired). While registration for the exam is still open, the participant clicks **Buat Pembayaran Baru** (create a new payment) to get a new bill without registering again, at the fee and voucher that apply at that moment. Once registration closes, unpaid registrations are cancelled automatically. The old bill stays **Kedaluwarsa**, and the new bill appears as a new transaction in **Riwayat Transaksi**.
 - With **Berbayar per Tes Ujian**, the test goes back to unpaid and the participant can create a new bill from the **Daftar Tes** page.
 
 ## Who bears the transaction fee

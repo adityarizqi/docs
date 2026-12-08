@@ -44,6 +44,7 @@ Status yang mungkin tampil:
 - **Sukses (Verifikasi Manual)**: transaksi ditandai lunas oleh admin melalui **Tandai Lunas**. Akses ujian peserta aktif, tetapi saldo projek tidak bertambah.
 - **Gagal**: pembayaran ditolak.
 - **Kedaluwarsa**: pembayaran tidak diselesaikan sampai batas waktunya. Jika peserta membuat pembayaran baru dengan **Buat Pembayaran Baru**, pembayaran itu tampil sebagai transaksi baru dan transaksi lama tetap **Kedaluwarsa**.
+- **Kedaluwarsa (Dibayar Terlambat)**: pembayaran masuk setelah tagihan kedaluwarsa. Lihat [Pembayaran setelah tagihan kedaluwarsa](#pembayaran-setelah-tagihan-kedaluwarsa).
 
 Gunakan kolom **Cari** untuk mencari nomor transaksi atau email peserta, dan ikon filter untuk menyaring berdasarkan **Tanggal Transaksi** (rentang tanggal transaksi dibuat) dan **Nama Ujian**. Tabel cukup lebar; geser ke kanan untuk melihat kolom tanggal dan tombol aksi.
 
@@ -91,12 +92,24 @@ Pada contoh, halaman pertama memuat tujuh transaksi lunas senilai Rp150.000, seh
   **Total Dibayar** adalah total pembayaran peserta, bukan saldo yang dapat ditarik. Transaksi **Sukses (Verifikasi Manual)** ikut dijumlahkan, tetapi tidak menambah saldo. Untuk melihat saldo, buka **Penarikan Saldo**.
 </Note>
 
+### Pembayaran setelah tagihan kedaluwarsa
+
+Jika peserta membayar kode QR setelah batas waktunya lewat, transaksi tersebut berstatus **Kedaluwarsa (Dibayar Terlambat)**.
+
+<Frame>
+  ![Transaksi Sinta Maharani berstatus Kedaluwarsa (Dibayar Terlambat) di Riwayat Transaksi](/images/lainnya/transaksi-dan-penarikan-saldo/05-dibayar-terlambat.png)
+</Frame>
+
+- Pembayaran ini tidak tercatat untuk pendaftaran peserta, tidak membuka akses ujian, dan tidak menambah saldo projek.
+- Peserta menerima email **Pembayaran Diterima untuk Tagihan yang Sudah Kedaluwarsa** berisi **Nomor Transaksi**, **Jumlah Dibayar**, dan **Waktu Pembayaran**, serta diminta menghubungi admin.
+- Tindak lanjuti dengan peserta. Nomor transaksi pada email sama dengan **No. Transaksi** di tabel ini. Untuk pertanyaan pengembalian dana atau penyelesaian pembayaran, hubungi Indolat.
+
 ## 2. Melihat saldo projek
 
 Buka **Administrasi Aplikasi** → **Keuangan** → **Penarikan Saldo**. Saldo projek tampil di atas tabel riwayat penarikan.
 
 <Frame>
-  ![Halaman Penarikan Saldo dengan kartu Saldo Dapat Ditarik, Saldo Tertunda, dan tombol Penarikan Saldo](/images/lainnya/transaksi-dan-penarikan-saldo/05-halaman-penarikan-saldo.png)
+  ![Halaman Penarikan Saldo dengan kartu Saldo Dapat Ditarik, Saldo Tertunda, dan tombol Penarikan Saldo](/images/lainnya/transaksi-dan-penarikan-saldo/06-halaman-penarikan-saldo.png)
 </Frame>
 
 1. **Saldo Dapat Ditarik**: saldo yang sudah dapat dicairkan. Saldo ini berasal dari pembayaran peserta ujian dan dari pengembalian dana pembelian yang gagal, misalnya pembelian domain yang ditolak registrar.
@@ -114,7 +127,7 @@ Buka **Administrasi Aplikasi** → **Keuangan** → **Penarikan Saldo**. Saldo p
 Saldo selalu ditarik ke rekening **pemilik projek**. Sebelum penarikan pertama, pemilik projek perlu mengisi **Informasi Rekening** di profil akunnya. Jika rekening belum lengkap, penarikan ditolak dengan notifikasi **Informasi Rekening Diperlukan**.
 
 <Frame>
-  ![Notifikasi Informasi Rekening Diperlukan saat membuat penarikan saldo](/images/lainnya/transaksi-dan-penarikan-saldo/06-informasi-rekening-diperlukan.png)
+  ![Notifikasi Informasi Rekening Diperlukan saat membuat penarikan saldo](/images/lainnya/transaksi-dan-penarikan-saldo/07-informasi-rekening-diperlukan.png)
 </Frame>
 
 <Note>
@@ -126,7 +139,7 @@ Saldo selalu ditarik ke rekening **pemilik projek**. Sebelum penarikan pertama, 
     Klik nama akun Anda di pojok kiri bawah sidebar, lalu pilih **Profil**. Anda juga dapat mengklik tautan **Halaman Profil** pada jendela **Buat Penarikan Saldo**.
 
     <Frame>
-      ![Menu Profil pada menu akun di pojok kiri bawah sidebar](/images/lainnya/transaksi-dan-penarikan-saldo/07-menu-profil.png)
+      ![Menu Profil pada menu akun di pojok kiri bawah sidebar](/images/lainnya/transaksi-dan-penarikan-saldo/08-menu-profil.png)
     </Frame>
 
     <Warning>
@@ -137,7 +150,7 @@ Saldo selalu ditarik ke rekening **pemilik projek**. Sebelum penarikan pertama, 
     Gulir ke bagian **Informasi Rekening**, lalu isi data rekening.
 
     <Frame>
-      ![Bagian Informasi Rekening berisi Nama Bank, Nomor Rekening, dan Nama Pemilik Rekening](/images/lainnya/transaksi-dan-penarikan-saldo/08-informasi-rekening.png)
+      ![Bagian Informasi Rekening berisi Nama Bank, Nomor Rekening, dan Nama Pemilik Rekening](/images/lainnya/transaksi-dan-penarikan-saldo/09-informasi-rekening.png)
     </Frame>
 
     1. **Nama Bank**: pilih bank rekening Anda, misalnya **Bank Central Asia (BCA)**.
@@ -159,7 +172,7 @@ Saldo selalu ditarik ke rekening **pemilik projek**. Sebelum penarikan pertama, 
   </Step>
   <Step title="Isi jumlah penarikan">
     <Frame>
-      ![Formulir Buat Penarikan Saldo berisi Saldo Dapat Ditarik, Saldo Tertunda, dan Jumlah Penarikan](/images/lainnya/transaksi-dan-penarikan-saldo/09-formulir-penarikan.png)
+      ![Formulir Buat Penarikan Saldo berisi Saldo Dapat Ditarik, Saldo Tertunda, dan Jumlah Penarikan](/images/lainnya/transaksi-dan-penarikan-saldo/10-formulir-penarikan.png)
     </Frame>
 
     1. **Saldo Dapat Ditarik**: saldo yang dapat dicairkan (hanya baca).
@@ -176,7 +189,7 @@ Saldo selalu ditarik ke rekening **pemilik projek**. Sebelum penarikan pertama, 
     Sistem menampilkan **Jenis Bank**, **Rekening Tujuan**, **Atas Nama**, dan **Jumlah Penarikan**. Periksa kembali, lalu klik **Buat Penarikan**. Klik **Sebelumnya** bila perlu mengubah jumlah.
 
     <Frame>
-      ![Konfirmasi rekening tujuan dan jumlah penarikan dengan tombol Buat Penarikan](/images/lainnya/transaksi-dan-penarikan-saldo/10-konfirmasi-penarikan.png)
+      ![Konfirmasi rekening tujuan dan jumlah penarikan dengan tombol Buat Penarikan](/images/lainnya/transaksi-dan-penarikan-saldo/11-konfirmasi-penarikan.png)
     </Frame>
 
     Notifikasi **Penarikan Saldo Berhasil** muncul dan jumlah penarikan langsung dikurangkan dari saldo.
@@ -196,7 +209,7 @@ Saldo selalu ditarik ke rekening **pemilik projek**. Sebelum penarikan pertama, 
 Setiap pengajuan tercatat pada tabel di halaman **Penarikan Saldo**, lengkap dengan **No. Penarikan**, **Status Penarikan**, **Jumlah Penarikan** beserta **Saldo Terakhir** sebelum penarikan, **Tanggal Pembayaran**, dan **Tanggal Penarikan**. Gunakan filter **Tanggal Penarikan** untuk menyaring berdasarkan periode.
 
 <Frame>
-  ![Riwayat penarikan dengan status Pending, Ditolak, dan Disetujui](/images/lainnya/transaksi-dan-penarikan-saldo/11-riwayat-penarikan.png)
+  ![Riwayat penarikan dengan status Pending, Ditolak, dan Disetujui](/images/lainnya/transaksi-dan-penarikan-saldo/12-riwayat-penarikan.png)
 </Frame>
 
 - **Pending**: penarikan sudah diajukan dan sedang diproses.

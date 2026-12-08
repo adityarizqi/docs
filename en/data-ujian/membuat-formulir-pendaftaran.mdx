@@ -44,6 +44,8 @@ The exam and its exam tests must already exist. If not, follow [Create an Exam](
 
     The exam appears on the participant registration page while registration is open and the current time is between the exam's **Tanggal Mulai** and **Tanggal Selesai**.
 
+    An exam that charges a fee at registration needs at least one test (in a tiered exam, at least one test in the first level). Until then, the exam shows the label **Belum Tersedia** (Not Yet Available) on the registration page and participants cannot register.
+
     <Tip>
       Click the **di sini** (here) link in the helper text of **Apakah Pendaftaran Ujian Dibuka?** to copy the exam registration URL. Share it with participants; after signing in to their account, they go straight to this exam's registration form.
     </Tip>
@@ -221,15 +223,16 @@ This is the flow participants follow in the participant app, for example `https:
       ![Detail Pembayaran page with the status Sudah Dibayar](/images/data-ujian/membuat-formulir-pendaftaran/18-pembayaran-berhasil.png)
     </Frame>
 
-    If the deadline passes before the participant pays, the registration is kept with the status **Pembayaran Kedaluwarsa** (Payment Expired), and the participant cannot take the exam yet. The participant can click **Buat Pembayaran Baru** (Create New Payment) in the participant app to get a new QR code without registering again (see [If the payment deadline passes](/en/peserta/mendaftar-tes#if-the-payment-deadline-passes)). Payment history can be monitored in **Riwayat Transaksi** (Transaction History; see [Transactions and Balance Withdrawals](/en/lainnya/transaksi-dan-penarikan-saldo)).
+    If the deadline passes before the participant pays, the registration is kept with the status **Pembayaran Kedaluwarsa** (Payment Expired), and the participant cannot take the exam yet. While registration for the exam is still open, the participant can click **Buat Pembayaran Baru** (Create New Payment) in the participant app to get a new QR code without registering again (see [If the payment deadline passes](/en/peserta/mendaftar-tes#if-the-payment-deadline-passes)). Payment history can be monitored in **Riwayat Transaksi** (Transaction History; see [Transactions and Balance Withdrawals](/en/lainnya/transaksi-dan-penarikan-saldo)).
   </Step>
 </Steps>
 
 <Note>
   A registration whose payment expired:
 
-  - Is not counted in **Kuota Maksimal Pendaftaran** or **Maksimal Penerima Voucher** until the participant creates a new payment. If the registration quota is full, no new payment can be created. If the voucher has run out of slots, the new payment is at the normal price.
-  - Cannot get a new payment once the exam is past its **Tanggal Selesai** (end date) or archived.
+  - Can only get a new payment while registration for the exam is open: **Apakah Pendaftaran Ujian Dibuka?** is on, the current time is between **Tanggal Mulai** and **Tanggal Selesai**, and the exam is not archived. Once registration closes, the registration is withdrawn automatically within about a minute and disappears from **Daftar Peserta Ujian**. A bill still **Pending** when registration closes can be paid until its deadline.
+  - Gets a new payment at the exam fee, transaction fee setting and voucher that apply at that moment. A voucher that no longer applies or has run out of slots is dropped. If the total differs from the old bill, the participant confirms the new total first. A new payment with a total of Rp0 cannot be created.
+  - Is not counted in **Kuota Maksimal Pendaftaran** or **Maksimal Penerima Voucher** until the participant creates a new payment. If the registration quota is full, no new payment can be created.
   - Can still be rejected with **Tolak & Hapus**. Once rejected, the participant has to register again.
 </Note>
 
@@ -340,7 +343,7 @@ Until verified, the exam shows a **Proses Verifikasi** (Verification in Progress
       ![Participants with status Menunggu Verifikasi and the Verifikasi Peserta button](/images/data-ujian/membuat-formulir-pendaftaran/29-daftar-peserta-menunggu-verifikasi.png)
     </Frame>
 
-    Participants who have not paid have the status **Menunggu Pembayaran** (Awaiting Payment) and cannot be verified yet. Once the payment deadline passes, the status becomes **Pembayaran Kedaluwarsa** (Payment Expired) until the participant creates a new payment.
+    Participants who have not paid have the status **Menunggu Pembayaran** (Awaiting Payment) and cannot be verified yet. Once the payment deadline passes, the status becomes **Pembayaran Kedaluwarsa** (Payment Expired) until the participant creates a new payment. If registration for the exam closes first, the registration is withdrawn automatically.
 
     <Frame>
       ![Participant Sinta Maharani with status Pembayaran Kedaluwarsa](/images/data-ujian/membuat-formulir-pendaftaran/30-peserta-pembayaran-kedaluwarsa.png)

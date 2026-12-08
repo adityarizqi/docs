@@ -44,6 +44,8 @@ Ujian dan tes ujiannya harus sudah dibuat terlebih dahulu. Jika belum, ikuti pan
 
     Ujian tampil di halaman pendaftaran peserta selama pendaftaran dibuka dan waktu saat ini berada di antara **Tanggal Mulai** dan **Tanggal Selesai** ujian.
 
+    Ujian yang menagih biaya saat pendaftaran harus memiliki minimal satu tes (pada ujian berjenjang, minimal satu tes di level pertama). Sebelum itu, ujian tampil dengan label **Belum Tersedia** di halaman pendaftaran dan peserta belum dapat mendaftar.
+
     <Tip>
       Klik tautan **di sini** pada teks bantuan **Apakah Pendaftaran Ujian Dibuka?** untuk menyalin URL pendaftaran ujian. Bagikan URL tersebut kepada peserta; setelah masuk ke akunnya, peserta langsung diarahkan ke formulir pendaftaran ujian ini.
     </Tip>
@@ -221,15 +223,16 @@ Berikut alur yang dilalui peserta di aplikasi peserta, misalnya `https://prestas
       ![Halaman Detail Pembayaran dengan status Sudah Dibayar](/images/data-ujian/membuat-formulir-pendaftaran/18-pembayaran-berhasil.png)
     </Frame>
 
-    Jika batas waktu lewat sebelum peserta membayar, pendaftarannya tetap tersimpan dengan status **Pembayaran Kedaluwarsa**, dan peserta belum dapat mengikuti ujian. Peserta dapat mengklik **Buat Pembayaran Baru** di aplikasi peserta untuk mendapat kode QR baru tanpa mendaftar ulang (lihat [Jika batas bayar lewat](/peserta/mendaftar-tes#jika-batas-bayar-lewat)). Riwayat pembayaran dapat dipantau pada **Riwayat Transaksi** (lihat [Transaksi dan Penarikan Saldo](/lainnya/transaksi-dan-penarikan-saldo)).
+    Jika batas waktu lewat sebelum peserta membayar, pendaftarannya tetap tersimpan dengan status **Pembayaran Kedaluwarsa**, dan peserta belum dapat mengikuti ujian. Selama pendaftaran ujian masih dibuka, peserta dapat mengklik **Buat Pembayaran Baru** di aplikasi peserta untuk mendapat kode QR baru tanpa mendaftar ulang (lihat [Jika batas bayar lewat](/peserta/mendaftar-tes#jika-batas-bayar-lewat)). Riwayat pembayaran dapat dipantau pada **Riwayat Transaksi** (lihat [Transaksi dan Penarikan Saldo](/lainnya/transaksi-dan-penarikan-saldo)).
   </Step>
 </Steps>
 
 <Note>
   Pendaftaran yang pembayarannya kedaluwarsa:
 
-  - Tidak dihitung dalam **Kuota Maksimal Pendaftaran** dan **Maksimal Penerima Voucher** sampai peserta membuat pembayaran baru. Jika kuota pendaftaran sudah penuh, pembayaran baru tidak dapat dibuat. Jika kuota voucher sudah habis, pembayaran baru dibuat dengan harga normal.
-  - Tidak dapat dibuatkan pembayaran baru jika ujian sudah melewati **Tanggal Selesai** atau diarsipkan.
+  - Hanya dapat dibuatkan pembayaran baru selama pendaftaran ujian dibuka: **Apakah Pendaftaran Ujian Dibuka?** aktif, waktu saat ini berada di antara **Tanggal Mulai** dan **Tanggal Selesai**, dan ujian belum diarsipkan. Setelah pendaftaran ditutup, pendaftaran itu ditarik otomatis dalam sekitar satu menit dan hilang dari **Daftar Peserta Ujian**. Tagihan yang masih **Pending** saat pendaftaran ditutup tetap dapat dibayar sampai batas waktunya.
+  - Pembayaran barunya memakai biaya ujian, pengaturan biaya transaksi, dan voucher yang berlaku saat itu. Voucher yang tidak berlaku lagi atau kuotanya sudah habis tidak dipakai. Jika totalnya berbeda dari tagihan lama, peserta mengonfirmasi total baru lebih dulu. Pembayaran baru dengan total Rp0 tidak dapat dibuat.
+  - Tidak dihitung dalam **Kuota Maksimal Pendaftaran** dan **Maksimal Penerima Voucher** sampai peserta membuat pembayaran baru. Jika kuota pendaftaran sudah penuh, pembayaran baru tidak dapat dibuat.
   - Tetap dapat ditolak dengan **Tolak & Hapus**. Setelah ditolak, peserta harus mendaftar ulang.
 </Note>
 
@@ -340,7 +343,7 @@ Selama belum diverifikasi, ujian tampil dengan tombol **Proses Verifikasi** di h
       ![Peserta berstatus Menunggu Verifikasi dan tombol Verifikasi Peserta](/images/data-ujian/membuat-formulir-pendaftaran/29-daftar-peserta-menunggu-verifikasi.png)
     </Frame>
 
-    Peserta yang belum membayar berstatus **Menunggu Pembayaran** dan belum dapat diverifikasi. Jika batas bayar lewat, statusnya menjadi **Pembayaran Kedaluwarsa** sampai peserta membuat pembayaran baru.
+    Peserta yang belum membayar berstatus **Menunggu Pembayaran** dan belum dapat diverifikasi. Jika batas bayar lewat, statusnya menjadi **Pembayaran Kedaluwarsa** sampai peserta membuat pembayaran baru. Jika pendaftaran ujian ditutup lebih dulu, pendaftaran ini ditarik otomatis.
 
     <Frame>
       ![Peserta Sinta Maharani berstatus Pembayaran Kedaluwarsa](/images/data-ujian/membuat-formulir-pendaftaran/30-peserta-pembayaran-kedaluwarsa.png)

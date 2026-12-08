@@ -44,6 +44,7 @@ Possible statuses:
 - **Sukses (Verifikasi Manual)** (success, manual verification): marked as paid by an admin with **Tandai Lunas**. The participant's exam access is activated, but the project balance does not increase.
 - **Gagal** (failed): the payment was rejected.
 - **Kedaluwarsa** (expired): the payment wasn't completed before the deadline. If the participant creates a new payment with **Buat Pembayaran Baru** (create a new payment), it appears as a new transaction and the old one stays **Kedaluwarsa**.
+- **Kedaluwarsa (Dibayar Terlambat)** (expired, paid late): a payment arrived after the bill expired. See [Payments after the bill expired](#payments-after-the-bill-expired).
 
 Use the **Cari** (search) box to find a transaction number or participant email, and the filter icon to filter by **Tanggal Transaksi** (the date range in which the transaction was created) and **Nama Ujian** (exam name). The table is wide; scroll right to see the date columns and the action button.
 
@@ -91,12 +92,25 @@ In the example, the first page holds seven paid transactions of Rp150.000, so **
   **Total Dibayar** is the total paid by participants, not the withdrawable balance. **Sukses (Verifikasi Manual)** transactions are included in the total but don't add to the balance. To see the balance, open **Penarikan Saldo**.
 </Note>
 
+
+### Payments after the bill expired
+
+If a participant pays the QR code after its deadline, the transaction shows **Kedaluwarsa (Dibayar Terlambat)** (expired, paid late).
+
+<Frame>
+  ![Sinta Maharani's transaction with status Kedaluwarsa (Dibayar Terlambat) in Riwayat Transaksi](/images/lainnya/transaksi-dan-penarikan-saldo/05-dibayar-terlambat.png)
+</Frame>
+
+- The payment is not counted for the participant's registration, does not open exam access, and does not increase the project balance.
+- The participant receives the email **Pembayaran Diterima untuk Tagihan yang Sudah Kedaluwarsa** (payment received for an expired bill) with the **Nomor Transaksi** (transaction number), **Jumlah Dibayar** (amount paid) and **Waktu Pembayaran** (time of payment), and is asked to contact the admin.
+- Follow up with the participant. The transaction number in the email matches **No. Transaksi** in this table. For refund or settlement questions, contact Indolat.
+
 ## 2. View the project balance
 
 Open **Administrasi Aplikasi** → **Keuangan** → **Penarikan Saldo**. The project balance is shown above the withdrawal history table.
 
 <Frame>
-  ![Penarikan Saldo page with the Saldo Dapat Ditarik and Saldo Tertunda cards and the Penarikan Saldo button](/images/lainnya/transaksi-dan-penarikan-saldo/05-halaman-penarikan-saldo.png)
+  ![Penarikan Saldo page with the Saldo Dapat Ditarik and Saldo Tertunda cards and the Penarikan Saldo button](/images/lainnya/transaksi-dan-penarikan-saldo/06-halaman-penarikan-saldo.png)
 </Frame>
 
 1. **Saldo Dapat Ditarik** (withdrawable balance): the amount you can pay out now. It comes from participant exam payments and from refunds of failed purchases, for example a domain purchase the registrar rejected.
@@ -114,7 +128,7 @@ Open **Administrasi Aplikasi** → **Keuangan** → **Penarikan Saldo**. The pro
 The balance is always paid out to the **project owner's** bank account. Before the first withdrawal, the owner must fill in **Informasi Rekening** (bank account information) in their account profile. If it's incomplete, the withdrawal is refused with the **Informasi Rekening Diperlukan** notification.
 
 <Frame>
-  ![Informasi Rekening Diperlukan notification when creating a withdrawal](/images/lainnya/transaksi-dan-penarikan-saldo/06-informasi-rekening-diperlukan.png)
+  ![Informasi Rekening Diperlukan notification when creating a withdrawal](/images/lainnya/transaksi-dan-penarikan-saldo/07-informasi-rekening-diperlukan.png)
 </Frame>
 
 <Note>
@@ -126,7 +140,7 @@ The balance is always paid out to the **project owner's** bank account. Before t
     Click your account name at the bottom left of the sidebar, then choose **Profil**. You can also click the **Halaman Profil** link in the **Buat Penarikan Saldo** window.
 
     <Frame>
-      ![Profil item in the account menu at the bottom left of the sidebar](/images/lainnya/transaksi-dan-penarikan-saldo/07-menu-profil.png)
+      ![Profil item in the account menu at the bottom left of the sidebar](/images/lainnya/transaksi-dan-penarikan-saldo/08-menu-profil.png)
     </Frame>
 
     <Warning>
@@ -137,7 +151,7 @@ The balance is always paid out to the **project owner's** bank account. Before t
     Scroll to **Informasi Rekening** and enter the account details.
 
     <Frame>
-      ![Informasi Rekening section with Nama Bank, Nomor Rekening and Nama Pemilik Rekening](/images/lainnya/transaksi-dan-penarikan-saldo/08-informasi-rekening.png)
+      ![Informasi Rekening section with Nama Bank, Nomor Rekening and Nama Pemilik Rekening](/images/lainnya/transaksi-dan-penarikan-saldo/09-informasi-rekening.png)
     </Frame>
 
     1. **Nama Bank** (bank name): pick your bank, for example **Bank Central Asia (BCA)**.
@@ -159,7 +173,7 @@ The balance is always paid out to the **project owner's** bank account. Before t
   </Step>
   <Step title="Enter the amount">
     <Frame>
-      ![Buat Penarikan Saldo form with Saldo Dapat Ditarik, Saldo Tertunda and Jumlah Penarikan](/images/lainnya/transaksi-dan-penarikan-saldo/09-formulir-penarikan.png)
+      ![Buat Penarikan Saldo form with Saldo Dapat Ditarik, Saldo Tertunda and Jumlah Penarikan](/images/lainnya/transaksi-dan-penarikan-saldo/10-formulir-penarikan.png)
     </Frame>
 
     1. **Saldo Dapat Ditarik**: the withdrawable balance (read only).
@@ -176,7 +190,7 @@ The balance is always paid out to the **project owner's** bank account. Before t
     The form shows **Jenis Bank** (bank), **Rekening Tujuan** (destination account), **Atas Nama** (account holder) and **Jumlah Penarikan**. Check them, then click **Buat Penarikan** (Create Withdrawal). Click **Sebelumnya** (Previous) to change the amount.
 
     <Frame>
-      ![Confirmation of the destination account and amount with the Buat Penarikan button](/images/lainnya/transaksi-dan-penarikan-saldo/10-konfirmasi-penarikan.png)
+      ![Confirmation of the destination account and amount with the Buat Penarikan button](/images/lainnya/transaksi-dan-penarikan-saldo/11-konfirmasi-penarikan.png)
     </Frame>
 
     The **Penarikan Saldo Berhasil** notification appears and the amount is deducted from the balance straight away.
@@ -196,7 +210,7 @@ The balance is always paid out to the **project owner's** bank account. Before t
 Every request is listed on the **Penarikan Saldo** page with its **No. Penarikan** (withdrawal number), **Status Penarikan**, **Jumlah Penarikan** with the **Saldo Terakhir** (balance before the withdrawal), **Tanggal Pembayaran** (payout date) and **Tanggal Penarikan** (request date). Use the **Tanggal Penarikan** filter to narrow the list to a period.
 
 <Frame>
-  ![Withdrawal history with Pending, Ditolak and Disetujui statuses](/images/lainnya/transaksi-dan-penarikan-saldo/11-riwayat-penarikan.png)
+  ![Withdrawal history with Pending, Ditolak and Disetujui statuses](/images/lainnya/transaksi-dan-penarikan-saldo/12-riwayat-penarikan.png)
 </Frame>
 
 - **Pending**: the request has been submitted and is being processed.

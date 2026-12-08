@@ -65,11 +65,12 @@ Arti status transaksi:
 | **Sukses** | **Sudah Dibayar** | Pembayaran QRIS diterima. Saldo projek bertambah. |
 | **Sukses (Verifikasi Manual)** | **Sudah Dibayar** | Admin menandai lunas dengan **Tandai Lunas**. Akses peserta dibuka, saldo tidak bertambah. |
 | **Kedaluwarsa** | **Waktu pembayaran telah habis.** | Batas 2 jam lewat tanpa pembayaran. |
+| **Kedaluwarsa (Dibayar Terlambat)** | Email **Pembayaran Diterima untuk Tagihan yang Sudah Kedaluwarsa** | Peserta membayar setelah tagihan kedaluwarsa. Pembayaran tidak tercatat untuk pendaftaran dan saldo tidak bertambah. Lihat [Transaksi & Penarikan Saldo](/lainnya/transaksi-dan-penarikan-saldo#pembayaran-setelah-tagihan-kedaluwarsa). |
 | **Gagal** | - | Pembayaran ditolak. |
 
 Jika tagihan kedaluwarsa:
 
-- Pada **Sekali Bayar**, pendaftaran peserta tetap tersimpan dengan status **Pembayaran Kedaluwarsa**. Peserta mengklik **Buat Pembayaran Baru** untuk mendapat tagihan baru tanpa mendaftar ulang. Tagihan lama tetap **Kedaluwarsa**, dan tagihan baru tampil sebagai transaksi baru di **Riwayat Transaksi**.
+- Pada **Sekali Bayar**, pendaftaran peserta tetap tersimpan dengan status **Pembayaran Kedaluwarsa**. Selama pendaftaran ujian masih dibuka, peserta mengklik **Buat Pembayaran Baru** untuk mendapat tagihan baru tanpa mendaftar ulang, dengan biaya dan voucher yang berlaku saat itu. Setelah pendaftaran ditutup, pendaftaran yang belum dibayar dibatalkan otomatis. Tagihan lama tetap **Kedaluwarsa**, dan tagihan baru tampil sebagai transaksi baru di **Riwayat Transaksi**.
 - Pada **Berbayar per Tes Ujian**, tes kembali ke keadaan belum dibayar dan peserta dapat membuat tagihan baru dari halaman **Daftar Tes**.
 
 ## Siapa yang menanggung biaya transaksi
