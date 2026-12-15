@@ -1,12 +1,12 @@
 ---
 title: "Mengenal LMS"
-description: "Gambaran modul Learning Management System (LMS): cara mengaktifkan dan kegunaan setiap menunya."
+description: "Gambaran modul Learning Management System (LMS): cara mengaktifkan, kegunaan setiap menunya, serta fitur Bank Materi, tryout sekolah, dan gamifikasi."
 ---
 
-Modul **Learning Management System (LMS)** dipakai sekolah atau lembaga untuk mengelola kegiatan belajar: periode akademik, kelas, mata pelajaran, guru pengampu, jadwal mengajar, dan pengumuman. Halaman ini memberi gambaran umum setiap menu dan hubungan antarmenu di Panel. Materi, tugas, dan penilaian oleh guru dikerjakan di aplikasi **LMS by Indolat** dan tidak dibahas di sini.
+Modul **Learning Management System (LMS)** dipakai sekolah atau lembaga untuk mengelola kegiatan belajar: periode akademik, mata pelajaran, guru, kelas, guru pengampu, jadwal mengajar, dan pengumuman. Halaman ini memberi gambaran umum setiap menu dan hubungan antarmenu di Panel, lalu merangkum fitur pembelajaran yang dipakai guru dan siswa di aplikasi **LMS by Indolat**: Bank Materi, tryout sekolah, dan gamifikasi. Pengelolaan materi, tugas, dan penilaian sehari-hari oleh guru di aplikasi tersebut tidak dibahas di sini.
 
 <Info>
-  Lokasi menu: **Portal** → **Learning Management System (LMS)**.
+  **Lokasi menu:** **Portal** → **Learning Management System (LMS)**.
 
   LMS dapat diaktifkan oleh pemilik projek atau admin yang memiliki akses ke **Langganan & Tagihan**.
 </Info>
@@ -57,19 +57,35 @@ Setelah LMS aktif, **Dasbor** menampilkan paket LMS, pemakaian penyimpanan, dan 
   ![Dasbor LMS berisi Paket LMS, Penyimpanan LMS, Siswa aktif, dan daftar Mulai dari sini](/images/lms/mengenal-lms/05-dasbor-lms-aktif.png)
 </Frame>
 
-Bagian **Mulai dari sini** berisi empat langkah awal yang tercentang otomatis begitu datanya ada: membuat periode akademik, membuat kelas dan mata pelajaran, mengundang guru, dan mendaftarkan siswa ke kelas.
+Bagian **Mulai dari sini** berisi tujuh langkah persiapan sesuai [urutan menyiapkan LMS](#urutan-menyiapkan-lms). Sistem mencentang dan mencoret sebuah langkah begitu datanya ada, lalu menampilkan kemajuannya di kanan judul bagian, misalnya **5 dari 7 langkah selesai**. Langkah berikutnya yang belum selesai disorot dengan tombol utama.
+
+| Langkah | Tombol | Tercentang setelah |
+| --- | --- | --- |
+| 1. **Buat periode akademik** | **Buka Periode** | Ada periode yang aktif. |
+| 2. **Tambahkan mata pelajaran** | **Buka Mapel** | Ada minimal satu mapel. |
+| 3. **Undang guru** | **Buka Guru** | Ada guru yang sudah diundang, atau pengampu yang sudah memiliki guru. |
+| 4. **Siapkan akun siswa** | **Buka Akun Siswa** | Ada minimal satu akun siswa. |
+| 5. **Buat kelas dan masukkan siswa** | **Buka Kelas** | Ada siswa aktif di sebuah kelas. |
+| 6. **Tetapkan guru pengampu** | **Buka Pengampu** | Ada pengampu yang sudah memiliki guru. |
+| 7. **Susun jadwal mengajar** | **Buka Jadwal** | Ada minimal satu jadwal mengajar. |
+
+Setelah ketujuh langkah selesai, daftar ini berganti menjadi pesan **Persiapan LMS selesai**. Di bawahnya, bagian **Fitur pembelajaran** menampilkan status **Bank Materi**, **Tryout sekolah**, dan **Gamifikasi**. Lihat [Fitur pembelajaran](#fitur-pembelajaran).
 
 ## Urutan menyiapkan LMS
 
-Menu LMS saling bergantung. Urutan berikut paling mudah diikuti:
+Menu LMS saling bergantung. Menu di grup **Akademik** pada sidebar sudah tersusun sesuai urutan berikut:
 
 1. Buat **Periode**, lalu jadikan satu periode aktif.
 2. Tambahkan daftar **Mapel**.
 3. Undang **Guru**.
-4. Buat **Kelas** pada periode aktif, lalu tambahkan siswa dari **Akun Siswa**.
-5. Tetapkan **Pengampu** (guru untuk setiap mapel di setiap kelas).
-6. Susun **Jadwal Mengajar**.
-7. Kirim **Pengumuman** bila diperlukan.
+4. Siapkan **Akun Siswa**.
+5. Buat **Kelas** pada periode aktif, isi **Tingkat** dan **Wali Kelas**, lalu tambahkan siswa.
+6. Tetapkan **Pengampu** (guru untuk setiap mapel di setiap kelas).
+7. Susun **Jadwal Mengajar**.
+
+Setelah itu, kirim **Pengumuman** bila diperlukan, lalu buka **Ruang Guru** untuk mulai mengajar di aplikasi LMS.
+
+Setiap kali formulir di modul LMS disimpan, sistem kembali ke daftar menu tersebut sehingga Anda dapat langsung lanjut ke langkah berikutnya. Pengecualiannya adalah kelas baru: setelah disimpan, sistem langsung membuka halaman **Kelola** kelas tersebut untuk menambahkan siswa dan mapel.
 
 ## Akademik
 
@@ -83,18 +99,50 @@ Periode adalah tahun ajaran atau semester, misalnya **2026/2027 Ganjil**. Setiap
 
 Pilih **Tambah Periode**, lalu isi **Nama Periode**, **Mulai**, dan **Selesai**. Hanya satu periode yang dapat aktif. Pilih **Jadikan Aktif** pada periode lain untuk berpindah periode. Kuota siswa aktif dihitung dari kelas pada periode aktif.
 
+### Mapel
+
+Mapel adalah daftar mata pelajaran beserta kodenya, misalnya **Matematika** dengan kode **MTK**. Satu mapel dapat diajarkan di banyak kelas.
+
+<Frame>
+  ![Daftar Mapel berisi Bahasa Indonesia, Bahasa Inggris, Fisika, dan Matematika](/images/lms/mengenal-lms/07-mapel.png)
+</Frame>
+
+Pilih **Tambah Mapel**, lalu isi **Nama Mapel** dan **Kode** (opsional). Kolom **Kelas** menunjukkan jumlah kelas yang memakai mapel tersebut.
+
+### Guru
+
+Guru diundang melalui email dan masuk ke Panel dengan akunnya sendiri. Guru hanya melihat kelas yang diampunya di LMS, serta ujian dan paket soal miliknya sendiri di CBT. Jumlah guru tidak dibatasi di paket mana pun.
+
+<Frame>
+  ![Daftar Guru dengan status Aktif dan Menunggu Konfirmasi](/images/lms/mengenal-lms/08-guru.png)
+</Frame>
+
+Pilih **Undang Guru**, lalu isi **Alamat Email** dan **Nama Guru** (opsional, dipakai bila akun dengan email tersebut belum ada). Klik **Kirim Undangan**, atau **Kirim & undang lainnya** untuk langsung mengundang guru berikutnya. Status **Menunggu Konfirmasi** berubah menjadi **Aktif** setelah guru menerima undangan. Pilih **Kirim Ulang** untuk mengirim ulang undangan, atau **Cabut Akses** untuk menghentikan akses guru ke projek.
+
+Undang guru sebelum membuat kelas. Guru yang baru diundang sudah dapat dipilih sebagai wali kelas atau pengampu, dengan keterangan **belum menerima undangan** di samping namanya. Kelasnya baru tampil bagi guru tersebut setelah undangan diterima.
+
+### Akun Siswa
+
+Akun siswa adalah akun peserta yang sama dengan **Data Akun** di CBT dan **Pengguna** di Administrasi Aplikasi. Siswa cukup memiliki satu akun untuk mengikuti kelas di LMS dan ujian di CBT.
+
+<Frame>
+  ![Daftar Akun Siswa dikelompokkan berdasarkan label X IPA 1 dan X IPA 2](/images/lms/mengenal-lms/09-akun-siswa.png)
+</Frame>
+
+Di menu ini Anda dapat **Tambah Akun**, **Import Akun**, dan mengelola label pada tab **Label**. Beri label sesuai kelas agar siswa dapat dimasukkan ke kelas sekaligus dengan **Tambah per Label**. Cara lengkapnya ada di [Menambahkan Akun Peserta](/data-akun/menambahkan-akun-peserta).
+
 ### Kelas
 
 Kelas dibuat pada sebuah periode, misalnya **X IPA 1** dengan tingkat **X**. Daftar kelas menampilkan wali kelas, jumlah siswa aktif, dan jumlah mapel.
 
 <Frame>
-  ![Daftar Kelas berisi X IPA 1, X IPA 2, dan XI IPA 1](/images/lms/mengenal-lms/07-kelas.png)
+  ![Daftar Kelas berisi X IPA 1, X IPA 2, dan XI IPA 1](/images/lms/mengenal-lms/10-kelas.png)
 </Frame>
 
-Pilih **Tambah Kelas**, lalu isi **Periode**, **Nama Kelas**, **Tingkat**, dan **Wali Kelas**. Pilihan **Wali Kelas** berisi pemilik projek dan guru yang sudah menerima undangan. Pilih **Kelola** pada sebuah kelas untuk mengatur isinya.
+Pilih **Tambah Kelas**, lalu isi **Periode**, **Nama Kelas**, **Tingkat**, dan **Wali Kelas**. Isi **Tingkat** dengan nilai yang sama untuk kelas yang setingkat, misalnya **X** untuk **X IPA 1** dan **X IPA 2**, karena kelas dengan tingkat yang sama dapat berbagi materi dan tryout satu tingkat. Pilihan **Wali Kelas** berisi pemilik projek dan guru yang sudah diundang. Pilih **Kelola** pada sebuah kelas untuk mengatur isinya.
 
 <Frame>
-  ![Halaman Kelola kelas X IPA 1 dengan tab Siswa dan Mapel & Pengampu](/images/lms/mengenal-lms/08-kelola-kelas.png)
+  ![Halaman Kelola kelas X IPA 1 dengan tab Siswa dan Mapel & Pengampu](/images/lms/mengenal-lms/11-kelola-kelas.png)
 </Frame>
 
 1. **Siswa**: daftar siswa di kelas ini beserta statusnya. Pilih **Nonaktifkan** untuk menonaktifkan siswa tanpa mengeluarkannya, atau **Keluarkan** untuk mengeluarkannya dari kelas.
@@ -104,28 +152,18 @@ Pilih **Tambah Kelas**, lalu isi **Periode**, **Nama Kelas**, **Tingkat**, dan *
 
 Siswa yang ditambahkan ke kelas menerima pemberitahuan melalui email. Bila kuota siswa aktif paket LMS sudah penuh, siswa baru tidak dapat ditambahkan sampai paket dinaikkan.
 
-### Mapel
-
-Mapel adalah daftar mata pelajaran beserta kodenya, misalnya **Matematika** dengan kode **MTK**. Satu mapel dapat diajarkan di banyak kelas.
-
-<Frame>
-  ![Daftar Mapel berisi Bahasa Indonesia, Bahasa Inggris, Fisika, dan Matematika](/images/lms/mengenal-lms/09-mapel.png)
-</Frame>
-
-Pilih **Tambah Mapel**, lalu isi **Nama Mapel** dan **Kode** (opsional). Kolom **Kelas** menunjukkan jumlah kelas yang memakai mapel tersebut.
-
 ### Pengampu
 
 Pengampu adalah pasangan kelas dan mapel beserta guru yang mengajarnya, misalnya **Matematika** di **X IPA 1** diampu **Budi Santoso**.
 
 <Frame>
-  ![Daftar Pengampu berisi pasangan mapel dan kelas beserta guru pengampu](/images/lms/mengenal-lms/10-pengampu.png)
+  ![Daftar Pengampu berisi pasangan mapel dan kelas beserta guru pengampu](/images/lms/mengenal-lms/12-pengampu.png)
 </Frame>
 
-Pilih **Tambah Pengampu**, lalu pilih **Kelas**, **Mapel**, dan **Guru pengampu**. Pasangan yang belum memiliki guru ditandai **Belum ditetapkan**. Pilih **Kelola** untuk membuka detail pengampu.
+Pilih **Tambah Pengampu**, lalu pilih **Kelas**, **Mapel**, dan **Guru pengampu**. Pilihan **Guru pengampu** juga memuat guru yang belum menerima undangan. Pasangan yang belum memiliki guru ditandai **Belum ditetapkan**. Pilih **Kelola** untuk membuka detail pengampu.
 
 <Frame>
-  ![Halaman Kelola pengampu Matematika X IPA 1 dengan tab Jadwal, Materi, Tugas, dan Ujian CBT](/images/lms/mengenal-lms/11-kelola-pengampu.png)
+  ![Halaman Kelola pengampu Matematika X IPA 1 dengan tab Jadwal, Materi, Tugas, dan Ujian CBT](/images/lms/mengenal-lms/13-kelola-pengampu.png)
 </Frame>
 
 - **Jadwal**: jadwal pelajaran untuk mapel di kelas ini.
@@ -137,47 +175,136 @@ Pilih **Tambah Pengampu**, lalu pilih **Kelas**, **Mapel**, dan **Guru pengampu*
 Jadwal Mengajar adalah jadwal pelajaran mingguan untuk semua kelas. Guru dan siswa melihat jadwal ini di aplikasi LMS.
 
 <Frame>
-  ![Daftar Jadwal Mengajar berisi hari, jam, kelas, mapel, guru, dan ruang](/images/lms/mengenal-lms/12-jadwal-mengajar.png)
+  ![Daftar Jadwal Mengajar berisi hari, jam, kelas, mapel, guru, dan ruang](/images/lms/mengenal-lms/14-jadwal-mengajar.png)
 </Frame>
 
 Pilih **Tambah Jadwal**, lalu pilih **Kelas & Mapel**, **Hari**, **Mulai**, **Selesai**, dan **Ruang**. Jam selesai harus setelah jam mulai. Jadwal yang sama juga dapat ditambahkan dari tab **Jadwal** pada detail pengampu.
 
-### Akun Siswa
-
-Akun siswa adalah akun peserta yang sama dengan **Data Akun** di CBT dan **Pengguna** di Administrasi Aplikasi. Siswa cukup memiliki satu akun untuk mengikuti kelas di LMS dan ujian di CBT.
-
-<Frame>
-  ![Daftar Akun Siswa dikelompokkan berdasarkan label X IPA 1 dan X IPA 2](/images/lms/mengenal-lms/13-akun-siswa.png)
-</Frame>
-
-Di menu ini Anda dapat **Tambah Akun**, **Import Akun**, dan mengelola label pada tab **Label**. Beri label sesuai kelas agar siswa dapat dimasukkan ke kelas sekaligus dengan **Tambah per Label**. Cara lengkapnya ada di [Menambahkan Akun Peserta](/data-akun/menambahkan-akun-peserta).
-
 ## Pembelajaran
-
-### Ruang Guru
-
-Ruang Guru menampilkan kelas dan mapel yang Anda ampu beserta periodenya. Pilih **Buka LMS by Indolat** untuk masuk ke aplikasi LMS, tempat materi, tugas, penilaian, dan ujian kelas dikelola.
-
-<Frame>
-  ![Ruang Guru menampilkan mapel Bahasa Indonesia di kelas X IPA 1 dan tombol Buka LMS by Indolat](/images/lms/mengenal-lms/14-ruang-guru.png)
-</Frame>
-
-### Guru
-
-Guru diundang melalui email dan masuk ke Panel dengan akunnya sendiri. Guru hanya melihat kelas yang diampunya di LMS, serta ujian dan paket soal miliknya sendiri di CBT. Jumlah guru tidak dibatasi di paket mana pun.
-
-<Frame>
-  ![Daftar Guru dengan status Aktif dan Menunggu Konfirmasi](/images/lms/mengenal-lms/15-guru.png)
-</Frame>
-
-Pilih **Undang Guru**, lalu isi **Alamat Email** dan **Nama Guru** (opsional, dipakai bila akun dengan email tersebut belum ada). Status **Menunggu Konfirmasi** berubah menjadi **Aktif** setelah guru menerima undangan. Pilih **Kirim Ulang** untuk mengirim ulang undangan, atau **Cabut Akses** untuk menghentikan akses guru ke projek. Guru baru dapat dipilih sebagai wali kelas atau pengampu setelah statusnya **Aktif**.
 
 ### Pengumuman
 
 Pengumuman dapat ditujukan ke seluruh sekolah atau ke satu kelas. Siswa juga menerima pemberitahuan melalui email.
 
 <Frame>
-  ![Daftar Pengumuman untuk kelas X IPA 1 dan seluruh sekolah](/images/lms/mengenal-lms/16-pengumuman.png)
+  ![Daftar Pengumuman untuk kelas X IPA 1 dan seluruh sekolah](/images/lms/mengenal-lms/15-pengumuman.png)
 </Frame>
 
 Pilih **Tambah Pengumuman**, lalu isi **Judul**, **Kelas** (kosongkan untuk seluruh sekolah), **Tayang sejak**, dan **Isi**. Pengumuman tampil di aplikasi LMS mulai waktu **Tayang sejak**.
+
+### Ruang Guru
+
+Ruang Guru menampilkan kelas dan mapel yang Anda ampu beserta periodenya. Pilih **Buka LMS by Indolat** untuk masuk ke aplikasi LMS, tempat materi, tugas, kuis, tryout, penilaian, dan presensi kelas dikelola.
+
+<Frame>
+  ![Ruang Guru menampilkan mapel Bahasa Indonesia di kelas X IPA 1 dan tombol Buka LMS by Indolat](/images/lms/mengenal-lms/16-ruang-guru.png)
+</Frame>
+
+## Fitur pembelajaran
+
+Bagian **Fitur pembelajaran** di **Dasbor** merangkum tiga fitur yang dipakai guru dan siswa di aplikasi LMS. **Bank Materi** dan **Tryout sekolah** selalu berstatus **Aktif**. **Gamifikasi** berstatus **Nonaktif** sampai Anda mengaktifkannya.
+
+### Bank Materi
+
+Saat menambahkan atau mengubah materi di aplikasi LMS, guru memilih **Siapa yang boleh membuka**:
+
+- **Hanya kelas ini** (bawaan): hanya siswa kelas tempat materi dibuat.
+- **Semua kelas tingkat ...**: siswa semua kelas pada periode aktif dengan **Tingkat** yang sama, misalnya **Semua kelas tingkat X**. Pilihan ini hanya dapat dipilih jika **Tingkat** kelas tersebut sudah diisi di menu **Kelas**.
+- **Semua siswa sekolah**: semua siswa di projek.
+
+<Frame>
+  ![Kolom Siapa yang boleh membuka berisi Semua kelas tingkat X pada formulir Tambah materi](/images/lms/mengenal-lms/17-pilihan-siapa-yang-boleh-membuka.png)
+</Frame>
+
+Materi yang dibagikan ke satu tingkat atau seluruh sekolah muncul di menu **Bank Materi** pada aplikasi LMS. Sebagai contoh, materi Matematika dari **X IPA 1** yang dibagikan ke **Semua kelas tingkat X** juga dapat dibuka siswa **X IPA 2**. Siswa dapat mencari judul materi serta menyaring berdasarkan mapel dan jenis materi, sedangkan guru dan admin melihat semua materi yang dibagikan.
+
+<Frame>
+  ![Menu Bank Materi siswa X IPA 2 berisi materi bersama dari X IPA 1](/images/lms/mengenal-lms/18-bank-materi.png)
+</Frame>
+
+Setelah mempelajari sebuah materi, siswa dapat mengklik **Tandai selesai**. Sistem menyimpan catatan ini walaupun gamifikasi belum aktif.
+
+### Tryout sekolah
+
+Tryout sekolah adalah ujian dari **Platform Ujian (CBT)** yang diterbitkan untuk semua siswa atau untuk satu tingkat. Siswa tetap mengerjakannya di aplikasi CBT, sedangkan LMS menerbitkan tryout, mendaftarkan siswa, dan menampilkan hasilnya.
+
+Guru dan admin menerbitkan tryout dari menu **Tryout** di aplikasi LMS. Guru hanya dapat menerbitkan ujian yang dibuatnya sendiri, sedangkan admin dapat menerbitkan semua ujian projek. Jika ujiannya belum ada, klik **Buat ujian di CBT**. Formulir **Terbitkan tryout baru** berisi:
+
+1. **Ujian CBT**: ujian yang diterbitkan sebagai tryout.
+2. **Judul tryout**: kosongkan untuk memakai nama ujian.
+3. **Keterangan untuk siswa** (opsional).
+4. **Peserta**: **Semua siswa** atau **Satu tingkat**. Jika memilih **Satu tingkat**, pilih juga **Tingkat**-nya. Pilihan ini hanya tersedia jika sudah ada kelas yang **Tingkat**-nya diisi. Peserta tryout adalah siswa aktif di kelas pada periode aktif.
+5. **Siswa mendaftar sendiri**: jika tidak dicentang, semua siswa sasaran langsung didaftarkan ke ujian. Jika dicentang, siswa mendaftar sendiri dengan tombol **Daftar** di aplikasi LMS.
+6. Klik **Terbitkan tryout**. Sistem menampilkan pesan **Tryout diterbitkan.**
+
+<Frame>
+  ![Formulir Terbitkan tryout baru dengan kolom bernomor di halaman Tryout Sekolah](/images/lms/mengenal-lms/19-formulir-terbitkan-tryout.png)
+</Frame>
+
+Daftar **Tryout terbit** menampilkan status setiap tryout (**Sedang berlangsung**, **Akan datang**, atau **Berakhir**) dan jumlah peserta yang selesai, misalnya **8 dari 8 peserta selesai**. Tryout dengan pendaftaran mandiri diberi label **Daftar sendiri**. Pada tryout tanpa pendaftaran mandiri, siswa yang baru dimasukkan ke kelas pada periode aktif ikut didaftarkan otomatis selama ujiannya belum berakhir. Klik **Sinkronkan peserta** untuk mendaftarkan siswa sasaran yang belum terdaftar. Tombol ini hanya tampil pada tryout tanpa pendaftaran mandiri. **Hapus dari LMS** hanya menghapus tryout dari LMS; ujian dan nilainya di CBT tetap ada.
+
+Daftar ini menampilkan semua tryout sekolah, tetapi guru hanya dapat menyinkronkan atau menghapus tryout yang diterbitkannya sendiri. Jika guru mencoba mengubah tryout guru lain, sistem menampilkan pesan **Hanya guru yang menerbitkan tryout ini atau admin sekolah yang dapat mengubahnya.**
+
+Siswa melihat tryout di menu **Tryout**, dikelompokkan menjadi **Sedang berlangsung**, **Akan datang**, dan **Riwayat**. Tryout yang sudah diselesaikan siswa atau sudah ditutup masuk ke **Riwayat**. Pada tryout dengan pendaftaran mandiri, siswa yang belum mendaftar melihat label **Daftar dulu untuk ikut tryout ini.**
+
+<Frame>
+  ![Menu Tryout siswa dengan kelompok Sedang berlangsung, Akan datang, dan Riwayat](/images/lms/mengenal-lms/20-daftar-tryout-siswa.png)
+</Frame>
+
+Setelah semua subtes selesai, halaman **Hasil tryout** menampilkan **Nilai**, **Peringkat** di antara peserta yang sudah selesai, **Rata-rata kelasmu**, **Rata-rata semua peserta**, **Nilai tertinggi**, dan **Nilai per subtes** beserta rata-ratanya. Untuk subtes yang nilainya di bawah rata-rata, bagian **Pelajari lagi** menautkan siswa ke **Bank Materi** dengan nama subtes sebagai kata kunci.
+
+<Frame>
+  ![Halaman Hasil tryout dengan nilai per subtes dan bagian Pelajari lagi](/images/lms/mengenal-lms/21-hasil-tryout.png)
+</Frame>
+
+<Note>
+  Hasil tryout hanya tampil jika **Apakah Tampilkan Skor Akhir Ujian?** pada ujian tersebut aktif. Jika tidak aktif, siswa melihat pesan **Sekolah tidak menampilkan nilai tryout ini.** Lihat [Membuat Ujian](/data-ujian/membuat-ujian#pengaturan-ujian).
+</Note>
+
+### Gamifikasi
+
+Gamifikasi memberi siswa XP, level, misi harian, lencana, dan peringkat XP mingguan. Fitur ini diaktifkan atau dimatikan oleh pemilik projek atau admin yang memiliki akses ke **Langganan & Tagihan**.
+
+<Steps>
+  <Step title="Klik Aktifkan pada baris Gamifikasi">
+    Buka **Dasbor**, gulir ke bagian **Fitur pembelajaran**, lalu klik **Aktifkan** pada baris **Gamifikasi**.
+
+    <Frame>
+      ![Tombol Aktifkan pada baris Gamifikasi di bagian Fitur pembelajaran](/images/lms/mengenal-lms/22-fitur-pembelajaran.png)
+    </Frame>
+  </Step>
+  <Step title="Konfirmasi aktivasi">
+    Klik **Aktifkan** pada jendela **Aktifkan gamifikasi?**. Sistem menampilkan notifikasi **Gamifikasi diaktifkan** dan status **Gamifikasi** berubah menjadi **Aktif**.
+
+    <Frame>
+      ![Jendela Aktifkan gamifikasi? dengan tombol Aktifkan](/images/lms/mengenal-lms/23-konfirmasi-gamifikasi.png)
+    </Frame>
+  </Step>
+</Steps>
+
+Setelah gamifikasi aktif, formulir materi guru menampilkan kolom **XP untuk siswa**, dan siswa dapat membuka halaman **Progres Belajar** di aplikasi LMS melalui tombol **Lihat progres** di **Beranda**, atau melalui menu **Progres** pada tampilan ponsel. Siswa mendapat XP dari aktivitas berikut:
+
+| Aktivitas siswa | XP |
+| --- | --- |
+| Menandai materi selesai | Sesuai **XP untuk siswa** pada materi (0–500, bawaan 10) |
+| Mengumpulkan tugas tepat waktu | 20 |
+| Mengumpulkan tugas setelah tenggat | 10 |
+| Menyelesaikan ujian CBT yang ditautkan ke kelas | 30 |
+| Menyelesaikan tryout sekolah | 50 |
+| Mengklaim hadiah misi harian | Sesuai misi |
+
+Setiap aktivitas hanya dihitung sekali. Aktivitas yang terjadi sebelum gamifikasi diaktifkan juga mendapat XP. Sistem menghitung XP baru setiap jam untuk semua siswa aktif, sehingga peringkat juga mencakup siswa yang belum membuka halaman **Progres Belajar**. Saat siswa membuka halaman tersebut, XP-nya langsung diperbarui.
+
+<Frame>
+  ![Halaman Progres Belajar siswa dengan bagian bernomor](/images/lms/mengenal-lms/24-progres-belajar.png)
+</Frame>
+
+1. **Level**: level naik saat XP mencapai 100 (level 2), 300 (level 3), 600 (level 4), dan seterusnya.
+2. **Belajar beruntun**: jumlah hari berturut-turut siswa mendapat minimal satu XP.
+3. **Misi hari ini**: **Selesaikan 1 materi** (+15 XP), **Selesaikan 3 materi** (+30 XP), dan **Kumpulkan 1 tugas** (+20 XP). Misi berganti setiap hari pukul 00.00 WIB, dan XP-nya baru masuk setelah siswa mengklik tombol klaim, misalnya **Klaim +15 XP**.
+4. **Lencana**: **Langkah Pertama** (XP pertama), **Kutu Buku** (20 materi selesai), **Penjelajah** (5 materi dari Bank Materi), **Tepat Waktu** (10 tugas sebelum tenggat), **Tryout Perdana** (tryout pertama), **Maraton Tryout** (5 tryout), **Rajin 7 Hari** (7 hari belajar berturut-turut), dan **Juara Mingguan** (peringkat 1 di kelas dalam satu minggu).
+5. **Peringkat XP minggu ini**: 50 siswa dengan XP terbanyak dari Senin sampai Minggu beserta posisi siswa sendiri, untuk kelas siswa (**Kelasku**) atau seluruh sekolah (**Semua kelas**). Peringkat ini terpisah dari [Leaderboard](/cbt/leaderboard) ujian.
+
+Bagian **Riwayat XP** menampilkan asal setiap XP yang diterima siswa, misalnya materi, misi, atau tryout.
+
+Untuk mematikan gamifikasi, klik **Matikan** pada baris **Gamifikasi**, lalu konfirmasi. XP, misi, lencana, dan peringkat XP disembunyikan dari siswa, tetapi XP yang sudah terkumpul tetap tersimpan. Siswa tetap dapat mengklik **Tandai selesai** pada materi.
