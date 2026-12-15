@@ -38,15 +38,31 @@ Langkah ini hanya dapat dilakukan pemilik projek. Bagi admin lain, kedua sakelar
 <Steps>
   <Step title="Buka Integrasi & API">
     Buka **Portal** → **Administrasi Aplikasi** → **Pengaturan Projek** → **Integrasi & API**, lalu gulir ke bagian **Asisten AI (MCP)**.
+
+    <Frame>
+      ![Menu Integrasi & API dan bagian Asisten AI (MCP) pada Administrasi Aplikasi](/images/administrasi/asisten-ai-mcp/01-bagian-asisten-ai.png)
+    </Frame>
   </Step>
   <Step title="Baca penjelasan privasi">
     Bagian ini menjelaskan bahwa data yang diminta di chat (ujian, peserta, nilai, jawaban) dikirim ke penyedia AI yang dipilih admin. Sebagai pengendali data peserta menurut UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP), pastikan penggunaan ini sesuai dengan kebijakan privasi lembaga Anda.
+
+    <Frame>
+      ![Penjelasan privasi di bagian Asisten AI (MCP) dengan sakelar akses yang belum aktif](/images/administrasi/asisten-ai-mcp/02-penjelasan-privasi.png)
+    </Frame>
   </Step>
   <Step title="Aktifkan sakelar akses">
     Aktifkan **Izinkan asisten AI mengakses data projek**. Pengaturan langsung tersimpan tanpa tombol **Simpan**, dan sistem menampilkan notifikasi **Akses Asisten AI Diaktifkan**. Keterangan di bawah sakelar berubah menjadi **Aktif sejak** beserta tanggal dan jamnya.
+
+    <Frame>
+      ![Sakelar Izinkan asisten AI mengakses data projek menyala dengan keterangan Aktif sejak](/images/administrasi/asisten-ai-mcp/03-akses-asisten-ai-aktif.png)
+    </Frame>
   </Step>
   <Step title="Atur kontak peserta (opsional)">
     Setelah akses aktif, muncul sakelar **Tampilkan email dan nomor HP peserta ke asisten AI**. Biarkan mati agar email dan nomor HP peserta disamarkan. Aktifkan hanya jika admin perlu menghubungi peserta lewat asisten AI. Lihat [Privasi data peserta](#privasi-data-peserta).
+
+    <Frame>
+      ![Sakelar Tampilkan email dan nomor HP peserta ke asisten AI dalam keadaan mati](/images/administrasi/asisten-ai-mcp/04-sakelar-kontak-peserta.png)
+    </Frame>
   </Step>
 </Steps>
 
@@ -99,12 +115,24 @@ Setelah login, CBT Indolat menampilkan halaman **Hubungkan Claude ke CBT Indolat
 <Steps>
   <Step title="Pilih projek">
     Pada **Projek yang boleh diakses**, pilih satu projek. Projek yang akses asisten AI-nya belum diaktifkan pemilik tidak dapat dipilih. Jika Anda pemilik projek tersebut, centang persetujuan di bawah daftar untuk sekaligus mengaktifkan aksesnya.
+
+    <Frame>
+      ![Halaman Hubungkan Claude ke CBT Indolat dengan projek SMA Harapan Bangsa terpilih](/images/administrasi/asisten-ai-mcp/05-pilih-projek.png)
+    </Frame>
   </Step>
   <Step title="Pilih tingkat akses">
     Pada **Tingkat akses**, pilih **Hanya baca** atau **Baca dan ubah**. Pilih **Hanya baca** bila asisten AI cukup membaca data.
+
+    <Frame>
+      ![Pilihan Tingkat akses Hanya baca dan Baca dan ubah](/images/administrasi/asisten-ai-mcp/06-tingkat-akses.png)
+    </Frame>
   </Step>
   <Step title="Klik Izinkan">
     Klik **Izinkan**. Anda kembali ke aplikasi AI, dan koneksi tampil di bagian **Koneksi Asisten AI** pada halaman **Integrasi & API**. Klik **Tolak** untuk membatalkan.
+
+    <Frame>
+      ![Tombol Izinkan dan Tolak di bagian bawah halaman persetujuan](/images/administrasi/asisten-ai-mcp/07-tombol-izinkan.png)
+    </Frame>
   </Step>
 </Steps>
 
@@ -159,9 +187,17 @@ Tabel di bagian **Koneksi Asisten AI** menampilkan setiap asisten AI yang terhub
 <Steps>
   <Step title="Klik Putuskan">
     Pada baris koneksi, klik **Putuskan**. Admin hanya dapat memutus koneksinya sendiri; pemilik projek dapat memutus semua koneksi.
+
+    <Frame>
+      ![Tabel Koneksi Asisten AI dengan koneksi Claude milik Dewi Lestari dan tombol Putuskan](/images/administrasi/asisten-ai-mcp/08-tombol-putuskan.png)
+    </Frame>
   </Step>
   <Step title="Konfirmasi">
     Pada jendela **Putuskan Asisten AI**, klik **Putuskan**. Sistem menampilkan notifikasi **Asisten AI Diputus**. Koneksi dan seluruh token aksesnya langsung tidak berlaku.
+
+    <Frame>
+      ![Jendela Putuskan Asisten AI dengan tombol Batal dan Putuskan](/images/administrasi/asisten-ai-mcp/09-konfirmasi-putuskan.png)
+    </Frame>
   </Step>
 </Steps>
 

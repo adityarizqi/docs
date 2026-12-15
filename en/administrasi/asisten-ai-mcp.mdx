@@ -38,15 +38,31 @@ Only the project owner can do this. Other admins see both switches locked with t
 <Steps>
   <Step title="Open Integrasi & API">
     Open **Portal** → **Administrasi Aplikasi** → **Pengaturan Projek** → **Integrasi & API** and scroll to the **Asisten AI (MCP)** section.
+
+    <Frame>
+      ![Integrasi & API menu and the Asisten AI (MCP) section in Administrasi Aplikasi](/images/administrasi/asisten-ai-mcp/01-bagian-asisten-ai.png)
+    </Frame>
   </Step>
   <Step title="Read the privacy explanation">
     The section explains that data requested in the chat (exams, participants, scores, answers) is sent to the AI provider the admin chose. As the controller of your participants' data under Indonesia's Personal Data Protection Law (UU No. 27 of 2022, UU PDP), make sure this use fits your organisation's privacy policy.
+
+    <Frame>
+      ![Privacy explanation in the Asisten AI (MCP) section, with the access switch still off](/images/administrasi/asisten-ai-mcp/02-penjelasan-privasi.png)
+    </Frame>
   </Step>
   <Step title="Turn on the access switch">
     Turn on **Izinkan asisten AI mengakses data projek** (allow AI assistants to access project data). The setting is saved at once, without a **Simpan** (Save) button, and the system shows the notification **Akses Asisten AI Diaktifkan** (AI assistant access turned on). The note under the switch changes to **Aktif sejak** (on since) with the date and time.
+
+    <Frame>
+      ![Izinkan asisten AI mengakses data projek switch turned on, with the Aktif sejak note](/images/administrasi/asisten-ai-mcp/03-akses-asisten-ai-aktif.png)
+    </Frame>
   </Step>
   <Step title="Set participant contacts (optional)">
     Once access is on, the switch **Tampilkan email dan nomor HP peserta ke asisten AI** (show participants' e-mail addresses and phone numbers to AI assistants) appears. Leave it off to keep participants' e-mail addresses and phone numbers masked. Turn it on only if admins need to contact participants through the AI assistant. See [Participant data privacy](#participant-data-privacy).
+
+    <Frame>
+      ![Tampilkan email dan nomor HP peserta ke asisten AI switch turned off](/images/administrasi/asisten-ai-mcp/04-sakelar-kontak-peserta.png)
+    </Frame>
   </Step>
 </Steps>
 
@@ -99,12 +115,24 @@ After you sign in, CBT Indolat shows the page **Hubungkan Claude ke CBT Indolat*
 <Steps>
   <Step title="Pick the project">
     Under **Projek yang boleh diakses** (projects the assistant may access), pick one project. Projects whose owner hasn't turned on AI assistant access can't be picked. If you own that project, tick the consent box under the list to turn access on at the same time.
+
+    <Frame>
+      ![Hubungkan Claude ke CBT Indolat page with the SMA Harapan Bangsa project selected](/images/administrasi/asisten-ai-mcp/05-pilih-projek.png)
+    </Frame>
   </Step>
   <Step title="Pick the access level">
     Under **Tingkat akses** (access level), pick **Hanya baca** or **Baca dan ubah**. Pick **Hanya baca** when the AI assistant only needs to read data.
+
+    <Frame>
+      ![Tingkat akses options Hanya baca and Baca dan ubah](/images/administrasi/asisten-ai-mcp/06-tingkat-akses.png)
+    </Frame>
   </Step>
   <Step title="Click Izinkan">
     Click **Izinkan** (Allow). You return to the AI app, and the connection appears in the **Koneksi Asisten AI** section of the **Integrasi & API** page. Click **Tolak** (Deny) to cancel.
+
+    <Frame>
+      ![Izinkan and Tolak buttons at the bottom of the consent page](/images/administrasi/asisten-ai-mcp/07-tombol-izinkan.png)
+    </Frame>
   </Step>
 </Steps>
 
@@ -159,9 +187,17 @@ The table in the **Koneksi Asisten AI** section shows every connected AI assista
 <Steps>
   <Step title="Click Putuskan">
     On the connection's row, click **Putuskan** (Disconnect). Admins can only disconnect their own connection; the project owner can disconnect any connection.
+
+    <Frame>
+      ![Koneksi Asisten AI table with Dewi Lestari's Claude connection and the Putuskan button](/images/administrasi/asisten-ai-mcp/08-tombol-putuskan.png)
+    </Frame>
   </Step>
   <Step title="Confirm">
     In the **Putuskan Asisten AI** window, click **Putuskan**. The system shows the notification **Asisten AI Diputus** (AI assistant disconnected). The connection and all of its access tokens stop working at once.
+
+    <Frame>
+      ![Putuskan Asisten AI dialog with the Batal and Putuskan buttons](/images/administrasi/asisten-ai-mcp/09-konfirmasi-putuskan.png)
+    </Frame>
   </Step>
 </Steps>
 
