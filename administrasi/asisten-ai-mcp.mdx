@@ -13,6 +13,19 @@ Fitur **Asisten AI (MCP)** menghubungkan asisten AI seperti Claude dan ChatGPT k
 
 Fitur ini tidak memerlukan add-on **Integrasi API**. Asisten AI bekerja dengan akun admin yang menghubungkannya, jadi tidak memakai API Key projek.
 
+Video berikut menunjukkan cara menghubungkan CBT Indolat ke Claude dan ChatGPT. Tonton juga di [YouTube](https://youtu.be/ZTe1YURKuCs).
+
+<Frame>
+  <iframe
+    className="w-full aspect-video rounded-xl"
+    src="https://www.youtube.com/embed/ZTe1YURKuCs"
+    title="Cara Hubungkan CBT Indolat ke Claude & ChatGPT"
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerPolicy="strict-origin-when-cross-origin"
+    allowFullScreen
+  ></iframe>
+</Frame>
+
 ## Siapa yang dapat memakai
 
 - **Pemilik projek** memutuskan apakah asisten AI boleh mengakses projek. Selama akses belum diaktifkan, asisten AI tidak dapat membaca maupun mengubah data projek.
@@ -38,15 +51,31 @@ Langkah ini hanya dapat dilakukan pemilik projek. Bagi admin lain, kedua sakelar
 <Steps>
   <Step title="Buka Integrasi & API">
     Buka **Portal** → **Administrasi Aplikasi** → **Pengaturan Projek** → **Integrasi & API**, lalu gulir ke bagian **Asisten AI (MCP)**.
+
+    <Frame>
+      ![Menu Integrasi & API dan bagian Asisten AI (MCP) pada Administrasi Aplikasi](/images/administrasi/asisten-ai-mcp/01-bagian-asisten-ai.png)
+    </Frame>
   </Step>
   <Step title="Baca penjelasan privasi">
     Bagian ini menjelaskan bahwa data yang diminta di chat (ujian, peserta, nilai, jawaban) dikirim ke penyedia AI yang dipilih admin. Sebagai pengendali data peserta menurut UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP), pastikan penggunaan ini sesuai dengan kebijakan privasi lembaga Anda.
+
+    <Frame>
+      ![Penjelasan privasi di bagian Asisten AI (MCP) dengan sakelar akses yang belum aktif](/images/administrasi/asisten-ai-mcp/02-penjelasan-privasi.png)
+    </Frame>
   </Step>
   <Step title="Aktifkan sakelar akses">
     Aktifkan **Izinkan asisten AI mengakses data projek**. Pengaturan langsung tersimpan tanpa tombol **Simpan**, dan sistem menampilkan notifikasi **Akses Asisten AI Diaktifkan**. Keterangan di bawah sakelar berubah menjadi **Aktif sejak** beserta tanggal dan jamnya.
+
+    <Frame>
+      ![Sakelar Izinkan asisten AI mengakses data projek menyala dengan keterangan Aktif sejak](/images/administrasi/asisten-ai-mcp/03-akses-asisten-ai-aktif.png)
+    </Frame>
   </Step>
   <Step title="Atur kontak peserta (opsional)">
     Setelah akses aktif, muncul sakelar **Tampilkan email dan nomor HP peserta ke asisten AI**. Biarkan mati agar email dan nomor HP peserta disamarkan. Aktifkan hanya jika admin perlu menghubungi peserta lewat asisten AI. Lihat [Privasi data peserta](#privasi-data-peserta).
+
+    <Frame>
+      ![Sakelar Tampilkan email dan nomor HP peserta ke asisten AI dalam keadaan mati](/images/administrasi/asisten-ai-mcp/04-sakelar-kontak-peserta.png)
+    </Frame>
   </Step>
 </Steps>
 
@@ -61,34 +90,76 @@ Untuk menghentikan seluruh asisten AI sekaligus, matikan **Izinkan asisten AI me
 Bagian **Asisten AI (MCP)** menampilkan **URL Konektor**, yaitu `https://mcp.indolat.com/mcp`. Klik ikon salin di ujung kolom untuk menyalinnya.
 
 <Steps>
-  <Step title="Tambahkan konektor kustom">
-    Di Claude, buka **Settings** → **Connectors**, lalu pilih **Add custom connector**.
+  <Step title="Buka menu Plugins">
+    Di Claude, buka menu **Plugins**, klik **Add**, lalu pilih **Add custom connector**.
+
+    <Frame>
+      ![Menu Plugins di Claude dengan tombol Add dan pilihan Add custom connector](/images/administrasi/asisten-ai-mcp/05-claude-menu-plugins.png)
+    </Frame>
   </Step>
-  <Step title="Isi nama dan URL">
-    Isi nama, misalnya `CBT Indolat`, lalu tempel URL konektor `https://mcp.indolat.com/mcp`. Klik **Add**.
+  <Step title="Tempel URL konektor">
+    Pada **Server URL**, tempel `https://mcp.indolat.com/mcp`, lalu klik **Continue**.
+
+    <Frame>
+      ![Jendela Add custom connector dengan kolom Server URL dan tombol Continue](/images/administrasi/asisten-ai-mcp/06-claude-server-url.png)
+    </Frame>
+  </Step>
+  <Step title="Periksa nama konektor">
+    Claude mengisi **Name** dengan `CBT Indolat` dan mendeteksi **Sign-in method** **OAuth**. Biarkan pilihan lainnya, lalu klik **Add**.
+
+    <Frame>
+      ![Jendela Add custom connector dengan nama CBT Indolat, Sign-in method OAuth, dan tombol Add](/images/administrasi/asisten-ai-mcp/07-claude-nama-konektor.png)
+    </Frame>
   </Step>
   <Step title="Klik Connect">
-    Klik **Connect** pada konektor tersebut. Claude membuka halaman login CBT Indolat. Masuk dengan akun admin Anda, lalu lanjutkan ke [4. Menyetujui akses](#4-menyetujui-akses).
+    Klik **Connect** pada halaman konektor. Claude membuka halaman login CBT Indolat. Masuk dengan akun admin Anda, lalu lanjutkan ke [4. Menyetujui akses](#4-menyetujui-akses).
+
+    <Frame>
+      ![Halaman konektor CBT Indolat di Claude dengan tombol Connect](/images/administrasi/asisten-ai-mcp/08-claude-tombol-connect.png)
+    </Frame>
   </Step>
 </Steps>
 
 <Note>
-  Nama menu di Claude dan ChatGPT diatur oleh penyedianya dan dapat berubah. Pada paket Claude untuk organisasi, konektor kustom mungkin perlu ditambahkan lebih dulu oleh pemilik organisasi Claude.
+  - Nama menu di Claude dan ChatGPT diatur oleh penyedianya dan dapat berubah. Langkah singkat di halaman **Integrasi & API** masih menyebut nama menu lama (**Settings** → **Connectors** dan **Developer mode**). Ikuti langkah di halaman ini.
+  - Paket Claude gratis hanya dapat menambahkan satu konektor kustom. Pada paket Claude untuk organisasi, konektor kustom perlu ditambahkan lebih dulu oleh pemilik organisasi Claude.
 </Note>
 
 ## 3. Menghubungkan ChatGPT
 
 <Steps>
-  <Step title="Aktifkan Developer mode">
-    Di ChatGPT, buka **Settings** → **Apps & Connectors** → **Advanced settings**, lalu aktifkan **Developer mode**. Mode ini tersedia pada paket ChatGPT tertentu.
+  <Step title="Buka menu Plugins">
+    Di ChatGPT, buka menu **Plugins**, klik **Add**, lalu pilih **Add custom MCP server**.
+
+    <Frame>
+      ![Menu Plugins di ChatGPT dengan tombol Add dan pilihan Add custom MCP server](/images/administrasi/asisten-ai-mcp/09-chatgpt-menu-plugins.png)
+    </Frame>
   </Step>
-  <Step title="Buat konektor">
-    Kembali ke **Apps & Connectors**, pilih **Create**. Isi nama, misalnya `CBT Indolat`, tempel URL konektor `https://mcp.indolat.com/mcp`, lalu pilih autentikasi **OAuth**.
+  <Step title="Isi data server">
+    <Frame>
+      ![Jendela Add custom MCP server dengan kolom bernomor](/images/administrasi/asisten-ai-mcp/10-chatgpt-tambah-server-mcp.png)
+    </Frame>
+
+    1. **Name**: nama konektor. Contoh: `CBT Indolat`.
+    2. **Connection**: pilih **Server URL**, lalu tempel `https://mcp.indolat.com/mcp`.
+    3. **Authentication**: pilih **OAuth**.
+    4. Centang **I understand and want to continue**.
+    5. Klik **Create as a plugin**.
   </Step>
   <Step title="Masuk dan setujui">
-    ChatGPT membuka halaman login CBT Indolat. Masuk dengan akun admin Anda, lalu lanjutkan ke [4. Menyetujui akses](#4-menyetujui-akses). Di chat, aktifkan konektor **CBT Indolat** sebelum memberi perintah.
+    Klik **Continue to CBT Indolat**. ChatGPT membuka halaman login CBT Indolat. Masuk dengan akun admin Anda, lalu lanjutkan ke [4. Menyetujui akses](#4-menyetujui-akses).
+
+    <Frame>
+      ![Jendela CBT Indolat di ChatGPT dengan tombol Continue to CBT Indolat](/images/administrasi/asisten-ai-mcp/11-chatgpt-lanjut-ke-cbt-indolat.png)
+    </Frame>
   </Step>
 </Steps>
+
+Untuk mulai memakainya, buka **Plugins** → **CBT Indolat** di ChatGPT, lalu klik **Try in chat**.
+
+<Note>
+  Jika **Add custom MCP server** tidak tampil, paket ChatGPT atau peran Anda di *workspace* ChatGPT belum mengizinkannya. Hubungi admin *workspace* tersebut.
+</Note>
 
 Asisten AI lain yang mendukung konektor MCP jarak jauh dengan OAuth dapat dihubungkan dengan URL yang sama.
 
@@ -99,14 +170,32 @@ Setelah login, CBT Indolat menampilkan halaman **Hubungkan Claude ke CBT Indolat
 <Steps>
   <Step title="Pilih projek">
     Pada **Projek yang boleh diakses**, pilih satu projek. Projek yang akses asisten AI-nya belum diaktifkan pemilik tidak dapat dipilih. Jika Anda pemilik projek tersebut, centang persetujuan di bawah daftar untuk sekaligus mengaktifkan aksesnya.
+
+    <Frame>
+      ![Halaman Hubungkan Claude ke CBT Indolat dengan projek SMA Harapan Bangsa terpilih](/images/administrasi/asisten-ai-mcp/12-pilih-projek.png)
+    </Frame>
   </Step>
   <Step title="Pilih tingkat akses">
     Pada **Tingkat akses**, pilih **Hanya baca** atau **Baca dan ubah**. Pilih **Hanya baca** bila asisten AI cukup membaca data.
+
+    <Frame>
+      ![Pilihan Tingkat akses Hanya baca dan Baca dan ubah](/images/administrasi/asisten-ai-mcp/13-tingkat-akses.png)
+    </Frame>
   </Step>
   <Step title="Klik Izinkan">
-    Klik **Izinkan**. Anda kembali ke aplikasi AI, dan koneksi tampil di bagian **Koneksi Asisten AI** pada halaman **Integrasi & API**. Klik **Tolak** untuk membatalkan.
+    Klik **Izinkan**. Anda kembali ke aplikasi AI, dan koneksi tampil di bagian **Koneksi Asisten AI** pada halaman **Integrasi & API**. Klik **Tolak** untuk membatalkan. Dengan mengklik **Izinkan**, Anda menyetujui **Syarat & Ketentuan** serta **Kebijakan Privasi** CBT Indolat, termasuk ketentuan Asisten AI (MCP).
+
+    <Frame>
+      ![Tombol Izinkan dan Tolak di bagian bawah halaman persetujuan](/images/administrasi/asisten-ai-mcp/14-tombol-izinkan.png)
+    </Frame>
   </Step>
 </Steps>
+
+Di Claude, status konektor berubah menjadi **Connected**.
+
+<Frame>
+  ![Halaman konektor CBT Indolat di Claude dengan status Connected](/images/administrasi/asisten-ai-mcp/15-claude-terhubung.png)
+</Frame>
 
 <Check>
   Untuk memastikan koneksi berjalan, tanyakan di chat: "Saya terhubung ke projek apa, dan apa saja yang boleh saya lakukan?" Asisten AI menjawab nama projek, role Anda, tingkat akses, dan paket projek.
@@ -115,6 +204,10 @@ Setelah login, CBT Indolat menampilkan halaman **Hubungkan Claude ke CBT Indolat
 ## Contoh permintaan
 
 Tulis permintaan dengan bahasa sehari-hari. Asisten AI memilih sendiri data yang perlu dibaca dan memberi tautan ke halaman panel bila pekerjaan perlu dilanjutkan di sana.
+
+<Frame>
+  ![Claude menjawab pertanyaan sisa kredit dengan data paket dan kredit projek](/images/administrasi/asisten-ai-mcp/16-contoh-tanya-kredit.png)
+</Frame>
 
 | Kebutuhan | Contoh permintaan |
 | --- | --- |
@@ -127,6 +220,7 @@ Tulis permintaan dengan bahasa sehari-hari. Asisten AI memilih sendiri data yang
 | Ringkasan hasil | "Ringkas hasil **Tryout Akbar SNBT 2027 – Gelombang 1**: rata-rata, nilai tertinggi, dan tes dengan nilai terendah." |
 | Monitoring | "Berapa peserta yang sedang mengerjakan **Sesi Pagi** sekarang, dan siapa yang belum mulai?" |
 | Leaderboard | "Tampilkan 10 besar **Peringkat Tryout Mingguan Penalaran – Pekan 3**." |
+| Cara memakai fitur | "Bagaimana cara memindahkan peserta ke sesi lain?" Asisten AI mencari jawabannya di pusat bantuan ini dan memberi tautannya. |
 
 <Note>
   - Perubahan yang memakai kredit atau tidak dapat dibatalkan selalu ditampilkan sebagai pratinjau lebih dulu. Asisten AI baru menjalankannya setelah Anda menyetujuinya di chat.
@@ -159,9 +253,17 @@ Tabel di bagian **Koneksi Asisten AI** menampilkan setiap asisten AI yang terhub
 <Steps>
   <Step title="Klik Putuskan">
     Pada baris koneksi, klik **Putuskan**. Admin hanya dapat memutus koneksinya sendiri; pemilik projek dapat memutus semua koneksi.
+
+    <Frame>
+      ![Tabel Koneksi Asisten AI dengan koneksi Claude milik Dewi Lestari dan tombol Putuskan](/images/administrasi/asisten-ai-mcp/17-tombol-putuskan.png)
+    </Frame>
   </Step>
   <Step title="Konfirmasi">
     Pada jendela **Putuskan Asisten AI**, klik **Putuskan**. Sistem menampilkan notifikasi **Asisten AI Diputus**. Koneksi dan seluruh token aksesnya langsung tidak berlaku.
+
+    <Frame>
+      ![Jendela Putuskan Asisten AI dengan tombol Batal dan Putuskan](/images/administrasi/asisten-ai-mcp/18-konfirmasi-putuskan.png)
+    </Frame>
   </Step>
 </Steps>
 
