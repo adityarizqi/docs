@@ -38,15 +38,31 @@ Only the project owner can do this. Other admins see both switches locked with t
 <Steps>
   <Step title="Open Integrasi & API">
     Open **Portal** → **Administrasi Aplikasi** → **Pengaturan Projek** → **Integrasi & API** and scroll to the **Asisten AI (MCP)** section.
+
+    <Frame>
+      ![Integrasi & API menu and the Asisten AI (MCP) section in Administrasi Aplikasi](/images/administrasi/asisten-ai-mcp/01-bagian-asisten-ai.png)
+    </Frame>
   </Step>
   <Step title="Read the privacy explanation">
     The section explains that data requested in the chat (exams, participants, scores, answers) is sent to the AI provider the admin chose. As the controller of your participants' data under Indonesia's Personal Data Protection Law (UU No. 27 of 2022, UU PDP), make sure this use fits your organisation's privacy policy.
+
+    <Frame>
+      ![Privacy explanation in the Asisten AI (MCP) section with the access switch still off](/images/administrasi/asisten-ai-mcp/02-penjelasan-privasi.png)
+    </Frame>
   </Step>
   <Step title="Turn on the access switch">
     Turn on **Izinkan asisten AI mengakses data projek** (allow AI assistants to access project data). The setting is saved at once, without a **Simpan** (Save) button, and the system shows the notification **Akses Asisten AI Diaktifkan** (AI assistant access turned on). The note under the switch changes to **Aktif sejak** (on since) with the date and time.
+
+    <Frame>
+      ![Izinkan asisten AI mengakses data projek switch turned on with the Aktif sejak note](/images/administrasi/asisten-ai-mcp/03-akses-asisten-ai-aktif.png)
+    </Frame>
   </Step>
   <Step title="Set participant contacts (optional)">
     Once access is on, the switch **Tampilkan email dan nomor HP peserta ke asisten AI** (show participants' e-mail addresses and phone numbers to AI assistants) appears. Leave it off to keep participants' e-mail addresses and phone numbers masked. Turn it on only if admins need to contact participants through the AI assistant. See [Participant data privacy](#participant-data-privacy).
+
+    <Frame>
+      ![Tampilkan email dan nomor HP peserta ke asisten AI switch turned off](/images/administrasi/asisten-ai-mcp/04-sakelar-kontak-peserta.png)
+    </Frame>
   </Step>
 </Steps>
 
@@ -61,34 +77,76 @@ To stop every AI assistant at once, turn off **Izinkan asisten AI mengakses data
 The **Asisten AI (MCP)** section shows the **URL Konektor** (connector URL), `https://mcp.indolat.com/mcp`. Click the copy icon at the end of the field to copy it.
 
 <Steps>
-  <Step title="Add a custom connector">
-    In Claude, open **Settings** → **Connectors** and choose **Add custom connector**.
+  <Step title="Open the Plugins menu">
+    In Claude, open the **Plugins** menu, click **Add** and choose **Add custom connector**.
+
+    <Frame>
+      ![Plugins menu in Claude with the Add button and the Add custom connector option](/images/administrasi/asisten-ai-mcp/05-claude-menu-plugins.png)
+    </Frame>
   </Step>
-  <Step title="Enter the name and URL">
-    Enter a name, for example `CBT Indolat`, and paste the connector URL `https://mcp.indolat.com/mcp`. Click **Add**.
+  <Step title="Paste the connector URL">
+    Under **Server URL**, paste `https://mcp.indolat.com/mcp`, then click **Continue**.
+
+    <Frame>
+      ![Add custom connector window with the Server URL field and the Continue button](/images/administrasi/asisten-ai-mcp/06-claude-server-url.png)
+    </Frame>
+  </Step>
+  <Step title="Check the connector name">
+    Claude fills in **Name** with `CBT Indolat` and detects the **OAuth** **Sign-in method**. Leave the other options as they are and click **Add**.
+
+    <Frame>
+      ![Add custom connector window with the name CBT Indolat, the OAuth sign-in method and the Add button](/images/administrasi/asisten-ai-mcp/07-claude-nama-konektor.png)
+    </Frame>
   </Step>
   <Step title="Click Connect">
-    Click **Connect** on the connector. Claude opens the CBT Indolat login page. Sign in with your admin account, then continue with [4. Approve access](#4-approve-access).
+    Click **Connect** on the connector page. Claude opens the CBT Indolat login page. Sign in with your admin account, then continue with [4. Approve access](#4-approve-access).
+
+    <Frame>
+      ![CBT Indolat connector page in Claude with the Connect button](/images/administrasi/asisten-ai-mcp/08-claude-tombol-connect.png)
+    </Frame>
   </Step>
 </Steps>
 
 <Note>
-  Menu names in Claude and ChatGPT are set by their providers and can change. On Claude plans for organisations, an owner of the Claude organisation may need to add the custom connector first.
+  - Menu names in Claude and ChatGPT are set by their providers and can change. The short steps on the **Integrasi & API** page still use the old menu names (**Settings** → **Connectors** and **Developer mode**). Follow the steps on this page.
+  - The free Claude plan can only add one custom connector. On Claude plans for organisations, an owner of the Claude organisation has to add the custom connector first.
 </Note>
 
 ## 3. Connect ChatGPT
 
 <Steps>
-  <Step title="Turn on Developer mode">
-    In ChatGPT, open **Settings** → **Apps & Connectors** → **Advanced settings** and turn on **Developer mode**. This mode is available on certain ChatGPT plans.
+  <Step title="Open the Plugins menu">
+    In ChatGPT, open the **Plugins** menu, click **Add** and choose **Add custom MCP server**.
+
+    <Frame>
+      ![Plugins menu in ChatGPT with the Add button and the Add custom MCP server option](/images/administrasi/asisten-ai-mcp/09-chatgpt-menu-plugins.png)
+    </Frame>
   </Step>
-  <Step title="Create the connector">
-    Go back to **Apps & Connectors** and choose **Create**. Enter a name, for example `CBT Indolat`, paste the connector URL `https://mcp.indolat.com/mcp` and pick **OAuth** authentication.
+  <Step title="Fill in the server details">
+    <Frame>
+      ![Add custom MCP server window with numbered fields](/images/administrasi/asisten-ai-mcp/10-chatgpt-tambah-server-mcp.png)
+    </Frame>
+
+    1. **Name**: the connector name. Example: `CBT Indolat`.
+    2. **Connection**: pick **Server URL** and paste `https://mcp.indolat.com/mcp`.
+    3. **Authentication**: pick **OAuth**.
+    4. Tick **I understand and want to continue**.
+    5. Click **Create as a plugin**.
   </Step>
   <Step title="Sign in and approve">
-    ChatGPT opens the CBT Indolat login page. Sign in with your admin account, then continue with [4. Approve access](#4-approve-access). In the chat, turn on the **CBT Indolat** connector before giving instructions.
+    Click **Continue to CBT Indolat**. ChatGPT opens the CBT Indolat login page. Sign in with your admin account, then continue with [4. Approve access](#4-approve-access).
+
+    <Frame>
+      ![CBT Indolat window in ChatGPT with the Continue to CBT Indolat button](/images/administrasi/asisten-ai-mcp/11-chatgpt-lanjut-ke-cbt-indolat.png)
+    </Frame>
   </Step>
 </Steps>
+
+To start using it, open **Plugins** → **CBT Indolat** in ChatGPT and click **Try in chat**.
+
+<Note>
+  If **Add custom MCP server** doesn't appear, your ChatGPT plan or your role in the ChatGPT workspace doesn't allow it. Contact the admin of that workspace.
+</Note>
 
 Other AI assistants that support remote MCP connectors with OAuth can be connected with the same URL.
 
@@ -99,14 +157,32 @@ After you sign in, CBT Indolat shows the page **Hubungkan Claude ke CBT Indolat*
 <Steps>
   <Step title="Pick the project">
     Under **Projek yang boleh diakses** (projects the assistant may access), pick one project. Projects whose owner hasn't turned on AI assistant access can't be picked. If you own that project, tick the consent box under the list to turn access on at the same time.
+
+    <Frame>
+      ![Hubungkan Claude ke CBT Indolat page with the project SMA Harapan Bangsa selected](/images/administrasi/asisten-ai-mcp/12-pilih-projek.png)
+    </Frame>
   </Step>
   <Step title="Pick the access level">
     Under **Tingkat akses** (access level), pick **Hanya baca** or **Baca dan ubah**. Pick **Hanya baca** when the AI assistant only needs to read data.
+
+    <Frame>
+      ![Tingkat akses options Hanya baca and Baca dan ubah](/images/administrasi/asisten-ai-mcp/13-tingkat-akses.png)
+    </Frame>
   </Step>
   <Step title="Click Izinkan">
-    Click **Izinkan** (Allow). You return to the AI app, and the connection appears in the **Koneksi Asisten AI** section of the **Integrasi & API** page. Click **Tolak** (Deny) to cancel.
+    Click **Izinkan** (Allow). You return to the AI app, and the connection appears in the **Koneksi Asisten AI** section of the **Integrasi & API** page. Click **Tolak** (Deny) to cancel. By clicking **Izinkan**, you agree to the CBT Indolat **Syarat & Ketentuan** (Terms & Conditions) and **Kebijakan Privasi** (Privacy Policy), including the AI Assistant (MCP) terms.
+
+    <Frame>
+      ![Izinkan and Tolak buttons at the bottom of the consent page](/images/administrasi/asisten-ai-mcp/14-tombol-izinkan.png)
+    </Frame>
   </Step>
 </Steps>
+
+In Claude, the connector status changes to **Connected**.
+
+<Frame>
+  ![CBT Indolat connector page in Claude with the Connected status](/images/administrasi/asisten-ai-mcp/15-claude-terhubung.png)
+</Frame>
 
 <Check>
   To make sure the connection works, ask in the chat: "Which project am I connected to, and what am I allowed to do?" The AI assistant answers with the project name, your role, the access level and the project's plan.
@@ -115,6 +191,10 @@ After you sign in, CBT Indolat shows the page **Hubungkan Claude ke CBT Indolat*
 ## Example requests
 
 Write requests in everyday language. The AI assistant works out which data to read and links to the right panel page when the work needs to continue there.
+
+<Frame>
+  ![Claude answering a question about remaining credits with the project plan and credit data](/images/administrasi/asisten-ai-mcp/16-contoh-tanya-kredit.png)
+</Frame>
 
 | Need | Example request |
 | --- | --- |
@@ -127,6 +207,7 @@ Write requests in everyday language. The AI assistant works out which data to re
 | Results summary | "Summarise the results of **Tryout Akbar SNBT 2027 – Gelombang 1**: the average, the highest score and the test with the lowest scores." |
 | Monitoring | "How many participants are taking **Sesi Pagi** right now, and who hasn't started?" |
 | Leaderboard | "Show the top 10 of **Peringkat Tryout Mingguan Penalaran – Pekan 3**." |
+| How a feature works | "How do I move a participant to another session?" The AI assistant looks up the answer in this help centre and gives you the link. |
 
 <Note>
   - Changes that use credits or can't be undone are always shown as a preview first. The AI assistant only carries them out after you agree in the chat.
@@ -159,9 +240,17 @@ The table in the **Koneksi Asisten AI** section shows every connected AI assista
 <Steps>
   <Step title="Click Putuskan">
     On the connection's row, click **Putuskan** (Disconnect). Admins can only disconnect their own connection; the project owner can disconnect any connection.
+
+    <Frame>
+      ![Koneksi Asisten AI table with the Claude connection of Dewi Lestari and the Putuskan button](/images/administrasi/asisten-ai-mcp/17-tombol-putuskan.png)
+    </Frame>
   </Step>
   <Step title="Confirm">
     In the **Putuskan Asisten AI** window, click **Putuskan**. The system shows the notification **Asisten AI Diputus** (AI assistant disconnected). The connection and all of its access tokens stop working at once.
+
+    <Frame>
+      ![Putuskan Asisten AI window with the Batal and Putuskan buttons](/images/administrasi/asisten-ai-mcp/18-konfirmasi-putuskan.png)
+    </Frame>
   </Step>
 </Steps>
 
