@@ -60,10 +60,10 @@ Pertanyaan formulir dibuat satu per satu melalui tab **Formulir Pendaftaran** di
   ![Tombol Tambah Formulir Pendaftaran pada tab Formulir Pendaftaran](/images/data-ujian/membuat-formulir-pendaftaran/03-tombol-tambah-formulir.png)
 </Frame>
 
-Klik **Tambah Formulir Pendaftaran** untuk membuka jendela pembuatan pertanyaan. Kolom **Template Pertanyaan (Opsional)** berisi template yang sudah disediakan sistem, yaitu **Metode Pembayaran**. Setiap template hanya dapat dipakai satu kali pada satu ujian.
+Klik **Tambah Formulir Pendaftaran** untuk membuka jendela pembuatan pertanyaan. Kolom **Template Pertanyaan (Opsional)** berisi template yang sudah disediakan sistem, yaitu **Metode Pembayaran** dan **Wilayah (Provinsi s.d. Kota/Kabupaten atau Kode Pos)**. Template **Metode Pembayaran** hanya dapat dipakai satu kali pada satu ujian, sedangkan template wilayah dapat dipakai beberapa kali, misalnya untuk alamat domisili dan tempat lahir.
 
 <Frame>
-  ![Pilihan Template Pertanyaan berisi Metode Pembayaran](/images/data-ujian/membuat-formulir-pendaftaran/04-pilihan-template-pertanyaan.png)
+  ![Pilihan Template Pertanyaan berisi Metode Pembayaran dan Wilayah](/images/data-ujian/membuat-formulir-pendaftaran/04-pilihan-template-pertanyaan.png)
 </Frame>
 
 <AccordionGroup>
@@ -80,6 +80,60 @@ Klik **Tambah Formulir Pendaftaran** untuk membuka jendela pembuatan pertanyaan.
 
     <Note>
       Template **Metode Pembayaran** hanya dapat dipilih jika **Tipe Pembayaran** adalah **Sekali Bayar**. Jika tipe pembayaran kemudian diubah ke tipe lain, pertanyaan **Metode Pembayaran** otomatis dihapus dari formulir.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Menambahkan pertanyaan wilayah domisili">
+    Gunakan template **Wilayah (Provinsi s.d. Kota/Kabupaten atau Kode Pos)** untuk menanyakan wilayah di Indonesia, misalnya alamat domisili atau tempat lahir. Peserta memilih dari daftar wilayah, sehingga penulisan nama wilayahnya seragam.
+
+    <Frame>
+      ![Template Wilayah dengan Label Pertanyaan Alamat Domisili dan Tingkat Wilayah Sampai Kode Pos](/images/data-ujian/membuat-formulir-pendaftaran/48-formulir-wilayah-domisili.png)
+    </Frame>
+
+    1. **Template Pertanyaan (Opsional)**: pilih **Wilayah (Provinsi s.d. Kota/Kabupaten atau Kode Pos)**.
+    2. **Apakah selalu ditampilkan pada formulir pendaftaran?**: pilih **Ya, selalu ditampilkan**.
+    3. **Apakah Wajib Diisi?**: aktifkan agar peserta tidak dapat mendaftar sebelum menjawab.
+    4. **Label Pertanyaan**: teks pertanyaan yang dilihat peserta. Contoh: **Alamat Domisili**.
+    5. **Tingkat Wilayah**: menentukan kolom yang diisi peserta.
+
+       | Pilihan | Kolom yang diisi peserta | Contoh pemakaian |
+       | --- | --- | --- |
+       | **Sampai Kota/Kabupaten** | **Provinsi** dan **Kota/Kabupaten** | Tempat lahir |
+       | **Sampai Kode Pos (Kecamatan dan Kelurahan/Desa)** | **Provinsi**, **Kota/Kabupaten**, **Kecamatan**, **Kelurahan/Desa**, dan **Kode Pos** | Alamat domisili |
+
+    6. **Petunjuk Pengisian** (opsional): arahan singkat di bawah kolom jawaban. Contoh: _Pilih wilayah tempat tinggal Anda saat ini._
+    7. Klik **Buat**.
+
+    Pertanyaan tampil pada tabel dengan tipe **Region (Wilayah Indonesia)**.
+
+    <Frame>
+      ![Tabel Formulir Pendaftaran dengan pertanyaan Alamat Domisili bertipe Region (Wilayah Indonesia)](/images/data-ujian/membuat-formulir-pendaftaran/49-daftar-formulir-dengan-wilayah.png)
+    </Frame>
+
+    Di aplikasi peserta, pilihan pada setiap kolom mengikuti kolom sebelumnya:
+
+    <Frame>
+      ![Formulir peserta dengan Alamat Domisili terisi dari Provinsi sampai Kode Pos](/images/data-ujian/membuat-formulir-pendaftaran/50-peserta-mengisi-wilayah.png)
+    </Frame>
+
+    1. Peserta memilih **Provinsi**.
+    2. Peserta memilih **Kota/Kabupaten**.
+    3. Peserta memilih **Kecamatan**.
+    4. Peserta memilih **Kelurahan/Desa**.
+    5. **Kode Pos** terisi otomatis sesuai kelurahan/desa.
+    6. Peserta klik **Daftar Tes**.
+
+    Jika peserta mengganti salah satu pilihan, kolom setelahnya dikosongkan dan perlu dipilih ulang. Saat Anda memverifikasi peserta, jawabannya tampil dalam satu baris yang dipisah koma.
+
+    <Frame>
+      ![Jendela Verifikasi Peserta dengan jawaban Alamat Domisili Jawa Timur, Kota Surabaya, Gubeng, Airlangga, 60286](/images/data-ujian/membuat-formulir-pendaftaran/51-verifikasi-jawaban-wilayah.png)
+    </Frame>
+
+    <Note>
+      - **Tingkat Wilayah** tidak dapat diubah setelah disimpan. Hapus pertanyaan dan buat ulang jika tingkatnya perlu diganti.
+      - Jika pertanyaan tidak wajib, peserta boleh mengosongkan semua kolom. Jika salah satu kolom diisi, semua kolom harus dilengkapi.
+      - Pertanyaan wilayah dapat ditampilkan berdasarkan kondisi, tetapi tidak dapat menjadi dasar kondisi pertanyaan lain.
+      - Jika daftar wilayah gagal dimuat, peserta mengetik sendiri setiap kolom.
     </Note>
   </Accordion>
 
@@ -123,7 +177,7 @@ Klik **Tambah Formulir Pendaftaran** untuk membuka jendela pembuatan pertanyaan.
 
     1. **Template Pertanyaan (Opsional)**: pilih **Metode Pembayaran** (atau buat pertanyaan sendiri seperti pada cara sebelumnya).
     2. **Apakah selalu ditampilkan pada formulir pendaftaran?**: pilih **Tampilkan berdasarkan kondisi tertentu**.
-    3. **Opsi Pertanyaan**: pertanyaan yang menjadi dasar kondisi. Daftar ini berisi pertanyaan lain pada formulir yang sama, kecuali **Metode Pembayaran**.
+    3. **Opsi Pertanyaan**: pertanyaan yang menjadi dasar kondisi. Daftar ini berisi pertanyaan lain pada formulir yang sama, kecuali **Metode Pembayaran** dan pertanyaan wilayah.
 
        <Frame>
          ![Daftar pilihan Opsi Pertanyaan](/images/data-ujian/membuat-formulir-pendaftaran/08-pilihan-opsi-pertanyaan.png)

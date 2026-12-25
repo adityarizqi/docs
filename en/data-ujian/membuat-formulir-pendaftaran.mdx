@@ -60,10 +60,10 @@ Form questions are created one by one in the **Formulir Pendaftaran** tab at the
   ![Tambah Formulir Pendaftaran button on the Formulir Pendaftaran tab](/images/data-ujian/membuat-formulir-pendaftaran/03-tombol-tambah-formulir.png)
 </Frame>
 
-Click **Tambah Formulir Pendaftaran** to open the question window. The **Template Pertanyaan (Opsional)** (Question Template) field lists the templates provided by the system, namely **Metode Pembayaran**. Each template can be used only once per exam.
+Click **Tambah Formulir Pendaftaran** to open the question window. The **Template Pertanyaan (Opsional)** (Question Template) field lists the templates provided by the system, namely **Metode Pembayaran** and **Wilayah (Provinsi s.d. Kota/Kabupaten atau Kode Pos)**. The **Metode Pembayaran** template can be used only once per exam, while the region template can be used several times, for example for a home address and a place of birth.
 
 <Frame>
-  ![Template Pertanyaan options containing Metode Pembayaran](/images/data-ujian/membuat-formulir-pendaftaran/04-pilihan-template-pertanyaan.png)
+  ![Template Pertanyaan options containing Metode Pembayaran and Wilayah](/images/data-ujian/membuat-formulir-pendaftaran/04-pilihan-template-pertanyaan.png)
 </Frame>
 
 <AccordionGroup>
@@ -80,6 +80,60 @@ Click **Tambah Formulir Pendaftaran** to open the question window. The **Templat
 
     <Note>
       The **Metode Pembayaran** template can only be chosen when **Tipe Pembayaran** is **Sekali Bayar**. If the payment type is later changed to another type, the **Metode Pembayaran** question is removed from the form automatically.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Adding a home region question">
+    Use the **Wilayah (Provinsi s.d. Kota/Kabupaten atau Kode Pos)** (Region: province to city/regency or postal code) template to ask for a region in Indonesia, such as a home address or place of birth. Participants choose from a list of regions, so region names are always written the same way.
+
+    <Frame>
+      ![Wilayah template with Label Pertanyaan Alamat Domisili and Tingkat Wilayah Sampai Kode Pos](/images/data-ujian/membuat-formulir-pendaftaran/48-formulir-wilayah-domisili.png)
+    </Frame>
+
+    1. **Template Pertanyaan (Opsional)**: choose **Wilayah (Provinsi s.d. Kota/Kabupaten atau Kode Pos)**.
+    2. **Apakah selalu ditampilkan pada formulir pendaftaran?**: choose **Ya, selalu ditampilkan**.
+    3. **Apakah Wajib Diisi?** (Required?): turn on so participants cannot register without answering.
+    4. **Label Pertanyaan** (Question Label): the question text participants see. Example: **Alamat Domisili** (home address).
+    5. **Tingkat Wilayah** (Region Level): sets which fields participants fill in.
+
+       | Option | Fields participants fill in | Example use |
+       | --- | --- | --- |
+       | **Sampai Kota/Kabupaten** (down to city/regency) | **Provinsi** (province) and **Kota/Kabupaten** (city/regency) | Place of birth |
+       | **Sampai Kode Pos (Kecamatan dan Kelurahan/Desa)** (down to postal code) | **Provinsi**, **Kota/Kabupaten**, **Kecamatan** (district), **Kelurahan/Desa** (village), and **Kode Pos** (postal code) | Home address |
+
+    6. **Petunjuk Pengisian** (Instructions, optional): a short hint below the answer fields. Example: _Pilih wilayah tempat tinggal Anda saat ini._
+    7. Click **Buat**.
+
+    The question appears in the table with the type **Region (Wilayah Indonesia)**.
+
+    <Frame>
+      ![Formulir Pendaftaran table with the Alamat Domisili question of type Region (Wilayah Indonesia)](/images/data-ujian/membuat-formulir-pendaftaran/49-daftar-formulir-dengan-wilayah.png)
+    </Frame>
+
+    In the participant app, the options in each field depend on the field before it:
+
+    <Frame>
+      ![Participant form with Alamat Domisili filled in from Provinsi to Kode Pos](/images/data-ujian/membuat-formulir-pendaftaran/50-peserta-mengisi-wilayah.png)
+    </Frame>
+
+    1. The participant chooses **Provinsi**.
+    2. The participant chooses **Kota/Kabupaten**.
+    3. The participant chooses **Kecamatan**.
+    4. The participant chooses **Kelurahan/Desa**.
+    5. **Kode Pos** is filled in automatically from the village.
+    6. The participant clicks **Daftar Tes**.
+
+    If the participant changes a choice, the fields after it are cleared and must be chosen again. When you verify the participant, the answer appears on one line, separated by commas.
+
+    <Frame>
+      ![Verifikasi Peserta window with the Alamat Domisili answer Jawa Timur, Kota Surabaya, Gubeng, Airlangga, 60286](/images/data-ujian/membuat-formulir-pendaftaran/51-verifikasi-jawaban-wilayah.png)
+    </Frame>
+
+    <Note>
+      - **Tingkat Wilayah** cannot be changed after saving. Delete the question and create it again if the level needs to change.
+      - If the question is not required, participants may leave every field empty. Once one field is filled in, all of them must be completed.
+      - A region question can be shown based on a condition, but it cannot be the condition for another question.
+      - If the list of regions fails to load, participants type each field themselves.
     </Note>
   </Accordion>
 
@@ -123,7 +177,7 @@ Click **Tambah Formulir Pendaftaran** to open the question window. The **Templat
 
     1. **Template Pertanyaan (Opsional)**: choose **Metode Pembayaran** (or create your own question as above).
     2. **Apakah selalu ditampilkan pada formulir pendaftaran?**: choose **Tampilkan berdasarkan kondisi tertentu** (Show based on a condition).
-    3. **Opsi Pertanyaan** (Question): the question the condition is based on. This list contains the other questions on the same form, except **Metode Pembayaran**.
+    3. **Opsi Pertanyaan** (Question): the question the condition is based on. This list contains the other questions on the same form, except **Metode Pembayaran** and region questions.
 
        <Frame>
          ![Opsi Pertanyaan options](/images/data-ujian/membuat-formulir-pendaftaran/08-pilihan-opsi-pertanyaan.png)
