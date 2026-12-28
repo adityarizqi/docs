@@ -94,7 +94,8 @@
                 "group": "Akun & Login Peserta",
                 "pages": [
                   "data-akun/menambahkan-akun-peserta",
-                  "lainnya/login-peserta"
+                  "lainnya/login-peserta",
+                  "lainnya/zona-waktu"
                 ]
               },
               {
@@ -255,7 +256,8 @@
                 "group": "Participant Accounts & Login",
                 "pages": [
                   "en/data-akun/menambahkan-akun-peserta",
-                  "en/lainnya/login-peserta"
+                  "en/lainnya/login-peserta",
+                  "en/lainnya/zona-waktu"
                 ]
               },
               {

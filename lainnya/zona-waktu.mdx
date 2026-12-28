@@ -1,0 +1,83 @@
+---
+title: "Zona Waktu"
+description: "Cara memilih dan mengubah zona waktu projek (WIB, WITA, atau WIT), serta pengaruhnya pada jadwal, ekspor, dan tampilan peserta."
+---
+
+**Zona Waktu** menentukan jam yang dipakai di seluruh projek: **WIB**, **WITA**, atau **WIT**. Setelah dipilih, jadwal yang Anda isi di panel dan jadwal yang dilihat peserta memakai zona waktu yang sama. Satu projek memakai satu zona waktu.
+
+<Info>
+  **Lokasi menu:** **Portal** → **Platform Ujian (CBT)** → **Lainnya** → **Pengaturan Aplikasi**, kartu **Zona Waktu**.
+
+  **Peran yang dibutuhkan:** pemilik projek, atau admin dengan peran yang diberi akses ke modul **Pengaturan Aplikasi**.
+</Info>
+
+Jika zona waktu belum dipilih, projek memakai WIB. Sebaiknya pilih zona waktu sebelum membuat jadwal ujian agar jam yang Anda isi langsung sesuai.
+
+## Memilih zona waktu pertama kali
+
+Selama zona waktu belum dipilih, jendela **Ujian Anda memakai zona waktu mana?** muncul di modul **Platform Ujian (CBT)** setelah jendela changelog ditutup.
+
+<Frame>
+  ![Jendela pilihan zona waktu dengan pilihan, perbandingan jadwal, dan tombol simpan bernomor](/images/lainnya/zona-waktu/01-jendela-zona-waktu.png)
+</Frame>
+
+1. Pilih zona waktu. Jika perangkat Anda memakai WITA atau WIT, sistem langsung memilihkannya.
+2. **Periksa jadwal ujian Anda**: perbandingan jam mulai ujian sebelum dan sesudah perubahan, untuk paling banyak lima ujian yang belum berakhir. Kotak ini tidak tampil jika jam ujian tidak berubah.
+3. Klik **Simpan Zona Waktu**. Halaman dimuat ulang dengan zona waktu yang baru.
+
+Klik **Nanti Saja** untuk menunda. Projek tetap memakai WIB, dan sistem bertanya lagi saat Anda masuk berikutnya.
+
+## Mengubah zona waktu
+
+<Steps>
+  <Step title="Buka Pengaturan Aplikasi">
+    Pada sidebar **Platform Ujian (CBT)**, klik **Lainnya** → **Pengaturan Aplikasi**.
+  </Step>
+  <Step title="Pilih zona waktu lalu simpan">
+    <Frame>
+      ![Kartu Zona Waktu dengan pilihan WITA, perbandingan jadwal, dan tombol Simpan bernomor](/images/lainnya/zona-waktu/02-kartu-zona-waktu.png)
+    </Frame>
+
+    1. **Zona Waktu**: pilih **WIB**, **WITA**, atau **WIT**.
+    2. Periksa perbandingan jam pada **Periksa jadwal ujian Anda**.
+    3. Klik **Simpan** pada kartu **Pengaturan Lainnya**. Sistem menampilkan notifikasi **Berhasil Menyimpan Pengaturan**.
+  </Step>
+  <Step title="Periksa jadwal yang sudah dibuat">
+    Buka ujian yang belum berlangsung, lalu periksa jadwal ujian dan sesinya. Ubah jamnya jika tidak sesuai dengan maksud Anda.
+  </Step>
+</Steps>
+
+## Pengaruh pada jadwal yang sudah dibuat
+
+Mengubah zona waktu tidak menggeser waktu pelaksanaan. Yang berubah hanya penulisan jamnya.
+
+**Contoh:** **Sesi Pagi** dibuat pukul 08.00–10.00 WIB, lalu zona waktu projek diubah ke WITA. Jadwalnya kini tertulis 09.00–11.00 WITA, yaitu waktu yang sama.
+
+<Frame>
+  ![Daftar Sesi Ujian dengan jam berketerangan WITA](/images/lainnya/zona-waktu/03-jadwal-sesi-wita.png)
+</Frame>
+
+Jika **Sesi Pagi** sebenarnya dimaksudkan pukul 08.00 WITA, ubah jadwal sesinya. Lihat [Membuat Sesi Ujian](/data-ujian/membuat-sesi-ujian#mengubah-atau-menghapus-sesi).
+
+<Warning>
+  Jangan mengubah zona waktu tanpa memeriksa ulang jadwal ujian yang akan berlangsung. Jam yang tidak sesuai membuat peserta datang pada waktu yang salah.
+</Warning>
+
+## Bagian yang mengikuti zona waktu
+
+| Bagian | Zona waktu yang dipakai |
+| --- | --- |
+| Jadwal ujian, sesi, voucher, dan leaderboard | Zona waktu projek |
+| Monitoring, riwayat, laporan PDF, dan hitungan harian di **Dasbor** | Zona waktu projek |
+| Ekspor Excel | Zona waktu projek, tertulis pada judul kolom, misalnya **Waktu Mulai (WITA)** |
+| Aplikasi peserta | Zona waktu projek |
+| [Asisten AI (MCP)](/administrasi/asisten-ai-mcp) | Zona waktu projek |
+| Tanggal dan jam yang diisi peserta pada formulir pendaftaran | Tidak diubah, sesuai isian peserta |
+| Langganan, tagihan, dan modul **LMS** | WIB |
+| [API](/api/dokumentasi) | WIB (`+07:00`) |
+
+File yang sudah diunduh sebelum zona waktu diubah tetap memakai zona waktu lama.
+
+## Pemberitahuan kepada peserta
+
+Jika jam perangkat peserta berbeda dari zona waktu projek, aplikasi peserta menampilkan pemberitahuan setelah peserta masuk, lengkap dengan contoh perbedaan jamnya. Lihat [Memulai sebagai Peserta](/peserta/memulai#jika-jam-perangkat-berbeda).
