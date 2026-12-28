@@ -1,0 +1,83 @@
+---
+title: "Time Zone"
+description: "How to choose and change the project time zone (WIB, WITA or WIT), and how it affects schedules, exports and what participants see."
+---
+
+**Zona Waktu** (Time Zone) sets the clock used across the whole project: **WIB** (UTC+7), **WITA** (UTC+8) or **WIT** (UTC+9). Once chosen, the schedules you enter in the panel and the schedules participants see use the same time zone. Each project has one time zone.
+
+<Info>
+  **Menu location:** **Portal** → **Platform Ujian (CBT)** → **Lainnya** → **Pengaturan Aplikasi** (Application Settings), the **Zona Waktu** card.
+
+  **Required role:** the project owner, or an admin whose role has access to the **Pengaturan Aplikasi** module.
+</Info>
+
+A project without a chosen time zone uses WIB. Choose the time zone before you create exam schedules, so that the times you enter are right from the start.
+
+## Choose the time zone for the first time
+
+Until a time zone is chosen, the **Ujian Anda memakai zona waktu mana?** (Which time zone are your exams in?) window appears in the **Platform Ujian (CBT)** module after the changelog window is closed.
+
+<Frame>
+  ![Time zone window with numbered options, schedule comparison and save button](/images/lainnya/zona-waktu/01-jendela-zona-waktu.png)
+</Frame>
+
+1. Choose a time zone. If your device is on WITA or WIT, the system preselects it.
+2. **Periksa jadwal ujian Anda** (Check your exam schedule): exam start times before and after the change, for up to five exams that have not ended. This box does not appear when the times stay the same.
+3. Click **Simpan Zona Waktu** (Save Time Zone). The page reloads in the new time zone.
+
+Click **Nanti Saja** (Later) to postpone. The project stays on WIB, and the system asks again the next time you sign in.
+
+## Change the time zone
+
+<Steps>
+  <Step title="Open Pengaturan Aplikasi">
+    In the **Platform Ujian (CBT)** sidebar, click **Lainnya** → **Pengaturan Aplikasi**.
+  </Step>
+  <Step title="Choose a time zone and save">
+    <Frame>
+      ![Zona Waktu card with WITA selected, and a numbered schedule comparison and Simpan button](/images/lainnya/zona-waktu/02-kartu-zona-waktu.png)
+    </Frame>
+
+    1. **Zona Waktu**: choose **WIB**, **WITA** or **WIT**.
+    2. Check the times under **Periksa jadwal ujian Anda**.
+    3. Click **Simpan** (Save) on the **Pengaturan Lainnya** (Other Settings) card. The system shows the notification **Berhasil Menyimpan Pengaturan** (Settings saved).
+  </Step>
+  <Step title="Check the existing schedules">
+    Open the exams that have not taken place yet and check the exam and session schedules. Change the times if they are not what you intended.
+  </Step>
+</Steps>
+
+## Effect on existing schedules
+
+Changing the time zone does not move an exam. Only the way its time is written changes.
+
+**Example:** **Sesi Pagi** (Morning Session) was created for 08:00–10:00 WIB, and the project time zone is then changed to WITA. The schedule now reads 09:00–11:00 WITA, which is the same moment.
+
+<Frame>
+  ![Daftar Sesi Ujian with times marked WITA](/images/lainnya/zona-waktu/03-jadwal-sesi-wita.png)
+</Frame>
+
+If **Sesi Pagi** was meant to start at 08:00 WITA, change the session schedule. See [Create Exam Sessions](/en/data-ujian/membuat-sesi-ujian#edit-or-delete-a-session).
+
+<Warning>
+  Do not change the time zone without checking the schedules of upcoming exams again. A wrong time makes participants arrive at the wrong moment.
+</Warning>
+
+## What follows the time zone
+
+| Area | Time zone used |
+| --- | --- |
+| Exam, session, voucher and leaderboard schedules | Project time zone |
+| Monitoring, history, PDF reports and daily counts on the **Dasbor** (Dashboard) | Project time zone |
+| Excel exports | Project time zone, named in the column heading, for example **Waktu Mulai (WITA)** |
+| Participant app | Project time zone |
+| [AI Assistant (MCP)](/en/administrasi/asisten-ai-mcp) | Project time zone |
+| Dates and times participants enter in a registration form | Never changed, exactly as entered |
+| Subscription, billing and the **LMS** module | WIB |
+| [API](/en/api/dokumentasi) | WIB (`+07:00`) |
+
+Files downloaded before the change keep the old time zone.
+
+## Notice to participants
+
+If a participant's device clock differs from the project time zone, the participant app shows a notice after they sign in, with an example of the difference. See [Getting Started as a Participant](/en/peserta/memulai#if-your-device-shows-a-different-time).
