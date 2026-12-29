@@ -150,8 +150,10 @@ As an example, the teaching team prepares five **Pengetahuan Kuantitatif** (quan
 
 ## Image link rules
 
+See [Prepare Question Image Links](/en/paket-soal/menyiapkan-link-gambar) for how to get links from Google Drive, Dropbox, Postimages, ImgBB, or Cloudflare R2.
+
 - Use a full link that starts with `https://` and points directly to a **JPG, PNG, GIF, or WebP** image of at most **5 MB**. An easy check: when you open the link in a browser, only the image is shown.
-- Page links, such as a Google Drive sharing page or a web page containing the image, are not image links and are rejected.
+- Page links, such as a Google Drive sharing page or a web page containing the image, are not image links and are rejected. Google Drive and Dropbox links must be [converted](/en/paket-soal/menyiapkan-link-gambar#google-drive) first.
 - Images are **downloaded and stored in your project's storage**, not linked to the original. Questions stay intact even if the original link changes or is removed, and the image size counts towards your storage quota. If the storage quota is full, the import is cancelled.
 - For security, the system only downloads from public internet servers and checks that the file really is an image.
 - Up to 300 image links per file. If one image fails to download, **the whole import is cancelled** and the notification names the row to fix.
@@ -169,6 +171,7 @@ The whole file is checked before anything is saved. If a single error is found, 
 | Kode Wacana tidak ada di sheet "Data Wacana" (unknown passage code) | Make sure the code in **Data Soal** exactly matches a code in **Data Wacana**. |
 | Nomor soal tidak ditemukan di sheet "Data Soal" / bukan jenis Pilihan Ganda atau Majemuk Kompleks | Check the **No Soal** column in **Data Jawaban** and make sure the question type is **PG** or **MK**. |
 | Kunci jawaban tidak valid (invalid answer key) | Use the letters A to F, separated by commas without spaces. |
+| Import dibatalkan karena gambar berikut gagal diimpor (images failed to import) | Fix the links on the rows named. See [If an image fails to import](/en/paket-soal/menyiapkan-link-gambar#if-an-image-fails-to-import). |
 | Kolom "Tingkat Kesulitan" wajib diisi (difficulty required) | The package is used by a CAT test; fill in the difficulty of every question. |
 
 <Tip>

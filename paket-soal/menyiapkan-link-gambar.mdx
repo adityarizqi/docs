@@ -1,0 +1,193 @@
+---
+title: "Menyiapkan Link Gambar Soal"
+description: "Cara mendapatkan link gambar dari Google Drive, Dropbox, Postimages, ImgBB, atau Cloudflare R2 untuk impor soal dari Excel."
+---
+
+**Link gambar** dipakai untuk memasukkan gambar soal, pilihan jawaban, dan wacana melalui [Impor Soal dari Excel](/paket-soal/import-paket-soal). Halaman ini menjelaskan cara mengunggah gambar ke layanan penyimpanan, mengambil link yang dapat dipakai, dan menempelkannya di kolom yang tepat.
+
+<Info>
+  **Lokasi menu:** **Portal** → **Platform Ujian (CBT)** → **Manajemen Ujian** → **Data Paket Soal** → **Ubah** pada paket soal → **Daftar Soal** → **Import Soal (Excel)**.
+
+  Link harus diawali `https://`, dapat dibuka tanpa login, dan langsung membuka file gambar **JPG, PNG, GIF, atau WebP** berukuran maksimal **5 MB**, bukan halaman pratinjau.
+</Info>
+
+## Memilih tempat menyimpan gambar
+
+| Layanan | Cocok untuk | Yang perlu dilakukan pada link |
+| --- | --- | --- |
+| [Google Drive](#google-drive) | Gambar yang sudah tersimpan di Drive | Ubah format link setiap gambar |
+| [Dropbox](#dropbox) | Gambar yang sudah tersimpan di Dropbox | Ganti `dl=0` menjadi `raw=1` |
+| [Postimages atau ImgBB](#postimages-atau-imgbb) | Beberapa gambar, tanpa membuat akun | Salin **Direct link** |
+| [Cloudflare R2](#cloudflare-r2) | Banyak gambar atau impor rutin | Tidak ada; pola link selalu sama dan hanya nama filenya yang berbeda |
+
+<Note>
+  Siapa pun yang memiliki link dapat membuka gambarnya. Untuk soal yang masih rahasia, jangan membagikan link tersebut, dan hapus gambar dari layanan asal setelah impor berhasil.
+</Note>
+
+## Google Drive
+
+<Steps>
+  <Step title="Unggah dan bagikan gambar">
+    Unggah gambar ke Google Drive, pilih gambarnya, lalu klik **Bagikan**. Pada bagian **Akses umum**, pilih **Siapa saja yang memiliki link** dengan peran **Pelihat**.
+  </Step>
+  <Step title="Salin link">
+    Klik **Salin link**. Link yang disalin membuka halaman pratinjau, sehingga belum dapat dipakai:
+
+    ```text
+    https://drive.google.com/file/d/ID_FILE/view?usp=sharing
+    ```
+  </Step>
+  <Step title="Ubah format link">
+    Ambil bagian `ID_FILE`, yaitu teks di antara `/d/` dan `/view`, lalu masukkan ke format berikut:
+
+    ```text
+    https://drive.google.com/uc?export=view&id=ID_FILE
+    ```
+  </Step>
+</Steps>
+
+## Dropbox
+
+Salin link berbagi gambar, lalu ganti `dl=0` di ujung link menjadi `raw=1`. Jangan menghapus bagian lain dari link, termasuk `rlkey` jika ada.
+
+| Link | Dapat dipakai |
+| --- | --- |
+| `https://www.dropbox.com/s/xxxx/gambar.png?dl=0` | Tidak, membuka halaman pratinjau |
+| `https://www.dropbox.com/s/xxxx/gambar.png?raw=1` | Ya |
+| `https://www.dropbox.com/scl/fi/xxxx/gambar.png?rlkey=yyyy&raw=1` | Ya |
+
+## Postimages atau ImgBB
+
+Buka [postimages.org](https://postimages.org) atau [imgbb.com](https://imgbb.com), unggah gambar, lalu salin **Direct link**. Link yang benar berakhiran nama file gambar, misalnya `.jpg` atau `.png`:
+
+```text
+https://i.postimg.cc/xxxx/gambar.png
+```
+
+## Cloudflare R2
+
+Cloudflare R2 adalah layanan penyimpanan file. Gambar disimpan di sebuah *bucket*, dan setiap file mendapat link dengan pola yang sama. Setelah *bucket* disiapkan satu kali, Anda cukup mengunggah gambar dan menulis nama filenya di belakang alamat *bucket*.
+
+<Info>
+  R2 memiliki kuota gratis bulanan: penyimpanan 10 GB, 1 juta operasi Class A (misalnya mengunggah), dan 10 juta operasi Class B (misalnya membuka gambar). Pemakaian di atas kuota ditagih oleh Cloudflare. Periksa ketentuan terbaru di [halaman harga R2](https://developers.cloudflare.com/r2/pricing/).
+</Info>
+
+### Menyiapkan bucket
+
+Bagian ini cukup dilakukan satu kali.
+
+<Steps>
+  <Step title="Aktifkan R2">
+    Masuk ke [dasbor Cloudflare](https://dash.cloudflare.com/) atau buat akun baru. Buka **Storage & databases** → **R2** → **Overview**, lalu selesaikan proses *checkout* untuk menambahkan langganan R2 ke akun Anda.
+  </Step>
+  <Step title="Buat bucket">
+    Pada halaman **R2 object storage**, klik **Create bucket**, lalu isi namanya, misalnya `gambar-soal-prestasi`. Nama terdiri atas 3–63 karakter, hanya boleh berisi huruf kecil, angka, dan tanda hubung, serta tidak boleh diawali atau diakhiri tanda hubung.
+  </Step>
+  <Step title="Aktifkan akses publik">
+    *Bucket* baru bersifat privat, sehingga gambarnya belum dapat diunduh oleh sistem.
+
+    1. Buka *bucket*, lalu pilih **Settings**.
+    2. Pada bagian **Public Development URL**, klik **Enable**.
+    3. Ketik `allow` pada konfirmasi **Allow Public Access?**, lalu klik **Allow**.
+    4. Pastikan **Public URL Access** menampilkan **Allowed**.
+  </Step>
+  <Step title="Salin alamat publik bucket">
+    Salin alamat yang tampil pada bagian **Public Development URL**. Bentuknya seperti berikut:
+
+    ```text
+    https://pub-xxxxxxxx.r2.dev
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  Akses publik berlaku untuk **seluruh isi bucket**. Gunakan *bucket* khusus untuk gambar soal, dan jangan menyimpan data peserta, kunci jawaban, atau dokumen internal di dalamnya.
+</Warning>
+
+### Mengunggah gambar dan menyusun link
+
+<Steps>
+  <Step title="Beri nama file yang rapi">
+    Gunakan huruf kecil, angka, dan tanda hubung, misalnya `pk-soal-01.png` dan `pk-soal-01-a.png`. Jangan memakai spasi, karena link yang berisi spasi terbaca sebagai beberapa link terpisah.
+  </Step>
+  <Step title="Unggah gambar">
+    Buka *bucket*, klik **Upload**, lalu seret gambar ke area unggah atau pilih **select from computer**. Tunggu sampai muncul pesan bahwa unggahan berhasil.
+  </Step>
+  <Step title="Susun link gambar">
+    Gabungkan alamat publik *bucket*, tanda `/`, dan nama file. Huruf besar dan kecil harus sama persis.
+
+    ```text
+    https://pub-xxxxxxxx.r2.dev/pk-soal-01.png
+    https://pub-xxxxxxxx.r2.dev/pk-soal-01-a.png
+    ```
+
+    Jika gambar disimpan di dalam folder, sertakan nama foldernya:
+
+    ```text
+    https://pub-xxxxxxxx.r2.dev/tryout-snbt/pk-soal-01.png
+    ```
+  </Step>
+</Steps>
+
+### Memakai domain sendiri (opsional)
+
+Cloudflare membatasi laju akses alamat `r2.dev` dan menyediakannya untuk penggunaan non-produksi. Untuk impor soal, gambar hanya diunduh saat impor dan peserta tidak membuka alamat tersebut. Jika Anda juga memakai gambarnya di tempat lain, misalnya di website, hubungkan domain sendiri:
+
+1. Pastikan domain sudah ditambahkan ke akun Cloudflare yang sama dengan *bucket*.
+2. Buka *bucket*, pilih **Settings**, lalu klik **Add** pada bagian **Custom Domains**.
+3. Isi domain, misalnya `gambar.contoh.id`, lalu klik **Continue**.
+4. Periksa data DNS yang ditampilkan, lalu klik **Connect Domain**.
+5. Tunggu sampai statusnya berubah dari **Initializing** menjadi **Active**.
+
+Setelah aktif, susun link dengan domain tersebut, misalnya `https://gambar.contoh.id/pk-soal-01.png`.
+
+### Menutup akses publik setelah impor
+
+Setelah impor berhasil, akses `r2.dev` dapat ditutup tanpa memengaruhi soal. Buka **Settings** pada *bucket*, klik **Disable** pada bagian **Public Development URL**, ketik `disallow`, lalu klik **Disallow**. Domain sendiri tidak ikut tertutup dan harus dinonaktifkan secara terpisah pada bagian **Custom Domains**.
+
+## Memeriksa link
+
+Buka link di jendela penyamaran (*incognito*) pada browser.
+
+<Check>
+  Jika yang tampil hanya gambarnya, tanpa halaman login atau halaman pratinjau, link sudah benar.
+</Check>
+
+## Menempelkan link di Excel
+
+Gunakan template terbaru dari **Unduh Template** pada jendela **Import Soal (Excel)**, lalu tempelkan link di kolom berikut:
+
+| Gambar untuk | Sheet | Kolom | Jumlah link |
+| --- | --- | --- | --- |
+| Soal | **Data Soal** | **Link Gambar Soal** | Maksimal 10 per soal, satu link per baris |
+| Pilihan jawaban | **Data Jawaban** | **Link Gambar A** sampai **Link Gambar F** | Satu per pilihan |
+| Wacana | **Data Wacana** | **Link Gambar Wacana** | Maksimal 10 per wacana, satu link per baris |
+
+Untuk membuat baris baru di dalam sel, tekan **Alt+Enter**. Contoh isi kolom **Link Gambar Soal** dengan dua gambar:
+
+```text
+https://pub-xxxxxxxx.r2.dev/pk-soal-01.png
+https://pub-xxxxxxxx.r2.dev/pk-soal-01-tabel.png
+```
+
+Satu berkas dapat memuat maksimal 300 link gambar.
+
+## Setelah impor
+
+Gambar disalin ke penyimpanan projek Anda, sehingga file aslinya aman dihapus setelah muncul notifikasi **Berhasil Mengimpor Soal dan Jawaban**. Ukuran gambar dihitung dalam kuota penyimpanan projek.
+
+## Jika gambar gagal diimpor
+
+Jika satu link gagal, seluruh impor dibatalkan dan notifikasi menyebutkan baris yang perlu diperbaiki beserta alasannya. Perbaiki link tersebut, lalu impor ulang berkasnya.
+
+| Alasan pada notifikasi | Perbaikan |
+| --- | --- |
+| isi link bukan gambar JPG, PNG, GIF, atau WebP | Link membuka halaman pratinjau atau halaman login, atau format gambarnya tidak didukung (misalnya SVG atau HEIC). Ubah format link sesuai petunjuk di atas atau simpan ulang gambar sebagai PNG atau JPG. |
+| server membalas dengan status HTTP 401, 403, atau 404 | Periksa akses publik dan penulisan nama file, termasuk huruf besar dan kecil. |
+| server membalas dengan status HTTP 429 | Layanan membatasi jumlah akses. Tunggu beberapa saat, lalu impor ulang. |
+| ukuran gambar melebihi 5 MB | Perkecil atau kompres gambar. |
+| dimensi gambar terlalu besar | Perkecil gambar hingga setiap sisi maksimal 10.000 piksel dan totalnya maksimal 50 juta piksel. |
+| server tidak dapat dihubungi atau terlalu lama merespons | Coba lagi beberapa saat kemudian atau pindahkan gambar ke layanan lain. |
+| link tidak valid; gunakan alamat lengkap yang diawali https:// | Salin ulang link secara lengkap, termasuk `https://`. |
+
+Lihat [Impor Soal dari Excel](/paket-soal/import-paket-soal) untuk pengisian kolom lain dan langkah mengunggah berkas.

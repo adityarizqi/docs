@@ -150,8 +150,10 @@ Sebagai contoh, tim pengajar menyiapkan lima soal **Pengetahuan Kuantitatif** un
 
 ## Ketentuan link gambar
 
+Cara mendapatkan link dari Google Drive, Dropbox, Postimages, ImgBB, atau Cloudflare R2 dijelaskan di [Menyiapkan Link Gambar Soal](/paket-soal/menyiapkan-link-gambar).
+
 - Gunakan link lengkap yang diawali `https://` dan langsung mengarah ke file gambar **JPG, PNG, GIF, atau WebP** dengan ukuran maksimal **5 MB**. Cara mudah memeriksanya: saat link dibuka di browser, yang tampil hanya gambarnya.
-- Link halaman, misalnya halaman berbagi Google Drive atau halaman web yang memuat gambar, bukan link gambar dan akan ditolak.
+- Link halaman, misalnya halaman berbagi Google Drive atau halaman web yang memuat gambar, bukan link gambar dan akan ditolak. Link Google Drive dan Dropbox harus [diubah formatnya](/paket-soal/menyiapkan-link-gambar#google-drive) terlebih dahulu.
 - Gambar **diunduh dan disimpan di penyimpanan projek Anda**, bukan ditautkan ke link aslinya. Soal tetap utuh walaupun link aslinya berubah atau dihapus, dan ukuran gambar dihitung dalam kuota penyimpanan. Jika kuota penyimpanan penuh, impor dibatalkan.
 - Demi keamanan, sistem hanya mengunduh dari server publik di internet dan memeriksa bahwa isi file benar-benar gambar.
 - Maksimal 300 link gambar per berkas. Jika satu gambar gagal diunduh, **seluruh impor dibatalkan** dan notifikasi menyebutkan baris yang perlu diperbaiki.
@@ -169,6 +171,7 @@ Seluruh isi berkas diperiksa sebelum ada data yang disimpan. Jika ditemukan satu
 | Kode Wacana tidak ada di sheet "Data Wacana" | Pastikan kode pada **Data Soal** sama persis dengan kode di **Data Wacana**. |
 | Nomor soal tidak ditemukan di sheet "Data Soal" / bukan jenis Pilihan Ganda atau Majemuk Kompleks | Periksa kolom **No Soal** pada **Data Jawaban** dan pastikan soalnya berjenis **PG** atau **MK**. |
 | Kunci jawaban tidak valid | Isi huruf A sampai F, dipisahkan koma tanpa spasi. |
+| Import dibatalkan karena gambar berikut gagal diimpor | Perbaiki link pada baris yang disebutkan. Lihat [Jika gambar gagal diimpor](/paket-soal/menyiapkan-link-gambar#jika-gambar-gagal-diimpor). |
 | Kolom "Tingkat Kesulitan" wajib diisi | Paket dipakai tes CAT; isi tingkat kesulitan setiap soal. |
 
 <Tip>
