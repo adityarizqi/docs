@@ -1,0 +1,193 @@
+---
+title: "Prepare Question Image Links"
+description: "How to get image links from Google Drive, Dropbox, Postimages, ImgBB, or Cloudflare R2 for importing questions from Excel."
+---
+
+**Image links** add images to questions, answer options, and reading passages through [Import Questions from Excel](/en/paket-soal/import-paket-soal). This page explains how to upload images to a storage service, get a link that works, and paste it into the right column.
+
+<Info>
+  **Menu location:** **Portal** → **Platform Ujian (CBT)** → **Manajemen Ujian** → **Data Paket Soal** → **Ubah** (Edit) on the package → **Daftar Soal** → **Import Soal (Excel)**.
+
+  A link must start with `https://`, open without logging in, and lead directly to a **JPG, PNG, GIF, or WebP** image of at most **5 MB**, not to a preview page.
+</Info>
+
+## Choose where to store images
+
+| Service | Suited to | What to do with the link |
+| --- | --- | --- |
+| [Google Drive](#google-drive) | Images already stored in Drive | Change the format of every link |
+| [Dropbox](#dropbox) | Images already stored in Dropbox | Replace `dl=0` with `raw=1` |
+| [Postimages or ImgBB](#postimages-or-imgbb) | A few images, without creating an account | Copy the **Direct link** |
+| [Cloudflare R2](#cloudflare-r2) | Many images or regular imports | Nothing; the link pattern is always the same and only the file name differs |
+
+<Note>
+  Anyone who has the link can open the image. For questions that are still confidential, do not share the links, and delete the images from the original service after the import succeeds.
+</Note>
+
+## Google Drive
+
+<Steps>
+  <Step title="Upload and share the image">
+    Upload the image to Google Drive, select it, then click **Share**. Under **General access**, choose **Anyone with the link** with the **Viewer** role.
+  </Step>
+  <Step title="Copy the link">
+    Click **Copy link**. The copied link opens a preview page, so it cannot be used yet:
+
+    ```text
+    https://drive.google.com/file/d/ID_FILE/view?usp=sharing
+    ```
+  </Step>
+  <Step title="Change the link format">
+    Take the `ID_FILE` part, which is the text between `/d/` and `/view`, and put it into this format:
+
+    ```text
+    https://drive.google.com/uc?export=view&id=ID_FILE
+    ```
+  </Step>
+</Steps>
+
+## Dropbox
+
+Copy the image's sharing link, then replace `dl=0` at the end with `raw=1`. Do not remove any other part of the link, including `rlkey` if present.
+
+| Link | Works |
+| --- | --- |
+| `https://www.dropbox.com/s/xxxx/gambar.png?dl=0` | No, it opens a preview page |
+| `https://www.dropbox.com/s/xxxx/gambar.png?raw=1` | Yes |
+| `https://www.dropbox.com/scl/fi/xxxx/gambar.png?rlkey=yyyy&raw=1` | Yes |
+
+## Postimages or ImgBB
+
+Open [postimages.org](https://postimages.org) or [imgbb.com](https://imgbb.com), upload the image, then copy the **Direct link**. A correct link ends with the image file name, for example `.jpg` or `.png`:
+
+```text
+https://i.postimg.cc/xxxx/gambar.png
+```
+
+## Cloudflare R2
+
+Cloudflare R2 is a file storage service. Images are stored in a bucket, and every file gets a link with the same pattern. Once the bucket is set up, you only need to upload images and add their file names to the bucket address.
+
+<Info>
+  R2 has a free monthly allowance: 10 GB of storage, 1 million Class A operations (such as uploads), and 10 million Class B operations (such as opening images). Cloudflare bills any usage above the allowance. Check the current terms on the [R2 pricing page](https://developers.cloudflare.com/r2/pricing/).
+</Info>
+
+### Set up a bucket
+
+You only need to do this once.
+
+<Steps>
+  <Step title="Activate R2">
+    Log in to the [Cloudflare dashboard](https://dash.cloudflare.com/) or create a new account. Open **Storage & databases** → **R2** → **Overview**, then complete the checkout to add an R2 subscription to your account.
+  </Step>
+  <Step title="Create a bucket">
+    On the **R2 object storage** page, click **Create bucket**, then enter a name, for example `gambar-soal-prestasi`. The name must be 3–63 characters long, contain only lowercase letters, numbers, and hyphens, and must not start or end with a hyphen.
+  </Step>
+  <Step title="Enable public access">
+    A new bucket is private, so the system cannot download its images yet.
+
+    1. Open the bucket, then select **Settings**.
+    2. Under **Public Development URL**, click **Enable**.
+    3. Type `allow` in the **Allow Public Access?** confirmation, then click **Allow**.
+    4. Make sure **Public URL Access** shows **Allowed**.
+  </Step>
+  <Step title="Copy the bucket's public address">
+    Copy the address shown under **Public Development URL**. It looks like this:
+
+    ```text
+    https://pub-xxxxxxxx.r2.dev
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  Public access applies to **everything in the bucket**. Use a dedicated bucket for question images, and do not store participant data, answer keys, or internal documents in it.
+</Warning>
+
+### Upload images and build the links
+
+<Steps>
+  <Step title="Give files tidy names">
+    Use lowercase letters, numbers, and hyphens, for example `pk-soal-01.png` and `pk-soal-01-a.png`. Do not use spaces, because a link containing spaces is read as several separate links.
+  </Step>
+  <Step title="Upload the images">
+    Open the bucket, click **Upload**, then drag the images into the upload area or choose **select from computer**. Wait for the message confirming that the upload succeeded.
+  </Step>
+  <Step title="Build the image link">
+    Combine the bucket's public address, a `/`, and the file name. Uppercase and lowercase letters must match exactly.
+
+    ```text
+    https://pub-xxxxxxxx.r2.dev/pk-soal-01.png
+    https://pub-xxxxxxxx.r2.dev/pk-soal-01-a.png
+    ```
+
+    If the image is in a folder, include the folder name:
+
+    ```text
+    https://pub-xxxxxxxx.r2.dev/tryout-snbt/pk-soal-01.png
+    ```
+  </Step>
+</Steps>
+
+### Use your own domain (optional)
+
+Cloudflare rate-limits `r2.dev` addresses and provides them for non-production use. For question imports, images are only downloaded during the import and participants never open that address. If you also use the images elsewhere, such as on a website, connect your own domain:
+
+1. Make sure the domain has been added to the same Cloudflare account as the bucket.
+2. Open the bucket, select **Settings**, then click **Add** under **Custom Domains**.
+3. Enter the domain, for example `gambar.contoh.id`, then click **Continue**.
+4. Review the DNS record shown, then click **Connect Domain**.
+5. Wait until the status changes from **Initializing** to **Active**.
+
+Once it is active, build links with that domain, for example `https://gambar.contoh.id/pk-soal-01.png`.
+
+### Turn off public access after the import
+
+After the import succeeds, you can turn off `r2.dev` access without affecting the questions. Open the bucket's **Settings**, click **Disable** under **Public Development URL**, type `disallow`, then click **Disallow**. This does not turn off your own domain, which must be disabled separately under **Custom Domains**.
+
+## Check the link
+
+Open the link in a private (incognito) browser window.
+
+<Check>
+  If only the image is shown, without a login or preview page, the link is correct.
+</Check>
+
+## Paste the links into Excel
+
+Use the latest template from **Unduh Template** (Download Template) in the **Import Soal (Excel)** window, then paste the links into these columns:
+
+| Image for | Sheet | Column | Number of links |
+| --- | --- | --- | --- |
+| Question | **Data Soal** | **Link Gambar Soal** | Up to 10 per question, one link per line |
+| Answer option | **Data Jawaban** | **Link Gambar A** to **Link Gambar F** | One per option |
+| Reading passage | **Data Wacana** | **Link Gambar Wacana** | Up to 10 per passage, one link per line |
+
+To start a new line inside a cell, press **Alt+Enter**. Example of a **Link Gambar Soal** cell with two images:
+
+```text
+https://pub-xxxxxxxx.r2.dev/pk-soal-01.png
+https://pub-xxxxxxxx.r2.dev/pk-soal-01-tabel.png
+```
+
+One file can contain up to 300 image links.
+
+## After the import
+
+Images are copied to your project's storage, so the original files can safely be deleted once the notification **Berhasil Mengimpor Soal dan Jawaban** (questions and answers imported) appears. The image size counts towards your project's storage quota.
+
+## If an image fails to import
+
+If one link fails, the whole import is cancelled and the notification names the row to fix and the reason. Fix the link, then import the file again.
+
+| Reason in the notification | Fix |
+| --- | --- |
+| isi link bukan gambar JPG, PNG, GIF, atau WebP (not a supported image) | The link opens a preview or login page, or the image format is not supported (for example SVG or HEIC). Change the link format as described above, or save the image again as PNG or JPG. |
+| server membalas dengan status HTTP 401, 403, or 404 (server replied with an error status) | Check the public access setting and the spelling of the file name, including uppercase and lowercase letters. |
+| server membalas dengan status HTTP 429 (too many requests) | The service is limiting access. Wait a while, then import again. |
+| ukuran gambar melebihi 5 MB (image larger than 5 MB) | Resize or compress the image. |
+| dimensi gambar terlalu besar (image dimensions too large) | Resize the image so that each side is at most 10,000 pixels and the total is at most 50 million pixels. |
+| server tidak dapat dihubungi atau terlalu lama merespons (server unreachable or too slow) | Try again later or move the image to another service. |
+| link tidak valid; gunakan alamat lengkap yang diawali https:// (invalid link) | Copy the full link again, including `https://`. |
+
+See [Import Questions from Excel](/en/paket-soal/import-paket-soal) for the other columns and the steps to upload the file.

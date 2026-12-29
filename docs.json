@@ -63,6 +63,7 @@
                 "pages": [
                   "paket-soal/membuat-paket-soal",
                   "paket-soal/import-paket-soal",
+                  "paket-soal/menyiapkan-link-gambar",
                   "paket-soal/generate-soal-ai"
                 ]
               },
@@ -225,6 +226,7 @@
                 "pages": [
                   "en/paket-soal/membuat-paket-soal",
                   "en/paket-soal/import-paket-soal",
+                  "en/paket-soal/menyiapkan-link-gambar",
                   "en/paket-soal/generate-soal-ai"
                 ]
               },
