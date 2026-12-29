@@ -140,6 +140,8 @@ Click **Tambah Formulir Pendaftaran** to open the question window. The **Templat
     6. Click **Buat**.
 
     Result: if a participant chooses **Asal Cabang Lembaga** = **Jakarta**, the **Metode Pembayaran** question appears and the participant must pay. If they choose **Surabaya**, the question does not appear and they register without a fee.
+
+    For a complete example with proof of eligibility, see [Example: a conditional free track and a paid track](#7-example-a-conditional-free-track-and-a-paid-track).
   </Accordion>
 </AccordionGroup>
 
@@ -467,3 +469,100 @@ Example: you only have 200 places.
 2. Click **Perbarui Pengaturan**.
 
 The quota counts all exam participants, including those added by admins. Registrants whose payment expired are not counted until they create a new payment. Once the quota is reached, the exam is labelled **Kuota Penuh** on the registration page and further participants cannot register.
+
+## 7. Example: a conditional free track and a paid track
+
+One form can serve two registration tracks. Participants on the free track upload proof that they qualify, while participants on the paid track pay by QRIS. The answer to **Jalur Pendaftaran** (Registration Track) decides which question appears next.
+
+| Question | Appears when the participant chooses |
+| --- | --- |
+| **Jalur Pendaftaran** | Always shown |
+| **Bukti Syarat Jalur Gratis** (Free Track Proof) | **Gratis** (Free) |
+| **Metode Pembayaran** (QRIS) | **Berbayar** (Paid) |
+
+Before you start, make sure **Tipe Pembayaran** is **Sekali Bayar** and **Biaya Ujian Sekali Bayar (IDR)** is filled in (see [Open registration and set the fee](#1-open-registration-and-set-the-fee)).
+
+<Steps>
+  <Step title="Create the Jalur Pendaftaran question">
+    Click **Tambah Formulir Pendaftaran**, then fill in:
+
+    <Frame>
+      ![Tambah Formulir Pendaftaran window for the Jalur Pendaftaran question with the options Gratis and Berbayar](/images/data-ujian/membuat-formulir-pendaftaran/42-formulir-jalur-pendaftaran.png)
+    </Frame>
+
+    1. **Apakah selalu ditampilkan pada formulir pendaftaran?**: choose **Ya, selalu ditampilkan**.
+    2. **Apakah Wajib Diisi?**: turn on.
+    3. **Label Pertanyaan**: enter **Jalur Pendaftaran**.
+    4. **Tipe Pertanyaan**: choose **Radio (Pilihan Tunggal)**.
+    5. **Opsi Pilihan**: enter **Gratis** and **Berbayar**. Click **Tambah Opsi** for another row.
+    6. Click **Buat**.
+  </Step>
+  <Step title="Create the proof question for the free track">
+    Click **Tambah Formulir Pendaftaran** again, then fill in:
+
+    <Frame>
+      ![Bukti Syarat Jalur Gratis question with the condition Jalur Pendaftaran Sama Dengan Gratis](/images/data-ujian/membuat-formulir-pendaftaran/43-formulir-bukti-syarat.png)
+    </Frame>
+
+    1. **Apakah selalu ditampilkan pada formulir pendaftaran?**: choose **Tampilkan berdasarkan kondisi tertentu**.
+    2. **Apakah Wajib Diisi?**: turn on. The question is only required for participants who choose the free track.
+    3. **Opsi Pertanyaan**: choose **Jalur Pendaftaran**.
+    4. **Aturan atau Syarat**: choose **Sama Dengan**.
+    5. **Acuan**: choose **Gratis**.
+    6. **Label Pertanyaan**: enter **Bukti Syarat Jalur Gratis**.
+    7. **Tipe Pertanyaan**: choose **File (Berkas)**.
+    8. **Petunjuk Pengisian**: describe the requirement. Example: _Unggah kartu pelajar yang masih berlaku._ (Upload a valid student card.)
+    9. Click **Buat**.
+  </Step>
+  <Step title="Add Metode Pembayaran for the paid track">
+    Click **Tambah Formulir Pendaftaran** again, then fill in:
+
+    <Frame>
+      ![Metode Pembayaran template with the condition Jalur Pendaftaran Sama Dengan Berbayar](/images/data-ujian/membuat-formulir-pendaftaran/44-metode-pembayaran-jalur-berbayar.png)
+    </Frame>
+
+    1. **Template Pertanyaan (Opsional)**: choose **Metode Pembayaran**.
+    2. **Apakah selalu ditampilkan pada formulir pendaftaran?**: choose **Tampilkan berdasarkan kondisi tertentu**.
+    3. **Opsi Pertanyaan**: choose **Jalur Pendaftaran**.
+    4. **Aturan atau Syarat**: choose **Sama Dengan**.
+    5. **Acuan**: choose **Berbayar**.
+    6. Click **Buat**.
+  </Step>
+  <Step title="Check the question list">
+    **Bukti Syarat Jalur Gratis** and **Metode Pembayaran** are marked **Kondisi Tertentu**, while the other questions are marked **Selalu Ditampilkan**.
+
+    <Frame>
+      ![Formulir Pendaftaran table with two questions marked Kondisi Tertentu](/images/data-ujian/membuat-formulir-pendaftaran/45-daftar-formulir-dua-jalur.png)
+    </Frame>
+  </Step>
+  <Step title="Make sure registration verification is on">
+    Turn on **Apakah Formulir Pendaftaran Perlu Diverifikasi?** so the proof is checked before the participant can take the exam. See [Opening the registration form settings](#opening-the-registration-form-settings).
+  </Step>
+</Steps>
+
+### What the form looks like on each track
+
+Participants on the free track upload their proof and do not see **Metode Pembayaran**:
+
+<Frame>
+  ![Participant form with the Gratis track and the Bukti Syarat Jalur Gratis upload field](/images/data-ujian/membuat-formulir-pendaftaran/46-formulir-jalur-gratis.png)
+</Frame>
+
+1. The participant chooses **Gratis**.
+2. The participant uploads a file under **Bukti Syarat Jalur Gratis**.
+3. The participant clicks **Daftar Tes**. They are registered without a fee, then wait for verification.
+
+Participants on the paid track choose a payment method and do not see the proof field:
+
+<Frame>
+  ![Participant form with the Berbayar track and Metode Pembayaran QRIS](/images/data-ujian/membuat-formulir-pendaftaran/47-formulir-jalur-berbayar.png)
+</Frame>
+
+1. The participant chooses **Berbayar**.
+2. The participant chooses **QRIS** under **Metode Pembayaran**.
+3. The participant clicks **Daftar Tes**, then pays on the **Detail Pembayaran** page. After paying, they wait for verification.
+
+<Note>
+  - Verification applies to both tracks, so participants who have paid also need to be verified.
+  - On the exam selection page, the exam is still labelled with its fee, for example **Rp50.000**, because the track is only chosen inside the form. Let prospective participants know that a free track is available.
+</Note>
