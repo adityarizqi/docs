@@ -1,0 +1,104 @@
+---
+title: "Class Quizzes and Exams"
+description: "How teachers create a quiz directly in the LMS, link a CBT exam to a class, and view students' results."
+---
+
+There are two ways to give a test to one class. Students take both in the CBT app, and the scores appear in the LMS.
+
+| | Quiz | CBT exam |
+| --- | --- | --- |
+| **Created in** | The LMS app | The Panel, **Platform Ujian (CBT)** (Exam Platform) menu |
+| **Best for** | Short practice or class tests | Exams with several tests, proctoring, or other question types |
+| **Question types** | Multiple choice and true/false | All CBT [question types](/en/konsep/jenis-soal) |
+
+<Info>
+  **Menu location:** LMS app → **Kelas Diampu** (My Classes) → select a class → **Ujian** (Exams) tab.
+</Info>
+
+<Frame>
+  ![Ujian tab with the Buat kuis and Tautkan ujian buttons](/images/lms/guru-kuis-dan-ujian/01-tab-ujian.png)
+</Frame>
+
+1. **Buat kuis** (Create quiz): write a new quiz in the LMS.
+2. **Tautkan ujian** (Link exam): use an exam that already exists in CBT.
+
+## Create a quiz
+
+<Steps>
+  <Step title="Fill in the quiz settings">
+    Click **Buat kuis**, then fill in the **Pengaturan kuis** (Quiz settings) section.
+
+    <Frame>
+      ![Pengaturan kuis section with numbered fields](/images/lms/guru-kuis-dan-ujian/02-pengaturan-kuis.png)
+    </Frame>
+
+    1. **Judul kuis** (Quiz title): at least 3 characters.
+    2. **Petunjuk** (Instructions, optional): the rules for taking the quiz.
+    3. **Dibuka** (Opens): when students can start taking the quiz.
+    4. **Ditutup** (Closes): the last time the quiz can be taken.
+    5. **Durasi** (Duration): the time allowed, 1–300 minutes.
+    6. **Acak urutan soal** (Shuffle questions): each student gets a different question order.
+    7. **Acak pilihan jawaban** (Shuffle options): the answer options are shuffled.
+    8. **Tampilkan nilai setelah selesai** (Show score when finished): students see their score straight away.
+  </Step>
+  <Step title="Write the questions">
+    A quiz can have up to 100 questions.
+
+    <Frame>
+      ![Multiple-choice question form with numbered parts](/images/lms/guru-kuis-dan-ujian/03-soal-kuis.png)
+    </Frame>
+
+    1. Select **Pilihan ganda** (Multiple choice) or **Benar/Salah** (True/False).
+    2. **Poin** (Points): the weight of the question. The points of all questions add up to the quiz's maximum score.
+    3. Write the question. Click **Gambar** (Image) to add an image, up to 2 MB.
+    4. Click an option's letter to mark it as the correct answer.
+    5. **Jawaban lebih dari satu** (More than one answer): turn this on if the question has several correct answers. Students earn the points only if they select exactly all the correct answers.
+    6. **Tambah pilihan** (Add option): each question can have 2–6 options.
+
+    Add the next question with **Soal pilihan ganda** (Multiple-choice question) or **Soal benar/salah** (True/false question).
+  </Step>
+  <Step title="Save the quiz">
+    Click **Simpan kuis** (Save quiz). The system shows **Kuis dibuat dan sudah tertaut ke kelas.** (Quiz created and linked to the class.) All students in the class are registered automatically and get an email.
+  </Step>
+</Steps>
+
+<Warning>
+  After a student has started the quiz, only the title, closing time, and score display can be changed. Check the questions and answer key before the quiz opens.
+</Warning>
+
+## Link an exam from CBT
+
+First create the exam in the Panel by following [Create an Exam](/en/data-ujian/membuat-ujian), then link it to the class.
+
+<Frame>
+  ![Tautkan ujian page with numbered parts](/images/lms/guru-kuis-dan-ujian/04-tautkan-ujian.png)
+</Frame>
+
+1. **Pilih ujian dari CBT** (Select an exam from CBT): teachers only see exams they created themselves.
+2. **Judul tampilan** (Display title): leave empty to use the exam's name.
+3. Click **Tautkan ujian**. The system shows **Ujian ditautkan dan peserta kelas didaftarkan.** (Exam linked and class participants registered.)
+4. **Buat ujian baru di CBT** (Create a new exam in CBT): opens the Panel if the exam does not exist yet.
+
+Linked exams and quizzes appear together on the **Ujian** tab.
+
+<Frame>
+  ![Ujian tab with Ulangan Harian Fungsi Kuadrat and Kuis Persamaan Kuadrat](/images/lms/guru-kuis-dan-ujian/05-daftar-ujian.png)
+</Frame>
+
+The bin icon unlinks an exam from the class. The exam and its scores stay in CBT.
+
+<Note>
+  Quizzes and exams use the project's exam credits, which are deducted when a student starts. Make sure there are enough credits for every student. See [Exam Credits, Standard Exams, and Professional Exams](/en/konsep/kredit-dan-tipe-ujian).
+</Note>
+
+## View quiz results
+
+On the **Ujian** tab, click **Hasil** (Results) in the quiz's row.
+
+<Frame>
+  ![Kuis Persamaan Kuadrat results with the average, highest, and lowest scores and each student's score](/images/lms/guru-kuis-dan-ujian/06-hasil-kuis.png)
+</Frame>
+
+This page shows how many students have finished, the average, highest, and lowest scores, and each student's score. Students who have not started are marked **Belum mengerjakan** (Not started).
+
+View results of linked CBT exams in the Panel. See [Exam Results and Exports](/en/data-ujian/hasil-dan-ekspor-ujian).

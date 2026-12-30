@@ -113,15 +113,47 @@
                 ]
               },
               {
-                "group": "Learning Management System",
-                "pages": [
-                  "lms/mengenal-lms"
-                ]
-              },
-              {
                 "group": "Pembuat Website",
                 "pages": [
                   "web-builder/membuat-website"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Panduan LMS",
+            "pages": [
+              {
+                "group": "Gambaran Umum",
+                "pages": [
+                  "lms/mengenal-lms",
+                  "lms/alur-lengkap"
+                ]
+              },
+              {
+                "group": "Untuk Admin",
+                "pages": [
+                  "lms/menyiapkan-lms"
+                ]
+              },
+              {
+                "group": "Untuk Guru",
+                "pages": [
+                  "lms/guru-memulai",
+                  "lms/guru-materi-dan-tugas",
+                  "lms/guru-kuis-dan-ujian",
+                  "lms/guru-tryout",
+                  "lms/guru-presensi-dan-pengumuman"
+                ]
+              },
+              {
+                "group": "Untuk Siswa",
+                "pages": [
+                  "lms/siswa-memulai",
+                  "lms/siswa-materi-dan-tugas",
+                  "lms/siswa-presensi",
+                  "lms/siswa-kuis-dan-tryout",
+                  "lms/siswa-nilai-dan-progres"
                 ]
               }
             ]
@@ -276,15 +308,47 @@
                 ]
               },
               {
-                "group": "Learning Management System",
-                "pages": [
-                  "en/lms/mengenal-lms"
-                ]
-              },
-              {
                 "group": "Website Builder",
                 "pages": [
                   "en/web-builder/membuat-website"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "LMS Guide",
+            "pages": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "en/lms/mengenal-lms",
+                  "en/lms/alur-lengkap"
+                ]
+              },
+              {
+                "group": "For Admins",
+                "pages": [
+                  "en/lms/menyiapkan-lms"
+                ]
+              },
+              {
+                "group": "For Teachers",
+                "pages": [
+                  "en/lms/guru-memulai",
+                  "en/lms/guru-materi-dan-tugas",
+                  "en/lms/guru-kuis-dan-ujian",
+                  "en/lms/guru-tryout",
+                  "en/lms/guru-presensi-dan-pengumuman"
+                ]
+              },
+              {
+                "group": "For Students",
+                "pages": [
+                  "en/lms/siswa-memulai",
+                  "en/lms/siswa-materi-dan-tugas",
+                  "en/lms/siswa-presensi",
+                  "en/lms/siswa-kuis-dan-tryout",
+                  "en/lms/siswa-nilai-dan-progres"
                 ]
               }
             ]

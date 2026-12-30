@@ -1,0 +1,69 @@
+---
+title: "Alur Lengkap LMS dari Admin sampai Siswa"
+description: "Cara menjalankan LMS dari awal sampai akhir: admin menyiapkan kelas, guru mengajar, siswa belajar dan mengumpulkan tugas, lalu guru menilai."
+---
+
+Halaman ini merangkum satu siklus penggunaan LMS dari awal sampai akhir dan siapa yang mengerjakan setiap langkahnya. Setiap langkah menautkan ke panduan lengkap dengan gambar. Untuk penjelasan setiap menu di Panel, lihat [Mengenal LMS](/lms/mengenal-lms).
+
+<Info>
+  **Lokasi menu:** admin bekerja di Panel melalui **Portal** → **Learning Management System (LMS)**. Guru dan siswa bekerja di aplikasi **LMS by Indolat** dengan alamat `https://lms.indolat.com/<kode-sistem>`. Contoh: `https://lms.indolat.com/harapan-bangsa`.
+</Info>
+
+Semua contoh di Panduan LMS memakai sekolah **SMA Harapan Bangsa** pada periode **2026/2027 Ganjil** dengan tiga orang:
+
+| Peran | Nama | Yang dikerjakan |
+| --- | --- | --- |
+| Admin | **Dewi Lestari** | Menyiapkan periode, mapel, guru, kelas, pengampu, dan jadwal di Panel. |
+| Guru | **Budi Santoso** | Mengajar **Matematika** di **X IPA 1** dan **X IPA 2** melalui aplikasi LMS. |
+| Siswa | **Andi Pratama** | Belajar di kelas **X IPA 1** melalui aplikasi LMS. |
+
+## Pilih panduan sesuai peran
+
+<CardGroup cols={3}>
+  <Card title="Admin" icon="user-gear" href="/lms/menyiapkan-lms">
+    Siapkan LMS dari aktivasi sampai jadwal mengajar.
+  </Card>
+  <Card title="Guru" icon="chalkboard-user" href="/lms/guru-memulai">
+    Terima undangan, lalu mulai mengajar di aplikasi LMS.
+  </Card>
+  <Card title="Siswa" icon="graduation-cap" href="/lms/siswa-memulai">
+    Masuk ke LMS dan kenali menu yang dipakai setiap hari.
+  </Card>
+</CardGroup>
+
+## Urutan dari awal sampai akhir
+
+| Langkah | Peran | Hasil | Panduan |
+| --- | --- | --- | --- |
+| 1. Aktifkan LMS dan siapkan data akademik | Admin | Kelas berisi siswa, guru pengampu, dan jadwal. | [Menyiapkan LMS](/lms/menyiapkan-lms) |
+| 2. Terima undangan dan masuk | Guru | Kelas yang diampu tampil di **Beranda**. | [Memulai sebagai Guru](/lms/guru-memulai) |
+| 3. Tambahkan materi dan tugas | Guru | Siswa menerima email dan dapat membuka materi. | [Materi, Tugas, dan Penilaian](/lms/guru-materi-dan-tugas) |
+| 4. Masuk dan melakukan presensi | Siswa | Kehadiran hari itu tercatat. | [Memulai sebagai Siswa](/lms/siswa-memulai), [Presensi](/lms/siswa-presensi) |
+| 5. Pelajari materi dan kumpulkan tugas | Siswa | Guru menerima email setiap ada pengumpulan. | [Mempelajari Materi dan Mengumpulkan Tugas](/lms/siswa-materi-dan-tugas) |
+| 6. Beri nilai dan umpan balik | Guru | Siswa menerima email dan melihat nilainya. | [Menilai tugas](/lms/guru-materi-dan-tugas#menilai-tugas) |
+| 7. Buat kuis, ujian, atau tryout | Guru | Siswa terdaftar otomatis dan dapat mengerjakannya. | [Kuis dan Ujian](/lms/guru-kuis-dan-ujian), [Tryout Sekolah](/lms/guru-tryout) |
+| 8. Kerjakan kuis atau tryout | Siswa | Nilai masuk ke LMS setelah tes selesai. | [Mengerjakan Kuis, Ujian, dan Tryout](/lms/siswa-kuis-dan-tryout) |
+| 9. Pantau hasil dan kehadiran | Guru dan siswa | Guru melihat hasil kelas, siswa melihat rekap nilai dan progresnya. | [Presensi dan Pengumuman](/lms/guru-presensi-dan-pengumuman), [Nilai, Progres, dan Jadwal](/lms/siswa-nilai-dan-progres) |
+
+Langkah 1 cukup dilakukan sekali pada awal periode. Langkah 3 sampai 9 berulang sepanjang periode.
+
+## Satu akun untuk LMS dan CBT
+
+Siswa memakai akun yang sama di LMS dan di aplikasi CBT. Saat siswa membuka kuis, ujian, atau tryout dari LMS, aplikasi CBT terbuka tanpa perlu masuk lagi. Setelah tes selesai, siswa kembali ke LMS.
+
+Guru juga memakai satu akun: aplikasi LMS untuk mengajar, dan Panel untuk membuat ujian serta paket soal.
+
+## Email yang dikirim otomatis
+
+Beri tahu guru dan siswa untuk memeriksa kotak masuk serta folder spam, karena LMS mengirim email pada kejadian berikut.
+
+| Kejadian | Penerima |
+| --- | --- |
+| Guru diundang | Guru |
+| Materi, tugas, atau pengumuman terbit | Siswa kelas terkait, atau semua siswa untuk pengumuman sekolah |
+| Ujian atau kuis ditautkan ke kelas | Siswa kelas terkait |
+| Tenggat tugas tinggal 24 jam | Siswa yang belum mengumpulkan |
+| Siswa mengumpulkan tugas | Guru pengampu |
+| Tugas dinilai | Siswa yang dinilai |
+
+Materi dan tugas yang masih draf tidak mengirim email. Emailnya baru dikirim saat guru menerbitkannya.

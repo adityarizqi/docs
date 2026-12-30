@@ -1,0 +1,203 @@
+---
+title: "Set Up the LMS for a School"
+description: "How an admin sets up the LMS from scratch: activation, period, subjects, teachers, student accounts, classes, subject teachers, teaching schedule, and announcements."
+---
+
+This guide is for school admins using the LMS for the first time. Follow the steps from top to bottom, because each step uses data from the one before it. For details on each menu, see [Getting to Know the LMS](/en/lms/mengenal-lms).
+
+<Info>
+  **Menu location:** **Portal** → **Learning Management System (LMS)**.
+
+  Only the project owner or an admin with access to **Langganan & Tagihan** (Subscriptions and Billing) can activate the LMS.
+</Info>
+
+Prepare the following data before you start:
+
+- The period name with its start and end dates.
+- The list of subjects.
+- Teachers' names and email addresses.
+- Each student's name, email address, and class.
+- The weekly lesson schedule.
+
+## Activate the LMS
+
+Open the LMS **Dasbor** (Dashboard), click **Aktifkan LMS by Indolat** (Activate LMS by Indolat), then click **Aktifkan** (Activate) in the confirmation window.
+
+<Frame>
+  ![Inactive LMS dashboard with the Aktifkan LMS by Indolat button](/images/lms/menyiapkan-lms/01-aktifkan-lms.png)
+</Frame>
+
+Once active, the **Dasbor** shows the **Mulai dari sini** (Start here) list with seven setup steps. Click the button on each step to open its menu. The system ticks each step when it is done.
+
+<Frame>
+  ![Mulai dari sini list with seven LMS setup steps](/images/lms/menyiapkan-lms/02-daftar-mulai-dari-sini.png)
+</Frame>
+
+## Setup steps
+
+<Steps>
+  <Step title="Create an academic period">
+    Open **Periode** (Period), then click **Tambah Periode** (Add Period).
+
+    <Frame>
+      ![Tambah Periode form with numbered fields](/images/lms/menyiapkan-lms/03-formulir-periode.png)
+    </Frame>
+
+    1. **Nama Periode** (Period Name): for example **2026/2027 Ganjil**.
+    2. **Mulai** (Start): the first day of the period. Student attendance totals are counted from this date.
+    3. **Selesai** (End): the last day of the period.
+    4. **Periode aktif** (Active period): turn this on to use the period straight away.
+    5. Click **Buat** (Create).
+  </Step>
+  <Step title="Add subjects">
+    Open **Mapel** (Subjects), then click **Tambah Mapel** (Add Subject).
+
+    <Frame>
+      ![Tambah Mapel form with numbered fields](/images/lms/menyiapkan-lms/04-formulir-mapel.png)
+    </Frame>
+
+    1. **Nama Mapel** (Subject Name): for example **Matematika**.
+    2. **Kode** (Code, optional): for example **MTK**.
+    3. Click **Buat & buat lainnya** (Create & create another) to save and enter the next subject.
+    4. Click **Buat** on the last subject.
+  </Step>
+  <Step title="Invite teachers">
+    Open **Guru** (Teachers), then click **Undang Guru** (Invite Teacher).
+
+    <Frame>
+      ![Undang Guru form with numbered fields](/images/lms/menyiapkan-lms/05-formulir-undang-guru.png)
+    </Frame>
+
+    1. **Alamat Email** (Email Address): the email the teacher logs in with.
+    2. **Nama Guru** (Teacher Name): used if that email has no account yet.
+    3. Click **Kirim Undangan** (Send Invitation).
+
+    The teacher's status is **Menunggu Konfirmasi** (Awaiting Confirmation) until they accept. You do not have to wait, because newly invited teachers can already be selected as homeroom teachers and subject teachers.
+
+    <Frame>
+      ![Teacher list with each teacher's invitation status](/images/lms/menyiapkan-lms/06-daftar-guru.png)
+    </Frame>
+  </Step>
+  <Step title="Prepare student accounts">
+    Open **Akun Siswa** (Student Accounts). Add students one at a time with **Tambah Akun** (Add Account), or all at once with **Import Akun** (Import Accounts). Label them by class, for example **X IPA 1**, so that you can add a whole class at once in a later step.
+
+    <Frame>
+      ![Student account list with class labels](/images/lms/menyiapkan-lms/07-akun-siswa.png)
+    </Frame>
+
+    For full instructions on adding and importing accounts, see [Add Participant Accounts](/en/data-akun/menambahkan-akun-peserta).
+  </Step>
+  <Step title="Create classes">
+    Open **Kelas** (Classes), then click **Tambah Kelas** (Add Class).
+
+    <Frame>
+      ![Tambah Kelas form with numbered fields](/images/lms/menyiapkan-lms/08-formulir-kelas.png)
+    </Frame>
+
+    1. **Periode**: select the active period.
+    2. **Nama Kelas** (Class Name): for example **X IPA 1**.
+    3. **Tingkat** (Grade): for example **X**. Use the same value for every class in the same grade so that teachers can share materials and tryouts with the whole grade.
+    4. **Wali Kelas** (Homeroom Teacher): select a teacher you have invited.
+    5. Click **Buat**. The class's **Kelola** (Manage) page opens straight away.
+  </Step>
+  <Step title="Add students to the class">
+    On the **Siswa** (Students) tab, click **Tambah per Label** (Add by Label).
+
+    <Frame>
+      ![Tambah per Label window with the X IPA 1 account label](/images/lms/menyiapkan-lms/09-tambah-per-label.png)
+    </Frame>
+
+    1. **Label akun** (Account label): select the label for this class.
+    2. Click **Kirim** (Submit). All accounts with that label join the class.
+
+    For students without a label or who join later, use **Tambah Siswa** (Add Students) and search by name or email.
+
+    <Frame>
+      ![Siswa tab of class X IPA 1 with the Tambah Siswa and Tambah per Label buttons](/images/lms/menyiapkan-lms/10-siswa-kelas.png)
+    </Frame>
+
+    1. **Tambah Siswa**: adds one or more selected students.
+    2. **Tambah per Label**: adds all students with the same label.
+  </Step>
+  <Step title="Assign subject teachers">
+    Open **Pengampu** (Subject Teachers), then click **Tambah Pengampu** (Add Subject Teacher). Repeat for every subject in every class.
+
+    <Frame>
+      ![Buat Pengampu form with numbered fields](/images/lms/menyiapkan-lms/11-formulir-pengampu.png)
+    </Frame>
+
+    1. **Kelas** (Class): for example **X IPA 1**.
+    2. **Mapel** (Subject): for example **Matematika**.
+    3. **Guru pengampu** (Subject teacher): the teacher who teaches this subject in this class.
+    4. Click **Buat**.
+  </Step>
+  <Step title="Build the teaching schedule">
+    Open **Jadwal Mengajar** (Teaching Schedule), then click **Tambah Jadwal** (Add Schedule).
+
+    <Frame>
+      ![Tambah Jadwal form with numbered fields](/images/lms/menyiapkan-lms/12-formulir-jadwal.png)
+    </Frame>
+
+    1. **Kelas & Mapel** (Class & Subject): a pair created in **Pengampu**.
+    2. **Hari** (Day): the day the lesson takes place each week.
+    3. **Ruang** (Room): for example **R. 101**.
+    4. **Mulai** (Start): the start time.
+    5. **Selesai** (End): the end time. It must be later than the start time.
+    6. Click **Buat**.
+
+    <Frame>
+      ![Weekly teaching schedule for all classes](/images/lms/menyiapkan-lms/13-jadwal-mengajar.png)
+    </Frame>
+  </Step>
+</Steps>
+
+<Warning>
+  Student attendance follows the teaching schedule. A class with no lessons on a given day cannot record attendance on that day.
+</Warning>
+
+When every step is done, the **Dasbor** shows the message **Persiapan LMS selesai** (LMS setup complete).
+
+<Frame>
+  ![LMS dashboard with the Persiapan LMS selesai message and the Fitur pembelajaran section](/images/lms/menyiapkan-lms/14-persiapan-selesai.png)
+</Frame>
+
+If the school wants XP, daily missions, and badges, turn on **Gamifikasi** (Gamification) in the **Fitur pembelajaran** (Learning features) section. See [Gamification](/en/lms/mengenal-lms#gamification).
+
+## Announce the LMS
+
+Tell students that the LMS is ready to use. Open **Pengumuman** (Announcements), then click **Tambah Pengumuman** (Add Announcement).
+
+<Frame>
+  ![Tambah Pengumuman form with numbered fields](/images/lms/menyiapkan-lms/15-formulir-pengumuman.png)
+</Frame>
+
+1. **Judul** (Title): for example **Penggunaan LMS mulai Januari 2027**.
+2. **Kelas** (Class): leave empty to show it to the whole school.
+3. **Tayang sejak** (Shown from): when the announcement starts to appear.
+4. **Isi** (Content): write the announcement.
+5. Click **Buat**.
+
+Besides this announcement, students need three things to log in:
+
+- The school's LMS address, for example `https://lms.indolat.com/harapan-bangsa`.
+- The email address of their account.
+- The password of their account.
+
+## Open the LMS app as an admin
+
+Open **Ruang Guru** (Teacher Space), then click **Buka LMS by Indolat** (Open LMS by Indolat).
+
+<Frame>
+  ![Ruang Guru with the Buka LMS by Indolat button](/images/lms/menyiapkan-lms/16-ruang-guru.png)
+</Frame>
+
+In the LMS app, admins see every class and subject in the school. They can also manage materials, assignments, quizzes, tryouts, and attendance in every class, just as teachers do in the classes they teach.
+
+<Frame>
+  ![LMS app home page for an admin with today's schedule and all classes](/images/lms/menyiapkan-lms/17-aplikasi-lms-admin.png)
+</Frame>
+
+## Next steps
+
+- Share [Get Started as a Teacher](/en/lms/guru-memulai) with teachers.
+- Share [Get Started as a Student](/en/lms/siswa-memulai) with students.

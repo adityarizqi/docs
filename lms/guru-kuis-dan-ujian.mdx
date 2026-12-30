@@ -1,0 +1,104 @@
+---
+title: "Kuis dan Ujian Kelas"
+description: "Cara guru membuat kuis langsung di LMS, menautkan ujian CBT ke kelas, dan melihat hasil pengerjaan siswa."
+---
+
+Ada dua cara memberi tes kepada satu kelas. Keduanya dikerjakan siswa di aplikasi CBT, dan nilainya tampil di LMS.
+
+| | Kuis | Ujian CBT |
+| --- | --- | --- |
+| **Dibuat di** | Aplikasi LMS | Panel, menu **Platform Ujian (CBT)** |
+| **Cocok untuk** | Latihan singkat atau ulangan harian | Ujian dengan beberapa tes, pengawasan, atau jenis soal lain |
+| **Jenis soal** | Pilihan ganda dan benar/salah | Semua [jenis soal](/konsep/jenis-soal) CBT |
+
+<Info>
+  **Lokasi menu:** aplikasi LMS → **Kelas Diampu** → pilih kelas → tab **Ujian**.
+</Info>
+
+<Frame>
+  ![Tab Ujian dengan tombol Buat kuis dan Tautkan ujian](/images/lms/guru-kuis-dan-ujian/01-tab-ujian.png)
+</Frame>
+
+1. **Buat kuis**: menulis kuis baru di LMS.
+2. **Tautkan ujian**: memakai ujian yang sudah ada di CBT.
+
+## Membuat kuis
+
+<Steps>
+  <Step title="Isi pengaturan kuis">
+    Klik **Buat kuis**, lalu isi bagian **Pengaturan kuis**.
+
+    <Frame>
+      ![Bagian Pengaturan kuis dengan kolom bernomor](/images/lms/guru-kuis-dan-ujian/02-pengaturan-kuis.png)
+    </Frame>
+
+    1. **Judul kuis**: minimal 3 karakter.
+    2. **Petunjuk** (opsional): aturan pengerjaan kuis.
+    3. **Dibuka**: waktu kuis mulai dapat dikerjakan.
+    4. **Ditutup**: batas akhir kuis dapat dikerjakan.
+    5. **Durasi**: lama pengerjaan, 1–300 menit.
+    6. **Acak urutan soal**: setiap siswa mendapat urutan soal berbeda.
+    7. **Acak pilihan jawaban**: urutan pilihan jawaban diacak.
+    8. **Tampilkan nilai setelah selesai**: siswa langsung melihat nilainya.
+  </Step>
+  <Step title="Tulis soal">
+    Satu kuis dapat berisi sampai 100 soal.
+
+    <Frame>
+      ![Formulir soal pilihan ganda dengan bagian bernomor](/images/lms/guru-kuis-dan-ujian/03-soal-kuis.png)
+    </Frame>
+
+    1. Pilih **Pilihan ganda** atau **Benar/Salah**.
+    2. **Poin**: bobot soal. Jumlah poin semua soal menjadi nilai maksimal kuis.
+    3. Tulis teks soal. Klik **Gambar** untuk menambahkan gambar, maksimal 2 MB.
+    4. Klik huruf pilihan untuk menandainya sebagai jawaban benar.
+    5. **Jawaban lebih dari satu**: aktifkan jika soal memiliki beberapa jawaban benar. Siswa mendapat poin hanya jika memilih tepat semua jawaban benar.
+    6. **Tambah pilihan**: setiap soal dapat memiliki 2–6 pilihan.
+
+    Tambahkan soal berikutnya dengan **Soal pilihan ganda** atau **Soal benar/salah**.
+  </Step>
+  <Step title="Simpan kuis">
+    Klik **Simpan kuis**. Sistem menampilkan pesan **Kuis dibuat dan sudah tertaut ke kelas.** Semua siswa kelas terdaftar otomatis dan menerima email.
+  </Step>
+</Steps>
+
+<Warning>
+  Setelah ada siswa yang mulai mengerjakan, hanya judul, waktu tutup, dan tampilan nilai yang dapat diubah. Periksa soal dan kunci jawaban sebelum kuis dibuka.
+</Warning>
+
+## Menautkan ujian dari CBT
+
+Buat ujian terlebih dahulu di Panel melalui [Membuat Ujian](/data-ujian/membuat-ujian), lalu tautkan ke kelas.
+
+<Frame>
+  ![Halaman Tautkan ujian dengan bagian bernomor](/images/lms/guru-kuis-dan-ujian/04-tautkan-ujian.png)
+</Frame>
+
+1. **Pilih ujian dari CBT**: guru hanya melihat ujian yang dibuatnya sendiri.
+2. **Judul tampilan**: kosongkan untuk memakai nama ujian.
+3. Klik **Tautkan ujian**. Sistem menampilkan pesan **Ujian ditautkan dan peserta kelas didaftarkan.**
+4. **Buat ujian baru di CBT**: membuka Panel jika ujiannya belum ada.
+
+Ujian yang tertaut dan kuis tampil bersama di tab **Ujian**.
+
+<Frame>
+  ![Tab Ujian berisi Ulangan Harian Fungsi Kuadrat dan Kuis Persamaan Kuadrat](/images/lms/guru-kuis-dan-ujian/05-daftar-ujian.png)
+</Frame>
+
+Ikon tempat sampah melepas tautan ujian dari kelas. Ujian dan nilainya di CBT tetap ada.
+
+<Note>
+  Kuis dan ujian memakai kredit ujian projek, yang dipotong saat siswa mulai mengerjakan. Pastikan kreditnya cukup untuk semua siswa. Lihat [Kredit dan Tipe Ujian](/konsep/kredit-dan-tipe-ujian).
+</Note>
+
+## Melihat hasil kuis
+
+Pada tab **Ujian**, klik **Hasil** di baris kuis.
+
+<Frame>
+  ![Hasil Kuis Persamaan Kuadrat dengan rata-rata, nilai tertinggi, terendah, dan nilai setiap siswa](/images/lms/guru-kuis-dan-ujian/06-hasil-kuis.png)
+</Frame>
+
+Halaman ini menampilkan jumlah siswa yang selesai, rata-rata, nilai tertinggi dan terendah, serta nilai setiap siswa. Siswa yang belum mulai diberi keterangan **Belum mengerjakan**.
+
+Hasil ujian CBT yang ditautkan dilihat di Panel. Lihat [Hasil dan Ekspor Ujian](/data-ujian/hasil-dan-ekspor-ujian).
