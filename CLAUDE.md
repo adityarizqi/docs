@@ -27,7 +27,7 @@ Struktur folder dan pratinjau lokal ada di `README.md`.
 3. Tulis perubahan ID, lalu perubahan EN yang setara.
 4. Halaman baru: daftarkan di `docs.json` pada grup yang sesuai untuk `id` dan `en`, dengan urutan yang sama.
 5. Jalankan pemeriksaan di bagian [Pemeriksaan sebelum selesai](#pemeriksaan-sebelum-selesai).
-6. Laporkan screenshot yang perlu diambil atau diganti (lihat [Screenshot](#screenshot)).
+6. Ambil atau ganti screenshot yang terdampak, atau laporkan jika tidak dapat diambil (lihat [Screenshot](#screenshot)).
 
 ## Struktur halaman
 
@@ -246,9 +246,12 @@ Tab **Panduan Peserta** ditulis untuk peserta ujian, bukan admin.
 - Setiap gambar dibungkus `<Frame>` dan memiliki teks alt deskriptif tentang isi gambar ("Tombol Tambah Sesi Ujian pada
   bagian Daftar Sesi Ujian"), bukan "gambar 1". Teks alt EN diterjemahkan, nama UI tetap bahasa Indonesia.
 - Ketentuan pengambilan (lebar 1440 px, penanda merah `#E11D27`, data fiktif) ada di `README.md`.
-- **Claude tidak dapat mengambil screenshot.** Jangan menulis tautan ke gambar yang belum ada. Jika perubahan butuh gambar
-  baru atau gambar lama sudah tidak sesuai, tulis teksnya dulu, lalu di akhir jawaban cantumkan daftar screenshot yang
-  perlu diambil: path yang diusulkan, area yang dipotong, dan penanda yang perlu ditambahkan.
+- **Claude boleh mengambil screenshot sendiri** jika aplikasinya dapat dijalankan secara lokal. Jalankan versi yang sudah
+  dirilis dengan database contoh, bukan data pelanggan, lakukan alurnya sungguh-sungguh di browser, lalu periksa setiap
+  gambar sebelum dipakai: label sesuai teks, nomor penanda tidak menutupi tombol, dan tidak ada alamat `localhost`.
+- Jika aplikasinya tidak dapat dijalankan, jangan mengarang gambar dan jangan menulis tautan ke gambar yang belum ada.
+  Tulis teksnya dulu, lalu di akhir jawaban cantumkan daftar screenshot yang perlu diambil: path yang diusulkan, area yang
+  dipotong, dan penanda yang perlu ditambahkan.
 - Saat gambar diganti atau dihapus, hapus file yang tidak dirujuk lagi dan geser penomoran bila perlu.
 
 ## Pemeriksaan sebelum selesai

@@ -19,7 +19,8 @@ Folder halaman panduan mengikuti modul di aplikasi:
 - `data-akun/`, `lainnya/login-peserta`: akun dan login peserta
 - `administrasi/`, `lainnya/manajemen-akses-admin`, `lainnya/transaksi-dan-penarikan-saldo`,
   `lainnya/kustomisasi-tampilan-website`: modul **Administrasi Aplikasi**
-- `lms/`, `web-builder/`: modul **LMS** dan **Pembuat Website**
+- `lms/`: tab **Panduan LMS**, untuk admin (`menyiapkan-lms`), guru (`guru-*`), dan siswa (`siswa-*`)
+- `web-builder/`: modul **Pembuat Website**
 - `peserta/`: tab **Panduan Peserta**, panduan untuk peserta ujian di aplikasi peserta
 
 ## Pratinjau lokal

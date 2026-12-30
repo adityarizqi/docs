@@ -1,0 +1,203 @@
+---
+title: "Menyiapkan LMS untuk Sekolah"
+description: "Cara admin menyiapkan LMS dari awal: aktivasi, periode, mapel, guru, akun siswa, kelas, pengampu, jadwal mengajar, dan pengumuman."
+---
+
+Panduan ini ditulis untuk admin sekolah yang baru pertama kali memakai LMS. Ikuti langkahnya dari atas ke bawah, karena setiap langkah memakai data dari langkah sebelumnya. Penjelasan rinci setiap menu ada di [Mengenal LMS](/lms/mengenal-lms).
+
+<Info>
+  **Lokasi menu:** **Portal** → **Learning Management System (LMS)**.
+
+  Aktivasi hanya dapat dilakukan pemilik projek atau admin yang memiliki akses ke **Langganan & Tagihan**.
+</Info>
+
+Siapkan data berikut sebelum mulai:
+
+- Nama periode beserta tanggal mulai dan selesainya.
+- Daftar mata pelajaran.
+- Nama dan alamat email guru.
+- Nama, alamat email, dan kelas setiap siswa.
+- Jadwal pelajaran mingguan.
+
+## Mengaktifkan LMS
+
+Buka **Dasbor** LMS, klik **Aktifkan LMS by Indolat**, lalu klik **Aktifkan** pada jendela konfirmasi.
+
+<Frame>
+  ![Dasbor LMS yang belum aktif dengan tombol Aktifkan LMS by Indolat](/images/lms/menyiapkan-lms/01-aktifkan-lms.png)
+</Frame>
+
+Setelah aktif, **Dasbor** menampilkan daftar **Mulai dari sini** yang berisi tujuh langkah persiapan. Klik tombol pada setiap langkah untuk membuka menunya. Sistem mencentang langkah yang sudah selesai.
+
+<Frame>
+  ![Daftar Mulai dari sini berisi tujuh langkah persiapan LMS](/images/lms/menyiapkan-lms/02-daftar-mulai-dari-sini.png)
+</Frame>
+
+## Langkah persiapan
+
+<Steps>
+  <Step title="Buat periode akademik">
+    Buka **Periode**, lalu klik **Tambah Periode**.
+
+    <Frame>
+      ![Formulir Tambah Periode dengan kolom bernomor](/images/lms/menyiapkan-lms/03-formulir-periode.png)
+    </Frame>
+
+    1. **Nama Periode**: misalnya **2026/2027 Ganjil**.
+    2. **Mulai**: tanggal awal periode. Rekap kehadiran siswa dihitung sejak tanggal ini.
+    3. **Selesai**: tanggal akhir periode.
+    4. **Periode aktif**: aktifkan agar periode ini langsung dipakai.
+    5. Klik **Buat**.
+  </Step>
+  <Step title="Tambahkan mata pelajaran">
+    Buka **Mapel**, lalu klik **Tambah Mapel**.
+
+    <Frame>
+      ![Formulir Tambah Mapel dengan kolom bernomor](/images/lms/menyiapkan-lms/04-formulir-mapel.png)
+    </Frame>
+
+    1. **Nama Mapel**: misalnya **Matematika**.
+    2. **Kode** (opsional): misalnya **MTK**.
+    3. Klik **Buat & buat lainnya** untuk menyimpan lalu langsung mengisi mapel berikutnya.
+    4. Klik **Buat** pada mapel terakhir.
+  </Step>
+  <Step title="Undang guru">
+    Buka **Guru**, lalu klik **Undang Guru**.
+
+    <Frame>
+      ![Formulir Undang Guru dengan kolom bernomor](/images/lms/menyiapkan-lms/05-formulir-undang-guru.png)
+    </Frame>
+
+    1. **Alamat Email**: email yang dipakai guru untuk masuk.
+    2. **Nama Guru**: dipakai jika email tersebut belum memiliki akun.
+    3. Klik **Kirim Undangan**.
+
+    Status guru adalah **Menunggu Konfirmasi** sampai undangannya diterima. Anda tidak perlu menunggu untuk lanjut ke langkah berikutnya, karena guru yang baru diundang sudah dapat dipilih sebagai wali kelas dan pengampu.
+
+    <Frame>
+      ![Daftar Guru dengan status undangan setiap guru](/images/lms/menyiapkan-lms/06-daftar-guru.png)
+    </Frame>
+  </Step>
+  <Step title="Siapkan akun siswa">
+    Buka **Akun Siswa**. Tambahkan siswa satu per satu dengan **Tambah Akun**, atau sekaligus dengan **Import Akun**. Beri label sesuai kelas, misalnya **X IPA 1**, agar satu kelas dapat dimasukkan sekaligus pada langkah berikutnya.
+
+    <Frame>
+      ![Daftar Akun Siswa dengan label kelas](/images/lms/menyiapkan-lms/07-akun-siswa.png)
+    </Frame>
+
+    Cara lengkap menambahkan dan mengimpor akun ada di [Menambahkan Akun Peserta](/data-akun/menambahkan-akun-peserta).
+  </Step>
+  <Step title="Buat kelas">
+    Buka **Kelas**, lalu klik **Tambah Kelas**.
+
+    <Frame>
+      ![Formulir Tambah Kelas dengan kolom bernomor](/images/lms/menyiapkan-lms/08-formulir-kelas.png)
+    </Frame>
+
+    1. **Periode**: pilih periode yang aktif.
+    2. **Nama Kelas**: misalnya **X IPA 1**.
+    3. **Tingkat**: misalnya **X**. Isi dengan nilai yang sama untuk semua kelas setingkat agar guru dapat membagikan materi dan tryout ke satu tingkat.
+    4. **Wali Kelas**: pilih guru yang sudah diundang.
+    5. Klik **Buat**. Halaman **Kelola** kelas langsung terbuka.
+  </Step>
+  <Step title="Masukkan siswa ke kelas">
+    Pada tab **Siswa**, klik **Tambah per Label**.
+
+    <Frame>
+      ![Jendela Tambah per Label dengan label akun X IPA 1](/images/lms/menyiapkan-lms/09-tambah-per-label.png)
+    </Frame>
+
+    1. **Label akun**: pilih label kelas tersebut.
+    2. Klik **Kirim**. Semua akun dengan label itu masuk ke kelas.
+
+    Untuk siswa yang belum berlabel atau menyusul, gunakan **Tambah Siswa** dan cari berdasarkan nama atau email.
+
+    <Frame>
+      ![Tab Siswa kelas X IPA 1 dengan tombol Tambah Siswa dan Tambah per Label](/images/lms/menyiapkan-lms/10-siswa-kelas.png)
+    </Frame>
+
+    1. **Tambah Siswa**: menambahkan satu atau beberapa siswa pilihan.
+    2. **Tambah per Label**: menambahkan semua siswa dengan label yang sama.
+  </Step>
+  <Step title="Tetapkan guru pengampu">
+    Buka **Pengampu**, lalu klik **Tambah Pengampu**. Ulangi untuk setiap mapel di setiap kelas.
+
+    <Frame>
+      ![Formulir Buat Pengampu dengan kolom bernomor](/images/lms/menyiapkan-lms/11-formulir-pengampu.png)
+    </Frame>
+
+    1. **Kelas**: misalnya **X IPA 1**.
+    2. **Mapel**: misalnya **Matematika**.
+    3. **Guru pengampu**: guru yang mengajar mapel ini di kelas tersebut.
+    4. Klik **Buat**.
+  </Step>
+  <Step title="Susun jadwal mengajar">
+    Buka **Jadwal Mengajar**, lalu klik **Tambah Jadwal**.
+
+    <Frame>
+      ![Formulir Tambah Jadwal dengan kolom bernomor](/images/lms/menyiapkan-lms/12-formulir-jadwal.png)
+    </Frame>
+
+    1. **Kelas & Mapel**: pasangan yang sudah dibuat di **Pengampu**.
+    2. **Hari**: hari pelajaran berlangsung setiap minggu.
+    3. **Ruang**: misalnya **R. 101**.
+    4. **Mulai**: jam mulai.
+    5. **Selesai**: jam selesai. Harus setelah jam mulai.
+    6. Klik **Buat**.
+
+    <Frame>
+      ![Daftar Jadwal Mengajar mingguan semua kelas](/images/lms/menyiapkan-lms/13-jadwal-mengajar.png)
+    </Frame>
+  </Step>
+</Steps>
+
+<Warning>
+  Presensi siswa mengikuti jadwal mengajar. Kelas yang tidak memiliki jadwal pada suatu hari tidak dapat melakukan presensi pada hari itu.
+</Warning>
+
+Setelah semua langkah selesai, **Dasbor** menampilkan pesan **Persiapan LMS selesai**.
+
+<Frame>
+  ![Dasbor LMS dengan pesan Persiapan LMS selesai dan bagian Fitur pembelajaran](/images/lms/menyiapkan-lms/14-persiapan-selesai.png)
+</Frame>
+
+Jika sekolah ingin memakai XP, misi harian, dan lencana, aktifkan **Gamifikasi** pada bagian **Fitur pembelajaran**. Caranya ada di [Gamifikasi](/lms/mengenal-lms#gamifikasi).
+
+## Mengumumkan penggunaan LMS
+
+Beri tahu siswa bahwa LMS sudah dapat dipakai. Buka **Pengumuman**, lalu klik **Tambah Pengumuman**.
+
+<Frame>
+  ![Formulir Tambah Pengumuman dengan kolom bernomor](/images/lms/menyiapkan-lms/15-formulir-pengumuman.png)
+</Frame>
+
+1. **Judul**: misalnya **Penggunaan LMS mulai Januari 2027**.
+2. **Kelas**: kosongkan agar tampil untuk seluruh sekolah.
+3. **Tayang sejak**: waktu pengumuman mulai tampil.
+4. **Isi**: tulis isi pengumuman.
+5. Klik **Buat**.
+
+Selain pengumuman ini, siswa membutuhkan tiga hal untuk masuk:
+
+- Alamat LMS sekolah, misalnya `https://lms.indolat.com/harapan-bangsa`.
+- Alamat email akunnya.
+- Kata sandi akunnya.
+
+## Membuka aplikasi LMS sebagai admin
+
+Buka **Ruang Guru**, lalu klik **Buka LMS by Indolat**.
+
+<Frame>
+  ![Ruang Guru dengan tombol Buka LMS by Indolat](/images/lms/menyiapkan-lms/16-ruang-guru.png)
+</Frame>
+
+Di aplikasi LMS, admin melihat semua kelas dan mapel sekolah. Admin juga dapat mengelola materi, tugas, kuis, tryout, dan presensi di semua kelas, sama seperti guru di kelas yang diampunya.
+
+<Frame>
+  ![Beranda aplikasi LMS untuk admin berisi jadwal hari ini dan semua kelas](/images/lms/menyiapkan-lms/17-aplikasi-lms-admin.png)
+</Frame>
+
+## Langkah berikutnya
+
+- Bagikan [Memulai sebagai Guru](/lms/guru-memulai) kepada guru.
+- Bagikan [Memulai sebagai Siswa](/lms/siswa-memulai) kepada siswa.
